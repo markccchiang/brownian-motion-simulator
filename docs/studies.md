@@ -2,7 +2,8 @@
 
 # Studies
 
-Each study compares the simulation with a textbook formula.
+Each study compares the simulation with a textbook formula, except the last, which explores
+a question without one.
 
 | Study | What it shows | Script |
 | --- | --- | --- |
@@ -15,6 +16,7 @@ Each study compares the simulation with a textbook formula.
 | [Harmonic trap](forces.md#harmonic-trap) | Spread settles to `kT / k` | `cases.harmonic_trap` |
 | [Double well](forces.md#double-well) | Time to cross a barrier, and Kramers' formula | `cases.double_well` |
 | [Self-propelled particles](active-motion.md#self-propelled-particles) | How swimming changes spreading and escape | `cases.self_propelled` |
+| [Best turning rate](active-motion.md#best-turning-rate) | Which turning rate gives the fastest escape, for two wall rules | `cases.turning_rate` |
 
 ## Running a study
 
@@ -24,8 +26,8 @@ Run them from the project folder, for example:
 uv run python -m cases.free_diffusion
 ```
 
-`cases.gate_width`, `cases.double_well` and `cases.self_propelled` use several CPU cores
-and take under a minute. The others take a few seconds.
+`cases.gate_width`, `cases.double_well`, `cases.self_propelled` and `cases.turning_rate`
+use several CPU cores and take up to about a minute. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
 `--help` to see the rest.

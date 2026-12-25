@@ -8,7 +8,7 @@ import numpy as np
 from analysis import active_diffusion, active_msd, escape_time, free_msd, mean_and_error, write_csv
 from cases.common import AQUA, BLUE, INK, ORANGE, make_parser, plt, positive, save_figure
 from cases.gate_width import HEIGHT, LENGTH
-from simulation import GATE, WALL_X, step, step_dt, step_sigma, swim, uniform_right
+from simulation import GATE, WALL_X, step_dt, step_sigma, step_with_contacts, swim, turn_away, uniform_right
 
 SPEEDS = (0.0, 0.01, 0.02, 0.04, 0.08)
 TURNINGS = (0.1, 0.01)
@@ -36,11 +36,12 @@ def run_free(particles, steps, dt, speed, turning, diffusion, seed, samples=40):
     return dt * wanted, np.array(squared)
 
 
-def escape_times(speed, turning, sigma, particles, diffusion, seed):
+def escape_times(speed, turning, sigma, particles, diffusion, seed, bounce=False):
     """Return the time each swimmer takes to leave the right chamber through the gate.
 
-    Walls stop particles but don't turn them, so swimmers push against a wall until
-    their heading has drifted away from it.
+    By default walls stop particles but don't turn them, so swimmers push against a
+    wall until their heading has drifted away from it. With bounce, a swimmer that
+    hits a wall is turned to head away from it, at the mirrored angle.
     """
     rng = np.random.default_rng(seed)
     dt = step_dt(diffusion, sigma)
@@ -51,7 +52,9 @@ def escape_times(speed, turning, sigma, particles, diffusion, seed):
     while len(positions):
         i += 1
         move, heading = swim(heading, speed, turning, dt, rng)
-        positions = step(positions, sigma, rng, GATE, move)
+        positions, away = step_with_contacts(positions, sigma, rng, GATE, move)
+        if bounce:
+            heading = turn_away(heading, away)
         inside = positions[:, 0] >= WALL_X
         if not inside.all():
             times.extend([i * dt] * np.count_nonzero(~inside))

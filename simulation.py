@@ -47,10 +47,12 @@ def reflect(values, low, high):
     return np.where(values > high, 2 * high - values, values)
 
 
-def step(positions, sigma, rng, gate=GATE, push=0.0):
-    """Return the (n, 2) particle positions in the box after one random step.
+def step_with_contacts(positions, sigma, rng, gate=GATE, push=0.0):
+    """Return the positions in the box after one random step, and the walls hit.
 
     push is an extra displacement, such as the swimming of active particles.
+    Walls hit are given as (n, 2) directions pointing away from the wall: 1 or -1
+    along each axis on which the particle was reflected, and 0 elsewhere.
     """
     x_old, y_old = positions.T
     x, y = (positions + push + rng.normal(scale=sigma, size=positions.shape)).T
@@ -61,9 +63,26 @@ def step(positions, sigma, rng, gate=GATE, push=0.0):
     dx = np.where(crossed, x - x_old, 1.0)
     y_wall = y_old + (WALL_X - x_old) * (y - y_old) / dx
     in_gate = (y_wall >= gate[0]) & (y_wall <= gate[1])
-    x = np.where(crossed & ~in_gate, 2 * WALL_X - x, x)
+    blocked = crossed & ~in_gate
+    x = np.where(blocked, 2 * WALL_X - x, x)
 
-    return np.column_stack((reflect(x, X_MIN, X_MAX), reflect(y, Y_MIN, Y_MAX)))
+    away_x = np.where(blocked, np.where(x_old < WALL_X, -1, 1), 0)
+    away_x = np.where(x < X_MIN, 1, np.where(x > X_MAX, -1, away_x))
+    away_y = np.where(y < Y_MIN, 1, np.where(y > Y_MAX, -1, 0))
+    positions = np.column_stack((reflect(x, X_MIN, X_MAX), reflect(y, Y_MIN, Y_MAX)))
+    return positions, np.column_stack((away_x, away_y))
+
+
+def step(positions, sigma, rng, gate=GATE, push=0.0):
+    """Return the (n, 2) particle positions in the box after one random step."""
+    return step_with_contacts(positions, sigma, rng, gate, push)[0]
+
+
+def turn_away(heading, away):
+    """Mirror the headings of swimmers that hit a wall, so that they leave it."""
+    direction = np.column_stack((np.cos(heading), np.sin(heading)))
+    direction = np.where(away != 0, away * np.abs(direction), direction)
+    return np.where((away != 0).any(axis=1), np.arctan2(direction[:, 1], direction[:, 0]), heading)
 
 
 def uniform_right(particles, rng):
