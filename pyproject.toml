@@ -1,0 +1,14 @@
+[project]
+name = "brownian-motion-simulator"
+version = "0.1.0"
+description = "2-D Brownian motion in a box with two chambers"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "imageio-ffmpeg>=0.8.2",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+]
+
+[tool.uv]
+package = false
