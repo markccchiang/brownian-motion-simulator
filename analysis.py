@@ -1,7 +1,7 @@
 """Measurements, error bars and textbook formulas for the case studies."""
 
 import csv
-from math import erf
+from math import erf, erfc
 
 import numpy as np
 
@@ -18,6 +18,21 @@ def mean_and_error(values, axis=0):
 def slope_through_origin(t, values):
     """Return the least-squares slope of values = slope * t, along the first axis."""
     return np.tensordot(t, values, axes=1) / np.dot(t, t)
+
+
+def binned_density(positions, edges):
+    """Return the density of positions in each bin and its standard error."""
+    counts, _ = np.histogram(positions, edges)
+    fraction = counts / len(positions)
+    error = np.sqrt(fraction * (1 - fraction) / len(positions))
+    return fraction / np.diff(edges), error / np.diff(edges)
+
+
+def bin_average(density, edges, points=50):
+    """Return the average of a density function over each bin."""
+    offsets = (np.arange(points) + 0.5) / points
+    x = edges[:-1, None] + np.diff(edges)[:, None] * offsets
+    return density(x.ravel()).reshape(x.shape).mean(axis=1)
 
 
 # --- Textbook formulas ---
@@ -48,6 +63,37 @@ def escape_time(width, length, height, diffusion):
     """
     mouth = np.log(1 / np.sin(np.pi * width / (2 * height))) / np.pi
     return length * height / diffusion * (length / (3 * height) + mouth)
+
+
+def box_density(x, t, x0, low, high, diffusion, terms=200):
+    """Density at time t of particles from x0, between reflecting walls."""
+    length = high - low
+    n = np.arange(1, terms + 1)[:, None]
+    k = n * np.pi / length
+    decay = np.exp(-(k**2) * diffusion * t)
+    series = np.cos(k * (x - low)) * np.cos(k * (x0 - low)) * decay
+    return (1 + 2 * series.sum(axis=0)) / length
+
+
+def falling_density(z, t, z0, velocity, diffusion):
+    """Density at time t of particles that start at z0 and drift down to a floor at 0."""
+    spread = 4 * diffusion * t
+    direct = np.exp(-((z - z0 + velocity * t) ** 2) / spread)
+    # Combined exponent, so that neither factor overflows alone.
+    image = np.exp(velocity * z0 / diffusion - (z + z0 + velocity * t) ** 2 / spread)
+    tail = np.array([erfc(a) for a in (z + z0 - velocity * t) / np.sqrt(spread)])
+    pile = velocity / (2 * diffusion) * np.exp(-velocity * z / diffusion) * tail
+    return (direct + image) / np.sqrt(np.pi * spread) + pile
+
+
+def trap_variance(t, rate, diffusion):
+    """Variance at time t of particles that start at one point in a harmonic trap."""
+    return diffusion / rate * (1 - np.exp(-2 * rate * t))
+
+
+def langevin_msd(t, friction, diffusion, dimensions=2):
+    """Mean squared displacement of a free particle with inertia."""
+    return 2 * dimensions * diffusion * (t - (1 - np.exp(-friction * t)) / friction)
 
 
 # --- Output ---

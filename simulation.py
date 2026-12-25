@@ -13,6 +13,7 @@ Y_MIN, Y_MAX = -2.0, 2.0
 # Dividing wall at x = WALL_X, open for GATE[0] <= y <= GATE[1]
 WALL_X = 1.0
 GATE = (-0.2, 0.2)
+CLOSED = (np.inf, np.inf)  # a gate that nothing passes
 
 START = (2.0, 0.0)
 
@@ -65,3 +66,25 @@ def step(positions, sigma, rng, gate=GATE):
 def uniform_right(particles, rng):
     """Return positions spread evenly over the right chamber."""
     return rng.uniform((WALL_X, Y_MIN), (X_MAX, Y_MAX), size=(particles, 2))
+
+
+def drift_step(z, velocity, dt, sigma, rng):
+    """Return heights after one step of steady fall at a velocity, with a floor at 0."""
+    return np.abs(z - velocity * dt + rng.normal(scale=sigma, size=z.shape))
+
+
+def trap_step(x, rate, dt, sigma, rng):
+    """Return positions after one step in a harmonic trap that pulls back at rate * x."""
+    return x - rate * x * dt + rng.normal(scale=sigma, size=x.shape)
+
+
+def langevin_step(x, v, friction, thermal_speed, dt, rng):
+    """Return positions and velocities after one step of a particle with inertia.
+
+    The particle coasts for half a step, its velocity is damped and kicked, and it
+    coasts for the other half. thermal_speed is sqrt(kT / m), along one axis.
+    """
+    keep = np.exp(-friction * dt)
+    x = x + v * dt / 2
+    v = keep * v + rng.normal(scale=thermal_speed * np.sqrt(1 - keep**2), size=v.shape)
+    return x + v * dt / 2, v

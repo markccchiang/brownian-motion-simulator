@@ -57,6 +57,10 @@ project folder:
 uv run python -m cases.free_diffusion
 uv run python -m cases.first_passage
 uv run python -m cases.gate_width      # uses most CPU cores for under a minute
+uv run python -m cases.constant_drift
+uv run python -m cases.harmonic_trap
+uv run python -m cases.langevin
+uv run python -m cases.closed_box
 ```
 
 Each one saves a plot and CSV files in `results/`, replacing those of the last
@@ -119,6 +123,55 @@ proportion to the step, to about 6% at 0.025, so use small steps or extrapolate
 to zero when measuring rates.
 
 Reading: Holcman and Schuss on the narrow escape problem.
+
+### Constant drift
+
+Particles drift down at speed `v` onto a floor, as in sedimentation. The density
+settles to the exponential `(v / D) exp(-v z / D)`. With `v = m g / gamma` and
+`D = kT / gamma`, this is the barometric formula `exp(-m g z / kT)`. The plot also
+compares the density during the fall with the exact time-dependent solution.
+
+Finite steps raise the settled mean height by `v dt / 2`, or 0.25% by default.
+
+![Constant drift](results/constant_drift.png)
+
+Reading: Reif; Risken.
+
+### Harmonic trap
+
+A spring force `-k x` pulls particles back at a rate `k / gamma` (the Ornstein-Uhlenbeck
+process). From a start at `x0`, the mean position is `x0 exp(-k t / gamma)`, and the
+variance is `(kT / k) (1 - exp(-2 k t / gamma))`.
+
+Finite steps raise the settled variance by a factor `1 / (1 - k dt / (2 gamma))`, or
+0.5% by default.
+
+![Harmonic trap](results/harmonic_trap.png)
+
+Reading: Risken; Gardiner, *Stochastic Methods*.
+
+### Langevin motion with inertia
+
+The other studies ignore inertia. Here particles have a velocity, which friction
+damps at a rate `b = gamma / m` and random kicks restore. In 2-D the mean squared
+displacement is `4 D [t - (1 - exp(-b t)) / b]`, with `D = kT / (m b)`. For
+`t << 1 / b` this is ballistic, `2 (kT / m) t^2`; for `t >> 1 / b` it is diffusive,
+`4 D t`. The velocity correlation decays as `exp(-b t)`.
+
+![Langevin motion](results/langevin.png)
+
+Reading: Reif.
+
+### Closed box
+
+Particles start at one point in the right chamber with the gate closed. The density
+along `x` is a sum of cosine waves, each decaying at its own rate, and ends up
+uniform. The slowest wave decays with time constant `L^2 / (pi^2 D)`, about 182 for
+the chamber length `L = 3`.
+
+![Closed box](results/closed_box.png)
+
+Reading: Berg; Gardiner.
 
 ## Code layout
 
