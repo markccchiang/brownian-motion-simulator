@@ -78,6 +78,15 @@ def trap_step(x, rate, dt, sigma, rng):
     return x - rate * x * dt + rng.normal(scale=sigma, size=x.shape)
 
 
+def double_well_step(x, barrier, a, diffusion, dt, rng):
+    """Return positions after one step in a double well with minima at -a and a.
+
+    The potential is U = barrier * ((x / a)^2 - 1)^2, in units of kT.
+    """
+    slope = 4 * barrier * x / a**2 * ((x / a) ** 2 - 1)
+    return x - diffusion * slope * dt + rng.normal(scale=step_sigma(diffusion, dt), size=x.shape)
+
+
 def langevin_step(x, v, friction, thermal_speed, dt, rng):
     """Return positions and velocities after one step of a particle with inertia.
 

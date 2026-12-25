@@ -1,0 +1,49 @@
+[Home](../README.md) | Previous: [Two-chamber video](video.md) | Next: [Free motion](free-motion.md)
+
+# Studies
+
+Each study compares the simulation with a textbook formula.
+
+| Study | What it shows | Script |
+| --- | --- | --- |
+| [Free diffusion](free-motion.md#free-diffusion) | Mean squared displacement grows as `4 D t` | `cases.free_diffusion` |
+| [Langevin motion with inertia](free-motion.md#langevin-motion-with-inertia) | Ballistic motion becomes diffusive | `cases.langevin` |
+| [First passage](walls-and-gates.md#first-passage) | Survival near an absorbing boundary | `cases.first_passage` |
+| [Closed box](walls-and-gates.md#closed-box) | Density evens out between walls | `cases.closed_box` |
+| [Gate width](walls-and-gates.md#gate-width) | Escape time from a chamber through a gate | `cases.gate_width` |
+| [Constant drift](forces.md#constant-drift) | Falling particles settle to an exponential | `cases.constant_drift` |
+| [Harmonic trap](forces.md#harmonic-trap) | Spread settles to `kT / k` | `cases.harmonic_trap` |
+| [Double well](forces.md#double-well) | Time to cross a barrier, and Kramers' formula | `cases.double_well` |
+
+## Running a study
+
+Run them from the project folder, for example:
+
+```sh
+uv run python -m cases.free_diffusion
+```
+
+`cases.gate_width` and `cases.double_well` use several CPU cores and take under a
+minute. The others take a few seconds.
+
+All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
+`--help` to see the rest.
+
+## Results
+
+Each study saves a plot and CSV files in `results/`, replacing those of the last run.
+The CSV files start with the parameters and seed used, and list standard errors for
+averaged results.
+
+## Units and time steps
+
+A particle with diffusion constant `D` moves by a normally distributed amount with
+standard deviation `sigma = sqrt(2 D dt)` along each axis in a time step `dt`. The
+default `D = 0.005` with `dt = 1` gives the video's `sigma = 0.1`.
+
+Finite time steps cause errors in some studies. Where they matter, the study's section
+says how large they are.
+
+---
+
+[Home](../README.md) | Previous: [Two-chamber video](video.md) | Next: [Free motion](free-motion.md)

@@ -96,6 +96,37 @@ def langevin_msd(t, friction, diffusion, dimensions=2):
     return 2 * dimensions * diffusion * (t - (1 - np.exp(-friction * t)) / friction)
 
 
+def double_well_potential(x, barrier, a):
+    """Double-well potential in units of kT, zero at the minima -a and a."""
+    return barrier * ((x / a) ** 2 - 1) ** 2
+
+
+def kramers_time(barrier, a, diffusion):
+    """Mean time to cross between wells from Kramers' formula, for high barriers.
+
+    The rate is sqrt(U''(well) |U''(top)|) exp(-barrier) D / (2 pi), with U in
+    units of kT, U''(well) = 8 barrier / a^2 and U''(top) = -4 barrier / a^2.
+    """
+    return np.pi * a**2 / (2 * np.sqrt(2) * barrier * diffusion) * np.exp(barrier)
+
+
+def crossing_time(barrier, a, diffusion, points=20001):
+    """Exact mean time to first reach a from -a in the double well, for any barrier.
+
+    This is the double integral of exp(U(y) - U(z)) / D over -a < y < a and z < y.
+    """
+    # Few particles climb the outer wall beyond this point.
+    low = -a * np.sqrt(1 + np.sqrt(40 / barrier))
+    z = np.linspace(low, a, points)
+    u = double_well_potential(z, barrier, a)
+    weight = np.exp(-u)
+    dz = z[1] - z[0]
+    below = np.concatenate(([0], np.cumsum((weight[1:] + weight[:-1]) / 2) * dz))
+    outer = np.linspace(-a, a, points)
+    inner = np.exp(double_well_potential(outer, barrier, a)) * np.interp(outer, z, below)
+    return np.trapezoid(inner, outer) / diffusion
+
+
 # --- Output ---
 
 
