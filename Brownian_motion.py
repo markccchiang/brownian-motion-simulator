@@ -17,41 +17,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FFMpegWriter
 
-# Box walls
-X_MIN, X_MAX = -2.0, 4.0
-Y_MIN, Y_MAX = -2.0, 2.0
-
-# Dividing wall at x = WALL_X, open for GATE_Y_MIN <= y <= GATE_Y_MAX
-WALL_X = 1.0
-GATE_Y_MIN, GATE_Y_MAX = -0.2, 0.2
-
-START = (2.0, 0.0)
-
-# Each step reflects at most once per wall, so steps must be small
-# compared with the size of a chamber.
-MAX_SIGMA = 0.3
-
-
-def reflect(values, low, high):
-    """Mirror values that lie outside [low, high] back inside."""
-    values = np.where(values < low, 2 * low - values, values)
-    return np.where(values > high, 2 * high - values, values)
-
-
-def step(positions, sigma, rng):
-    """Return the (n, 2) particle positions after one random step."""
-    x_old, y_old = positions.T
-    x, y = (positions + rng.normal(scale=sigma, size=positions.shape)).T
-
-    # Reflect particles that hit the dividing wall anywhere but the gate.
-    crossed = (x_old < WALL_X) != (x < WALL_X)
-    # Height at which each path meets the wall (only meaningful if it crossed).
-    dx = np.where(crossed, x - x_old, 1.0)
-    y_wall = y_old + (WALL_X - x_old) * (y - y_old) / dx
-    in_gate = (y_wall >= GATE_Y_MIN) & (y_wall <= GATE_Y_MAX)
-    x = np.where(crossed & ~in_gate, 2 * WALL_X - x, x)
-
-    return np.column_stack((reflect(x, X_MIN, X_MAX), reflect(y, Y_MIN, Y_MAX)))
+from simulation import (
+    GATE,
+    MAX_SIGMA,
+    START,
+    WALL_X,
+    X_MAX,
+    X_MIN,
+    Y_MAX,
+    Y_MIN,
+    step,
+)
 
 
 def draw_box(ax):
@@ -69,8 +45,8 @@ def draw_box(ax):
         color="C0",
         linewidth=2,
     )
-    ax.plot([WALL_X, WALL_X], [Y_MIN, GATE_Y_MIN], color="C0", linewidth=2)
-    ax.plot([WALL_X, WALL_X], [GATE_Y_MAX, Y_MAX], color="C0", linewidth=2)
+    ax.plot([WALL_X, WALL_X], [Y_MIN, GATE[0]], color="C0", linewidth=2)
+    ax.plot([WALL_X, WALL_X], [GATE[1], Y_MAX], color="C0", linewidth=2)
 
 
 def simulate(output, particles, steps, sigma, fps, seed=None):
