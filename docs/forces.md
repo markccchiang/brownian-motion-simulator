@@ -1,4 +1,4 @@
-[Home](../README.md) | Previous: [Walls and gates](walls-and-gates.md) | Next: [References](references.md)
+[Home](../README.md) | Previous: [Walls and gates](walls-and-gates.md) | Next: [Active motion](active-motion.md)
 
 # Forces and potentials
 
@@ -81,4 +81,4 @@ Reading: Risken; Hänggi, Talkner and Borkovec on reaction-rate theory.
 
 ---
 
-[Home](../README.md) | Previous: [Walls and gates](walls-and-gates.md) | Next: [References](references.md)
+[Home](../README.md) | Previous: [Walls and gates](walls-and-gates.md) | Next: [Active motion](active-motion.md)

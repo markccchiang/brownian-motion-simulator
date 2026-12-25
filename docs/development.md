@@ -9,7 +9,7 @@ How the code is organised and tested.
 | Path | Contents |
 | --- | --- |
 | [`Brownian_motion.py`](../Brownian_motion.py) | Makes the [video](video.md) |
-| [`simulation.py`](../simulation.py) | Particle motion, walls, gate and forces |
+| [`simulation.py`](../simulation.py) | Particle motion, walls, gate, forces and swimming |
 | [`analysis.py`](../analysis.py) | Error bars, textbook formulas and CSV output |
 | [`cases/`](../cases) | One script per [study](studies.md) |
 | [`tests/`](../tests) | Checks of each study against its formula |

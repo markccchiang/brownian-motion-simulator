@@ -14,6 +14,7 @@ Each study compares the simulation with a textbook formula.
 | [Constant drift](forces.md#constant-drift) | Falling particles settle to an exponential | `cases.constant_drift` |
 | [Harmonic trap](forces.md#harmonic-trap) | Spread settles to `kT / k` | `cases.harmonic_trap` |
 | [Double well](forces.md#double-well) | Time to cross a barrier, and Kramers' formula | `cases.double_well` |
+| [Self-propelled particles](active-motion.md#self-propelled-particles) | How swimming changes spreading and escape | `cases.self_propelled` |
 
 ## Running a study
 
@@ -23,8 +24,8 @@ Run them from the project folder, for example:
 uv run python -m cases.free_diffusion
 ```
 
-`cases.gate_width` and `cases.double_well` use several CPU cores and take under a
-minute. The others take a few seconds.
+`cases.gate_width`, `cases.double_well` and `cases.self_propelled` use several CPU cores
+and take under a minute. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
 `--help` to see the rest.

@@ -47,10 +47,13 @@ def reflect(values, low, high):
     return np.where(values > high, 2 * high - values, values)
 
 
-def step(positions, sigma, rng, gate=GATE):
-    """Return the (n, 2) particle positions in the box after one random step."""
+def step(positions, sigma, rng, gate=GATE, push=0.0):
+    """Return the (n, 2) particle positions in the box after one random step.
+
+    push is an extra displacement, such as the swimming of active particles.
+    """
     x_old, y_old = positions.T
-    x, y = (positions + rng.normal(scale=sigma, size=positions.shape)).T
+    x, y = (positions + push + rng.normal(scale=sigma, size=positions.shape)).T
 
     # Reflect particles that hit the dividing wall anywhere but the gate.
     crossed = (x_old < WALL_X) != (x < WALL_X)
@@ -85,6 +88,18 @@ def double_well_step(x, barrier, a, diffusion, dt, rng):
     """
     slope = 4 * barrier * x / a**2 * ((x / a) ** 2 - 1)
     return x - diffusion * slope * dt + rng.normal(scale=step_sigma(diffusion, dt), size=x.shape)
+
+
+def swim(heading, speed, turning, dt, rng):
+    """Return the displacement from swimming for one step, and the new headings.
+
+    Headings are angles that diffuse with rotational diffusion constant turning.
+    Half of the turn comes before the move and half after it.
+    """
+    half_turn = np.sqrt(turning * dt)
+    heading = heading + rng.normal(scale=half_turn, size=heading.shape)
+    move = speed * dt * np.column_stack((np.cos(heading), np.sin(heading)))
+    return move, heading + rng.normal(scale=half_turn, size=heading.shape)
 
 
 def langevin_step(x, v, friction, thermal_speed, dt, rng):

@@ -96,6 +96,17 @@ def langevin_msd(t, friction, diffusion, dimensions=2):
     return 2 * dimensions * diffusion * (t - (1 - np.exp(-friction * t)) / friction)
 
 
+def active_msd(t, speed, turning, diffusion):
+    """Mean squared displacement of a free self-propelled particle in 2-D."""
+    swimming = 2 * speed**2 / turning * (t - (1 - np.exp(-turning * t)) / turning)
+    return 4 * diffusion * t + swimming
+
+
+def active_diffusion(speed, turning, diffusion):
+    """Long-time diffusion constant of a self-propelled particle in 2-D."""
+    return diffusion + speed**2 / (2 * turning)
+
+
 def double_well_potential(x, barrier, a):
     """Double-well potential in units of kT, zero at the minima -a and a."""
     return barrier * ((x / a) ** 2 - 1) ** 2
