@@ -43,6 +43,7 @@ circular_chamber
 wall_angles
 guided_checks
 box_to_circle
+imperfect_walls
 :::
 
 :::{toctree}

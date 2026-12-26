@@ -2,7 +2,7 @@
 
 # Studies
 
-Each study compares the simulation with a textbook formula, except seven of the last nine,
+Each study compares the simulation with a textbook formula, except eight of the last ten,
 which explore questions without one.
 
 | Study | What it shows | Script |
@@ -25,6 +25,7 @@ which explore questions without one.
 | [Walls between push and bounce](active-motion.md#walls-between-push-and-bounce) | Walls that swimmers leave at a set angle, as real ones do | `cases.wall_angles` |
 | [Checks on the guided rule](active-motion.md#checks-on-the-guided-rule) | Swimmer size, exit position, speed and tumbling | `cases.guided_checks` |
 | [From box to circle](active-motion.md#from-box-to-circle) | Why the guided rule wins in a box but not in a circle | `cases.box_to_circle` |
+| [Imperfect walls](active-motion.md#imperfect-walls) | How much of the gain survives when walls hold or turn away swimmers only some of the time | `cases.imperfect_walls` |
 
 ## Running a study
 
@@ -36,7 +37,7 @@ uv run python -m cases.free_diffusion
 
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
-`cases.circular_chamber` and `cases.wall_angles` use several CPU cores and take up to about
+`cases.circular_chamber`, `cases.wall_angles` and `cases.imperfect_walls` use several CPU cores and take up to about
 90 seconds. `cases.guided_checks` takes up to three minutes and `cases.box_to_circle` up to four. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add

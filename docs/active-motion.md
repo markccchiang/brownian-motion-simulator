@@ -501,6 +501,54 @@ gently curved wall.
 Halving the step changed the times by up to 11% and the gains checked by up to about 10%. Only a
 few run lengths and guide lengths were tried, so the best times are upper limits.
 
+## Imperfect walls
+
+```sh
+uv run python -m cases.imperfect_walls     # uses most CPU cores for about a minute
+```
+
+The guided rule was tested with ideal walls: the exit wall holds every swimmer, and the others hold none.
+How much of the gain survives if they do this only some of the time? The box and its exit are those of
+the [checks](#checks-on-the-guided-rule), and other walls turn swimmers away at 45 degrees.
+
+What a wall does to a swimmer is decided once per visit. A visit lasts until the swimmer heads away and is 0.2
+from the wall. The exit wall lets go at a steady rate in time. So neither depends on the time step.
+The gain is always measured against the best single rule with *perfect* walls, which is a strict
+comparison.
+
+![Imperfect walls](../results/imperfect_walls.png)
+
+| Imperfection | Gain |
+| --- | --- |
+| None | 5.7 times |
+| Exit wall turns away 20%, 40%, 80% of its visitors | 5.0, 3.9, 1.8 |
+| Exit wall lets go after swimming 8, 4, 1 on average (the wall is 4 long) | 4.4, 3.4, 1.7 |
+| Other walls trap 5%, 10%, 40% of their visitors | 3.4, 2.9, 1.8 |
+| Swimmers leave the exit wall at 0 ± 20, 20 ± 20, 40 ± 20 degrees | 3.1, 1.5, 0.8 |
+| Three together: 10% turned away, let go after 16, 10% trapped | 2.4 |
+| Three together: 20%, after 8, 20% | 1.4 |
+| Three together: 40%, after 4, 40% | 0.9 |
+
+**The exit wall can fail often.** The gain falls about in proportion to the share of swimmers it turns
+away, and is still 1.8 times when it misses 80%. They come back and get another chance. Letting go early costs
+more: a swimmer has to be held for about the length of the wall to keep more than half of the gain.
+
+**The other walls must hardly ever trap swimmers.** If they hold only 5% of their visitors, the gain falls
+from 5.7 to 3.4. The guided rule works best with slow turners, and those stay trapped longest. Faster turning frees
+them, but then they also leave the exit wall sooner. So with leaky walls there is a best run length
+again, about 4 to 25.
+
+**Scattered angles help.** Swimmers that leave the exit wall at exactly 20 or 40 degrees gain nothing. If the
+angles are scattered, some swimmers stay pointed into the wall and slide to the exit. At a mean of 20 degrees the gain
+appears once the scatter is above 10 degrees, and at a mean of 40 degrees it takes more than 20.
+
+**Small faults add up.** With 20% missed, 20% trapped and an early release, 1.4 times is left. Twice
+those shares and an even earlier release leave nothing.
+
+Half the step and another seed changed the times by up to 14% and the gains by up to about 10%. Counting a visit as over at
+0.1 or 0.4 instead of 0.2 changed the times checked by up to about 15%. The imperfections are simple models, not
+measurements of real walls.
+
 ## Comparison with published work
 
 A literature search in December 2026 found that most of these effects are already known.

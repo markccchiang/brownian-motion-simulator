@@ -101,6 +101,10 @@ wall keeps bringing them back. With more diffusion, a slightly bowed wall still 
 
 ![From box to circle](../results/box_to_circle.png)
 
+**It survives imperfect walls, if the other walls rarely trap swimmers.** The exit wall can turn away 40% of its
+visitors and still leave a gain of 3.9 times. But if the other walls trap only 5% of theirs, it falls from 5.7 to 3.4. With 20% of both,
+and an exit wall that also lets go early, 1.4 times is left. [Details](active-motion.md#imperfect-walls).
+
 ## How far to trust it
 
 - **Agreement with theory and published work.** The simulation reproduces formulas for
@@ -112,7 +116,7 @@ wall keeps bringing them back. With more diffusion, a slightly bowed wall still 
   20% in the box, far less than the gains reported.
 - **Idealised walls.** The gain needs swimmers that keep pushing on the exit wall. Algae tend to
   leave walls at 30° to 50°, and many bacteria line up with them, so they would gain little or
-  less. The guided rule also assumes that one chamber can have two kinds of wall, which
+  less, unless their leaving angles are widely scattered. The guided rule also assumes that one chamber can have two kinds of wall, which
   we have not tried to design.
 - **Left out.** Fluid flow, collisions between swimmers, shapes other than disks, and three
   dimensions.
@@ -158,9 +162,10 @@ uv run python -m cases.circular_chamber
 uv run python -m cases.wall_angles
 uv run python -m cases.guided_checks
 uv run python -m cases.box_to_circle
+uv run python -m cases.imperfect_walls
 ```
 
-Each takes up to about 90 seconds, except the last two (up to four minutes), and all use fixed random seeds. The data are in
+Each takes up to about 90 seconds, except `guided_checks` and `box_to_circle` (up to four minutes), and all use fixed random seeds. The data are in
 [`results/`](../results).
 
 ---
