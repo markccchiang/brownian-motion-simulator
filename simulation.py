@@ -88,6 +88,21 @@ def turn_away(heading, away):
     return np.where((away != 0).any(axis=1), np.arctan2(direction[:, 1], direction[:, 0]), heading)
 
 
+def leave_at(heading, away, angle):
+    """Turn swimmers that head into a wall they hit, so that they leave it at this angle.
+
+    The angle, in radians, is measured from the wall: 0 lines them up with it. They keep
+    their direction along the wall. In a corner, they are mirrored away from both walls.
+    """
+    x, y = np.cos(heading), np.sin(heading)
+    into = (away[:, 0] * x < 0) | (away[:, 1] * y < 0)
+    along, off = np.cos(angle), np.sin(angle)
+    new_x = np.where(away[:, 0] != 0, away[:, 0] * off, np.copysign(along, x))
+    new_y = np.where(away[:, 1] != 0, away[:, 1] * off, np.copysign(along, y))
+    turned = np.where((away != 0).all(axis=1), turn_away(heading, away), np.arctan2(new_y, new_x))
+    return np.where(into, turned, heading)
+
+
 def uniform_right(particles, rng, box=BOX):
     """Return positions spread evenly over the right chamber."""
     _, x_max, y_min, y_max = box

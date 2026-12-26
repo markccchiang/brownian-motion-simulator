@@ -4,11 +4,11 @@
 
 *Research summary, draft of December 2026. Not peer reviewed.*
 
-**Self-propelled particles leave a chamber much sooner if they can slide along the wall
-near the exit but are turned away by the other walls.** In simulations of a box, this was
-about 4 times faster than the best result when all walls act alike. The gain was 1.7 times in a
-circular chamber. We have not found this combination in published work and would like to
-know if it is known.
+**Self-propelled particles leave a box much sooner if they push along the wall with the
+exit but are turned away by the other walls.** In simulations, this was 3.5 to 5 times
+faster than the best rule we tried that treats all walls alike. It does not hold in a circular
+chamber, where swimmers that line up with the whole wall do better still. We have not found this
+combination in published work and would like to know if it is known.
 
 ## Question
 
@@ -25,11 +25,14 @@ Can a chamber keep the first effect and lose the second?
 
 Each swimmer moves at speed `v`, its heading diffuses at a turning rate `Dr`, and it also
 diffuses with constant `D`. Swimmers don't affect each other, and there is no fluid flow.
-Three wall rules are compared:
+Three wall rules are compared first:
 
 - **Push:** all walls stop a swimmer but leave its heading unchanged.
 - **Bounce:** all walls turn a swimmer away, at the mirrored angle.
 - **Guided:** the wall with the exit acts as in push, and the others as in bounce.
+
+A later comparison adds walls that swimmers leave at a set angle, including 0, which lines them up
+with the wall.
 
 ![One example path for each rule](../results/example_paths.png)
 
@@ -64,26 +67,35 @@ doubles their escape time, against 11 times for bounce. The left panel shows thi
 from 1.5 to 12 deep, guided escape was always fastest. For slow turners its lead over
 bounce grew with the chamber, from about 4 to 8 times.
 
-**In a circle, there is a best amount of guiding wall.** Swimmers push along an arc around the
-exit and bounce elsewhere. A short arc catches few swimmers and a long one traps them. The best
-arc shrinks as turning slows, from about 170° to 57° of the wall in the cases tried. If
-each rule uses the best turning rate tried for it (only three for the guided rule), the gain is 1.7 times. For the slowest turners tried
-it is 7.9 times.
+**The other walls can do almost anything but hold swimmers.** With the exit wall as in push, slow
+turners escaped in 128 to 218 whether the other walls bounced them, lined them up or sent
+them off at any angle. The best single rule for all walls, lining up, took 592 ± 22.
 
-![Circular chamber](../results/circular_chamber.png)
+**The exit wall has to hold them.** If swimmers line up with it instead of pushing on it, most of the
+gain is lost, and if they leave it at 30° or more, all of it. The left panel shows every
+combination.
+
+![Other wall rules](../results/wall_angles.png)
+
+**In a circle, lining up with the whole wall is better.** There, swimmers can push along an arc
+around the exit and bounce elsewhere. This beats push and bounce, and there is a best arc, which
+shrinks from about 170° to 57° as turning slows. But slow turners that line up with the whole
+curved wall follow it to the exit, and escape sooner still: in 7.3 against 12.4 for the best
+arc, in units of radius over speed. On flat walls they drift off or slide past the exit.
 
 ## How far to trust it
 
 - **Agreement with theory and published work.** The simulation reproduces formulas for
   escape by plain diffusion in the box and the circle. In the circle, push is fastest at
-  a persistence length `v / Dr` of 1.88 radii, close to the published estimate of 2.
+  a persistence length `v / Dr` of 1.88 radii, close to the published estimate of 2, and swimmers
+  that line up take 4.12 ± 0.05, against 4.09 from Angelani (2024).
 - **Robustness.** The pattern is the same with half-size steps and other random seeds, and in
   the box at half and double the speed. Step size changes escape times by up to about
-  14% in the box, far less than the gains reported.
-- **Idealised walls.** Real swimmers do neither of the two things exactly. Algae tend to leave
-  walls at a typical angle, and some bacteria line up with them. The guided rule also
-  assumes that one chamber can have two kinds of wall, which we have not tried to
-  design.
+  20% in the box, far less than the gains reported.
+- **Idealised walls.** The gain needs swimmers that keep pushing on the exit wall. Algae tend to
+  leave walls at 30° to 50°, and many bacteria line up with them, so they would gain little or
+  less. The guided rule also assumes that one chamber can have two kinds of wall, which
+  we have not tried to design.
 - **Left out.** Fluid flow, collisions, swimmer size and shape, three dimensions, and exits
   away from the middle of the wall.
 - **Explanation only partly tested.** Guided times grow with the length of the wall, as
@@ -98,9 +110,9 @@ derivations below have not been checked independently.
 | --- | --- |
 | Walls guide swimmers to openings | Known: Khatami and others (2016), Caprini and others (2019), Souzy and others (2022) |
 | Walls trap slow turners, so one turning rate is best | Known: Debnath and others (2021), Angelani (2024) |
-| The best rate depends on the wall rule | Known: Angelani (2024) |
-| Different rules near the exit and elsewhere give a much faster escape | Not found |
-| A best length of guiding wall | Not found |
+| The best rate depends on the wall rule, and lining up gives fast escape from a circle | Known: Angelani (2024) |
+| In a box, a different rule for the exit wall gives a much faster escape | Not found |
+| In a circle, a best length of guiding wall when swimmers push | Not found |
 | Slow turners in a circle take longer than the published formula, because they lag behind their heading | Not found |
 
 The search covered openly available papers and did not follow every citation, so "not
@@ -108,7 +120,7 @@ found" does not mean new. Full details are in the [references](references.md#sel
 
 ## Questions for a reader who knows the field
 
-1. Is the guided effect, or a best length of guiding wall, already known, perhaps under another name?
+1. Is the guided effect in a box already known, perhaps under another name?
 2. Is the [lag correction](active-motion.md#against-published-results) sound? It uses the
    Milne length of a particle with inertia, and gives 368 where the simulation gives
    366 ± 9 and the published formula 322.
@@ -124,9 +136,10 @@ uv run python -m cases.example_paths
 uv run python -m cases.guided_escape
 uv run python -m cases.chamber_size
 uv run python -m cases.circular_chamber
+uv run python -m cases.wall_angles
 ```
 
-Each takes up to about 80 seconds, and all use fixed random seeds. The data are in
+Each takes up to about 90 seconds, and all use fixed random seeds. The data are in
 [`results/`](../results).
 
 ---

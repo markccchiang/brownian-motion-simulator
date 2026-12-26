@@ -19,12 +19,13 @@ GUIDES = (0.0, 0.1, 0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, FULL)  # angle of th
 GUIDE_LENGTHS = (2.0, 10.0, 100.0)
 
 
-def disk_escapes(guide, speed, turning, opening, dt, particles, diffusion, seed, spread=False):
+def disk_escapes(guide, speed, turning, opening, dt, particles, diffusion, seed, spread=False, angle=None):
     """Return each swimmer's escape time from a disk of radius 1.
 
     Swimmers push against the wall within an arc of angle guide centred on the
-    opening, and bounce off the rest of it: 0 means bounce, and 2 pi push. They
-    start at the centre, or spread evenly over the disk.
+    opening, and bounce off the rest of it: 0 means bounce, and 2 pi push. With an
+    angle, they leave the rest at that angle to the wall instead of the mirrored one.
+    They start at the centre, or spread evenly over the disk.
     """
     rng = np.random.default_rng(seed)
     sigma = step_sigma(diffusion, dt)
@@ -41,17 +42,23 @@ def disk_escapes(guide, speed, turning, opening, dt, particles, diffusion, seed,
         positions, left, hit = disk_step(positions, sigma, rng, opening, move)
         if hit.any() and guide < 2 * np.pi:
             wall = np.arctan2(positions[hit, 1], positions[hit, 0])
-            heading[hit] = bounce(heading[hit], wall, guide)
+            heading[hit] = bounce(heading[hit], wall, guide, angle)
         if left.any():
             times.extend([i * dt] * np.count_nonzero(left))
             positions, heading = positions[~left], heading[~left]
     return np.array(times)
 
 
-def bounce(heading, wall, guide):
-    """Mirror headings that point out of the disk, at wall angles outside the guiding arc."""
+def bounce(heading, wall, guide, angle=None):
+    """Turn headings that point out of the disk, at wall angles outside the guiding arc.
+
+    They are mirrored, or leave at the given angle from the wall, in radians.
+    """
     turn = (np.abs(wall) > guide / 2) & (np.cos(heading - wall) > 0)
-    return np.where(turn, np.pi + 2 * wall - heading, heading)
+    if angle is None:
+        return np.where(turn, np.pi + 2 * wall - heading, heading)
+    # The direction along the wall is kept.
+    return np.where(turn, wall + np.copysign(np.pi / 2 + angle, np.sin(heading - wall)), heading)
 
 
 def step_time(length, dt):

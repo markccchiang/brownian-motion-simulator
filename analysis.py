@@ -99,6 +99,14 @@ def slow_disk_escape_time(opening, speed, turning, lag=True):
     return 1 / speed + arc / (2 * np.pi) * at_wall
 
 
+def aligned_disk_escape_time(opening, speed):
+    """Mean time to swim out of a disk of radius 1 from its centre, lined up with the wall.
+
+    For swimmers that never turn on their own. From Angelani (2024), figure 4.
+    """
+    return (1 + (2 * np.pi - opening) ** 2 / (4 * np.pi)) / speed
+
+
 def box_density(x, t, x0, low, high, diffusion, terms=200):
     """Density at time t of particles from x0, between reflecting walls."""
     length = high - low

@@ -348,10 +348,50 @@ on the opening, and bounce off the rest of the wall.
   such point, except for swimmers heading exactly at the wall.
 - So the slower the turning, the smaller the best arc.
 - If every rule may use its best persistence length, the gain is only 1.7 times.
+- Push and bounce are not the only plain rules. Swimmers that
+  [line up with the wall](#walls-between-push-and-bounce) can escape faster than with any of
+  these arcs.
 
 The best arcs are the best of eleven tried, and the minima are shallow. Repeats with half
 the time step and another seed, and with an opening of 0.2, gave the same pattern. With the
 wider opening the gains are smaller: 1.6, 3.9 and 2.6 times.
+
+## Walls between push and bounce
+
+```sh
+uv run python -m cases.wall_angles     # uses most CPU cores for about a minute and a half
+```
+
+Real swimmers neither push nor bounce exactly. Many bacteria line up with a wall, and in the
+experiments of Souzy and others (2022) algae left walls at a typical angle, roughly 30 to
+50 degrees from the wall. Here a swimmer that hits a wall leaves it at a set angle: 0 degrees
+lines it up with the wall, and 90 sends it straight off. The exit wall and the other walls
+can have different rules.
+
+![Walls between push and bounce](../results/wall_angles.png)
+
+**In the box, only pushing on the exit wall gives the large gain.** For slow turners
+(`Dr = 0.005`), swimmers that push on the exit wall escape in 128 to 218, whatever the
+other walls do, as long as swimmers don't push on them too. The best single rule for all walls,
+lining up, takes 592 ± 22, so mixing rules is 4.6 times faster. At `Dr = 0.05` the gain is 2.1
+times.
+
+**Leaving the exit wall soon undoes most of the gain.** With bounce elsewhere, the time is 151 if
+swimmers push on the exit wall, 381 if they line up with it, 551 if they leave at 10 degrees and
+840 at 30 degrees. That last one is no better than bounce everywhere (867). Swimmers that line up
+with a flat wall soon drift off it, or slide past the exit.
+
+**In the circle, one rule for the whole wall can beat the guiding arc.** Slow turners that line up
+with a curved wall keep running into it, so they follow it round to the exit. At a persistence
+length of 100 they escape in 7.3 ± 0.2, against 28.0 ± 0.8 for an arc of 57 degrees and 12.4 for the
+best arc at any length in the [circular chamber](#circular-chamber) study. Without diffusion, the
+limit for slow turners is 4.09 (Angelani, 2024), and a simulation gives 4.12 ± 0.05.
+
+Halving the step in the box made times up to 18% shorter without changing the order of the
+main cases. For speeds of 0.32 and 1.28 in the box, the best mixed rule was still more than 5
+times faster than the best single rule, when each used its best of four run lengths.
+Leaving angles here are fixed, while real ones vary, and swimmers have no size, which could matter
+at the edges of the exit.
 
 ## Comparison with published work
 
@@ -364,7 +404,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | The best rate depends on the wall rule, and disappears when walls don't hold swimmers | Known: Angelani (2024), for run-and-tumble swimmers on a line and in a circle |
 | Slow turners are held up at walls | Known: Angelani explains the best rate as time in the bulk against time at the walls |
 | Walls guide swimmers to an opening | Known: seen in experiments with algae by Souzy and others (2022), and in simulations of a maze by Khatami and others (2016) and of a wedge-shaped channel by Caprini and others (2019) |
-| Guiding swimmers near the opening and turning them away elsewhere gives a much faster escape than either plain rule | Not found in this search |
+| Guiding swimmers near the opening and turning them away elsewhere gives a much faster escape than one rule for all walls, in a box but not in a circle | Not found in this search |
 
 Some differences are worth noting:
 
@@ -376,7 +416,8 @@ Some differences are worth noting:
   ones ordinary diffusion shortens it.
 - **Wall rules.** Angelani's rule without alignment is the same idea as push. In two
   dimensions the alternative there is to turn swimmers *along* the wall, not away from it
-  as bounce does. The reversing wall was studied only on a line.
+  as bounce does. The reversing wall was studied only on a line. The
+  [last study](#walls-between-push-and-bounce) adds that alternative.
 - **Different rules on different walls.** On Angelani's line, the exit is one end and only the
   other end has a wall rule. None of the papers read here gives a wall with an exit in it one
   rule and the other walls another.
