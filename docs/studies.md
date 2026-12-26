@@ -2,7 +2,7 @@
 
 # Studies
 
-Each study compares the simulation with a textbook formula, except eight of the last eleven,
+Each study compares the simulation with a textbook formula, except nine of the last twelve,
 which explore questions without one.
 
 | Study | What it shows | Script |
@@ -27,6 +27,7 @@ which explore questions without one.
 | [From box to circle](active-motion.md#from-box-to-circle) | Why the guided rule wins in a box but not in a circle | `cases.box_to_circle` |
 | [Imperfect walls](active-motion.md#imperfect-walls) | How much of the gain survives when walls hold or turn away swimmers only some of the time | `cases.imperfect_walls` |
 | [Circling swimmers](active-motion.md#circling-swimmers) | How swimmers that turn steadily find the exit, against published results, and how much of the gain is left | `cases.circling_swimmers` |
+| [Sorting by turning direction](active-motion.md#sorting-by-turning-direction) | How an exit off centre separates swimmers that turn left from those that turn right | `cases.sorting_swimmers` |
 
 ## Running a study
 
@@ -38,7 +39,7 @@ uv run python -m cases.free_diffusion
 
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
-`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls` and `cases.circling_swimmers` use several CPU cores and take up to about
+`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers` and `cases.sorting_swimmers` use several CPU cores and take up to about
 90 seconds. `cases.guided_checks` takes up to three minutes and `cases.box_to_circle` up to four. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add

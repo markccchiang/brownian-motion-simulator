@@ -45,6 +45,7 @@ guided_checks
 box_to_circle
 imperfect_walls
 circling_swimmers
+sorting_swimmers
 :::
 
 :::{toctree}

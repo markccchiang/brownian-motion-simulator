@@ -606,7 +606,54 @@ Half the step and another seed changed the times by up to 16% and the gains by u
 the disk and with almost no noise changed by up to 6%.
 
 Every swimmer here turns the same way at the same rate. The exit is in the middle of the wall, so the direction doesn't
-matter; for an exit off centre it could, which was not tested.
+matter. The [next study](#sorting-by-turning-direction) moves the exit.
+
+## Sorting by turning direction
+
+```sh
+uv run python -m cases.sorting_swimmers     # uses most CPU cores for about a minute
+```
+
+If the exit is not in the middle, swimmers that circle counterclockwise and clockwise are no longer equal. Can a plain
+box sort them? The exit is on the left wall, and here its centre is 1 above the middle, halfway to the upper corner.
+All swimmers have a run length of 25.
+
+![Sorting by turning direction](../results/sorting_swimmers.png)
+
+`v` times the mean escape time, with the ratio of the two:
+
+| Rule | Radius of the circle | Counterclockwise | Clockwise | Clockwise / counterclockwise |
+| --- | --- | --- | --- | --- |
+| Push | 2.5 | 14.8 ± 0.2 | 39.3 ± 0.8 | 2.66 ± 0.07 |
+| Push | 1 | 46.4 ± 1.1 | 89.6 ± 2.1 | 1.93 ± 0.06 |
+| Bounce | 1 | 60.8 ± 1.3 | 60.9 ± 1.3 | 1.00 ± 0.03 |
+| Lines up | 2.5 | 27.5 ± 0.6 | 86.5 ± 1.9 | 3.14 ± 0.10 |
+| Guided, bounce elsewhere | 2.5 | 22.3 ± 0.5 | 12.4 ± 0.2 | 0.56 ± 0.02 |
+| Guided, bounce elsewhere | 1 | 94.2 ± 2.1 | 16.6 ± 0.3 | 0.18 ± 0.01 |
+| Guided, 45° elsewhere | 1 | 81.2 ± 1.9 | 19.4 ± 0.4 | 0.24 ± 0.01 |
+
+**The wall rule decides which kind leaves first.** With push and lining up it is the counterclockwise swimmers, with the
+guided rules the clockwise ones. Bounce hardly sorts at all. With the exit in the middle there is no difference, as there must not
+be.
+
+**Why push favours one kind.** Counterclockwise swimmers go around the box counterclockwise, so they come down the
+exit wall from the upper corner. Without noise they leave the wall at a distance of one circle radius from that corner. The exit is close to it, so they
+reach it. Clockwise swimmers come up from the lower corner and often leave the wall too early. Without noise, only the
+counterclockwise ones can get out this way if the radius is between 2 and 2.8, and the tests confirm it.
+
+**Why the guided rule favours the other.** A counterclockwise swimmer that pushes on the exit wall ends up heading
+down. At the lower corner the bottom wall turns it back up, and its circling brings it back to the exit wall. So it is caught there. With the
+exit closed and a radius of 1, 40% of the counterclockwise swimmers were in the lower 1 x 1 corner and 2% in the upper one, against
+8% each if spread evenly. For clockwise ones it is the upper corner, next to the exit.
+
+**A large ratio does not mean clean sorting.** Start with equal numbers, use the guided rule and a radius of 1. Once half of
+the faster kind is out, 78% of those outside are of that kind, although the mean times differ almost sixfold, because slower
+swimmers that start near the exit leave early too. The rest inside gets purer with time: 87% are of the slower kind once 90% of the faster one has left.
+Moving the exit into the corner gives a ratio of 18, and 88% outside.
+
+Half the step and another seed changed the times by up to 16%, the ratios by up to 14%, the shares outside by up to 4 points and
+those inside by up to 8. Run lengths of 10 and 100 gave the same pattern. A longer run length mostly
+sorts better. Swimmers don't affect each other here.
 
 ## Comparison with published work
 
@@ -623,6 +670,8 @@ Full details are in the [references](references.md#self-propelled-particles).
 | With little diffusion, this gain needs a flat wall around the exit, because lined-up swimmers slide past an exit in it | Not found in this search. Khatami and others (2016) found that wall curvature changes how fast swimmers find openings in a maze, for swimmers that push on walls. Fily and others (2014) described the motion along a flat wall |
 | Circling swimmers that push escape fastest when their circle is a little larger than the chamber | Known for a circular chamber: Upadhyaya and Akella (2024); Iyaniwura and others (2026) also found a best circling rate in a disk. Van Teeffelen and Löwen (2008) described the sliding along walls, in a channel. For a box, not found |
 | Circling removes most of the guided rule's gain in a box | Not found in this search |
+| Circling swimmers can be sorted by the direction they turn | Known, with other means: a ring of tilted obstacles (Mijalkov and Volpe, 2013), rows of obstacles (Reichhardt and Olson Reichhardt, 2013; Ai and others, 2015) |
+| An exit off centre in a plain box sorts them, and the wall rule decides which kind leaves first | Not found in this search |
 | A curved wall leads lined-up swimmers to the exit | Known for points: Angelani (2024). For rods in a channel, Simma and others (2026) report the opposite: sliding along a circular wall keeps them from the exit. Rods have to turn to fit through, which may be the reason, but this was not tested here |
 
 Some differences are worth noting:

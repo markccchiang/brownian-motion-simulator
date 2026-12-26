@@ -70,6 +70,10 @@ Reviews:
 Escape and walls. The [comparison with published work](active-motion.md#comparison-with-published-work)
 says how these relate to the studies here:
 
+- **B. Ai, Y. He and W. Zhong**, "Chirality separation of mixed chiral microswimmers in a periodic channel",
+  [*Soft Matter* 11, 3852 (2015)](https://doi.org/10.1039/C5SM00651A),
+  [arXiv:1505.02338](https://arxiv.org/abs/1505.02338). Read in part:
+  [sorting](active-motion.md#sorting-by-turning-direction)
 - **L. Angelani**, "Optimal escapes in active matter",
   [*European Physical Journal E* 47, 9 (2024)](https://doi.org/10.1140/epje/s10189-023-00402-7),
   [arXiv:2311.11873](https://arxiv.org/abs/2311.11873)
@@ -93,6 +97,10 @@ says how these relate to the studies here:
   [*Biophysical Journal* 90, 400 (2006)](https://doi.org/10.1529/biophysj.105.069401),
   [arXiv:cond-mat/0506675](https://arxiv.org/abs/cond-mat/0506675). Read in part:
   [circling swimmers](active-motion.md#circling-swimmers)
+- **M. Mijalkov and G. Volpe**, "Sorting of chiral microswimmers",
+  [*Soft Matter* 9, 6376 (2013)](https://doi.org/10.1039/C3SM27923E),
+  [arXiv:1212.6504](https://arxiv.org/abs/1212.6504). Read in part:
+  [sorting](active-motion.md#sorting-by-turning-direction)
 - **E. Q. Z. Moen and others**, "Trapping of active Brownian and run-and-tumble particles:
   A first-passage time approach",
   [*Physical Review Research* 4, 043012 (2022)](https://doi.org/10.1103/PhysRevResearch.4.043012),
@@ -101,6 +109,10 @@ says how these relate to the studies here:
   particles in circular domains",
   [*Physical Review E* 102, 042617 (2020)](https://doi.org/10.1103/PhysRevE.102.042617),
   [arXiv:2007.07864](https://arxiv.org/abs/2007.07864)
+- **C. Reichhardt and C. J. Olson Reichhardt**, "Dynamics and separation of circularly moving particles in
+  asymmetrically patterned arrays", [*Physical Review E* 88, 042306 (2013)](https://doi.org/10.1103/PhysRevE.88.042306),
+  [arXiv:1307.0755](https://arxiv.org/abs/1307.0755). Read in part:
+  [sorting](active-motion.md#sorting-by-turning-direction)
 - **B. Simma and others**, "Geometry-induced orientational trapping dictates escape of active
   rods in corrugated channels", [*APS Open Science* 1, 000252 (2026)](https://doi.org/10.1103/myz6-pmy4),
   [arXiv:2611.25563](https://arxiv.org/abs/2611.25563)

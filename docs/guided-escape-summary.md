@@ -111,6 +111,9 @@ It is still 3.7 for circles about three times larger. [Details](active-motion.md
 
 ![Circling swimmers](../results/circling_swimmers.png)
 
+With an exit off centre, such swimmers are also sorted by the direction they turn, and the guided rule favours the opposite kind to
+push. [Details](active-motion.md#sorting-by-turning-direction).
+
 ## How far to trust it
 
 - **Agreement with theory and published work.** The simulation reproduces formulas for
@@ -143,6 +146,7 @@ derivations below have not been checked independently.
 | With little diffusion, this gain needs a flat wall around the exit, because lined-up swimmers slide past an exit in it | Not found, but wall curvature is known to matter for finding openings in a maze (Khatami and others, 2016) |
 | Swimmers that circle escape fastest from a circular chamber at one circling rate | Known: Upadhyaya and Akella (2024) |
 | In a box, circling removes most of the gain | Not found |
+| An exit off centre sorts circling swimmers by direction, and the wall rule decides which kind leaves first | Not found. Sorting them with obstacles is known: Mijalkov and Volpe (2013) |
 | In a circle, a best length of guiding wall when swimmers push | Not found |
 | Slow turners in a circle take longer than the published formula, because they lag behind their heading | The general formula is known: Hagan and others (1989), for particles driven by noise with a short memory. Its use for swimmers in a circle was not found |
 
@@ -172,6 +176,7 @@ uv run python -m cases.guided_checks
 uv run python -m cases.box_to_circle
 uv run python -m cases.imperfect_walls
 uv run python -m cases.circling_swimmers
+uv run python -m cases.sorting_swimmers
 ```
 
 Each takes up to about 90 seconds, except `guided_checks` and `box_to_circle` (up to four minutes), and all use fixed random seeds. The data are in

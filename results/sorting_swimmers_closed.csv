@@ -1,0 +1,15 @@
+# particles of each kind: 2000
+# D: 0.005
+# speed: 0.08
+# run length: 25.0
+# sigma: 0.05
+# seed: 1
+# rules: 0 = push, 1 = bounce, 2 = lines up, 3 = guided (bounce elsewhere), 4 = guided (leave others at 45 degrees)
+# circle radius: 1.0
+# turning: counterclockwise
+rule,upper_corner,lower_corner
+0,0.0647717,0.0666553
+1,0.082859,0.082086
+2,0.0683387,0.06955
+3,0.019141,0.400113
+4,0.0188787,0.399122

@@ -69,6 +69,10 @@ Two-Dimensional Domains", [*J. Stat. Phys.* 158, 192 (2015)](https://doi.org/10.
 
 ## Self-propelled particles
 
+(ref-ai)=
+**B. Ai, Y. He and W. Zhong**, "Chirality separation of mixed chiral microswimmers in a periodic channel",
+[*Soft Matter* 11, 3852 (2015)](https://doi.org/10.1039/C5SM00651A).
+
 (ref-angelani)=
 **L. Angelani**, "Optimal escapes in active matter",
 [*Eur. Phys. J. E* 47, 9 (2024)](https://doi.org/10.1140/epje/s10189-023-00402-7).
@@ -97,9 +101,17 @@ Two-Dimensional Domains", [*J. Stat. Phys.* 158, 192 (2015)](https://doi.org/10.
 **E. Lauga and others**, "Swimming in Circles: Motion of Bacteria near Solid Boundaries",
 [*Biophys. J.* 90, 400 (2006)](https://doi.org/10.1529/biophysj.105.069401).
 
+(ref-mijalkov)=
+**M. Mijalkov and G. Volpe**, "Sorting of chiral microswimmers",
+[*Soft Matter* 9, 6376 (2013)](https://doi.org/10.1039/C3SM27923E).
+
 (ref-moen)=
 **E. Q. Z. Moen and others**, "Trapping of active Brownian and run-and-tumble particles: A first-passage time
 approach", [*Phys. Rev. Research* 4, 043012 (2022)](https://doi.org/10.1103/PhysRevResearch.4.043012).
+
+(ref-reichhardt)=
+**C. Reichhardt and C. J. Olson Reichhardt**, "Dynamics and separation of circularly moving particles in asymmetrically
+patterned arrays", [*Phys. Rev. E* 88, 042306 (2013)](https://doi.org/10.1103/PhysRevE.88.042306).
 
 (ref-romanczuk)=
 **P. Romanczuk and others**, "Active Brownian particles",
