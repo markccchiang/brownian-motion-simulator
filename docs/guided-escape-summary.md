@@ -92,6 +92,15 @@ shrinks from about 170° to 57° as turning slows. But slow turners that line up
 curved wall follow it to the exit, and escape sooner still: in 7.3 against 12.4 for the best
 arc, in units of radius over speed. On flat walls they drift off or slide past the exit.
 
+**A flat wall around the exit makes the difference.** We changed the chamber step by step from a square
+to a circle, with everything else the same. With little diffusion, a circle with one long flat wall that
+holds the exit gives nearly the same gain as the square (4.2 against 4.4), and a square whose exit wall is slightly
+bowed gives none. Lined-up swimmers drift off a flat wall and slide past the exit, while a curved
+wall keeps bringing them back. With more diffusion, a slightly bowed wall still leaves a gain of 2 to 4.
+[Details](active-motion.md#from-box-to-circle).
+
+![From box to circle](../results/box_to_circle.png)
+
 ## How far to trust it
 
 - **Agreement with theory and published work.** The simulation reproduces formulas for
@@ -147,9 +156,10 @@ uv run python -m cases.chamber_size
 uv run python -m cases.circular_chamber
 uv run python -m cases.wall_angles
 uv run python -m cases.guided_checks
+uv run python -m cases.box_to_circle
 ```
 
-Each takes up to about 90 seconds, except the last (up to three minutes), and all use fixed random seeds. The data are in
+Each takes up to about 90 seconds, except the last two (up to four minutes), and all use fixed random seeds. The data are in
 [`results/`](../results).
 
 ---

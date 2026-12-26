@@ -107,6 +107,25 @@ def aligned_disk_escape_time(opening, speed):
     return (1 + (2 * np.pi - opening) ** 2 / (4 * np.pi)) / speed
 
 
+def touch_chance(flat, width, index):
+    """Return the chance that a swimmer sliding along a flat wall touches it again within the exit.
+
+    The swimmer starts on the wall, lined up with it, at one end. The exit is in the
+    middle. index is 1/2 if it leaves the wall by diffusion, and 1/4 if its heading
+    diffuses (the last touch before a time t is at t * z, with z from a beta distribution).
+    """
+    start = (flat - width) / (flat + width)
+    # The density z^(index - 1) (1 - z)^(-index) is singular at both ends. A new variable for
+    # each end removes that: z^index up to the middle, and (1 - z)^(1 - index) beyond it.
+    middle = max(start, 0.5)
+    total = 0.0
+    for low, high, power in ((start, middle, index), (0.0, 1 - middle, 1 - index)):
+        s = np.linspace(low**power, high**power, 2001)
+        x = ((s[1:] + s[:-1]) / 2) ** (1 / power)
+        total += ((1 - x) ** -power).sum() * (s[1] - s[0]) / power
+    return np.sin(np.pi * index) / np.pi * total
+
+
 def box_density(x, t, x0, low, high, diffusion, terms=200):
     """Density at time t of particles from x0, between reflecting walls."""
     length = high - low

@@ -440,6 +440,66 @@ The corner values come from a larger run than the figure, which has 300 swimmers
 gives 1.5 and 2.2. With 2,000 swimmers (`-n 2000 --seed 101`) the gains are 1.25 ± 0.04 and
 1.97 ± 0.05. With 1,000 swimmers and half the step they are 1.16 ± 0.05 and 1.94 ± 0.06.
 
+## From box to circle
+
+```sh
+uv run python -m cases.box_to_circle     # uses most CPU cores for up to four minutes
+```
+
+The guided rule wins by about 4 times or more in a box and loses in a circle. What about the shape decides this?
+The two earlier studies also differed in exit size, diffusion and starting points. Here all of
+these are the same, and only the shape changes. Every chamber has the area of a circle of radius
+1 and an exit 0.2 wide, and swimmers have speed 1 and start spread evenly. Four families are tried:
+
+- **Polygons** with 4 to 24 sides and the exit in the middle of a side.
+- **Squares with round corners**, down to short flat walls.
+- **A circle with one flat wall** that holds the exit. It has no square corners.
+- **A square whose exit wall is bowed** outwards. It keeps its corners.
+
+![From box to circle](../results/box_to_circle.png)
+
+Guided swimmers push along the wall near the exit and leave the rest at 45 degrees. The length of
+the guiding wall is chosen as well as the run length. The best settings from a first search are
+run again with new random numbers, so having more settings to try does not favour a rule.
+
+| Chamber (little diffusion, `D = 0.0001`) | Flat exit wall | Best single rule | Guided | Gain |
+| --- | --- | --- | --- | --- |
+| Square | 1.77 | 26.3 ± 0.7 (push) | 6.0 ± 0.1 | 4.4 |
+| Circle with a flat wall | 1.5 | 25.0 ± 0.7 (push) | 6.0 ± 0.1 | 4.2 |
+| Hexagon | 1.10 | 19.6 ± 0.5 (line up) | 10.3 ± 0.3 | 1.9 |
+| Circle with a flat wall | 1.0 | 19.9 ± 0.5 (push) | 9.5 ± 0.2 | 2.1 |
+| Square with round corners | 0.9 | 17.1 ± 0.4 (line up) | 8.5 ± 0.2 | 2.0 |
+| Circle with a flat wall | 0.4 | 9.2 ± 0.2 (line up) | 9.5 ± 0.2 | 1.0 |
+| Circle | none | 4.0 ± 0.1 (line up) | 9.6 ± 0.2 | 0.4 |
+| Square, exit wall bowed by 0.1 | none | 5.3 ± 0.1 (line up) | 7.1 ± 0.2 | 0.75 |
+
+**With little diffusion, the flat wall around the exit decides, not the corners.** A circle with one long flat wall
+behaves like the square, and the gain falls in a similar way with the length of that wall in all three
+families. It is gone once the wall is about twice as long as the exit is wide. Bowing the
+square's exit wall by 0.1, about 6% of its length, is enough to make one rule for all walls the best.
+
+**Lined-up swimmers slide past an exit in a flat wall.** On a curved wall they keep running into
+the wall, so they are on it when they reach the exit. On a flat wall they drift off it, and pass
+the exit unless they happen to touch the wall again just there. The chance of that depends only on the ratio
+of the wall's length `s` to the exit's width `w`. If diffusion takes them off the wall, it is
+
+```
+p = (2/pi) arccos( sqrt( (s - w) / (s + w) ) )
+```
+
+which is 1 for `s = w` and 0.39 for a wall 5 times as long. If turning takes them off, it is smaller, 0.15.
+Each miss costs about one more trip round the chamber. That predicts the escape time with nothing fitted (lower right panel). With
+diffusion only, it agrees within errors. With turning only, simulated times are 8 to 19% lower, and still
+about 7 to 10% lower with steps 4 times smaller, so there the formula is only an estimate.
+
+**More diffusion blurs the picture.** At `D = 0.032`, which matches the box of the other studies,
+the gain also falls from 4.3 in the square to 1.0 in the circle. But a bowed exit wall no longer removes it:
+it is still 2.1 for a bow of 0.2, because diffusion also takes lined-up swimmers off a
+gently curved wall.
+
+Halving the step changed the times by up to 11% and the gains checked by up to about 10%. Only a
+few run lengths and guide lengths were tried, so the best times are upper limits.
+
 ## Comparison with published work
 
 A literature search in December 2026 found that most of these effects are already known.
@@ -452,6 +512,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Slow turners are held up at walls | Known: Angelani explains the best rate as time in the bulk against time at the walls |
 | Walls guide swimmers to an opening | Known: seen in experiments with algae by Souzy and others (2022), and in simulations of a maze by Khatami and others (2016) and of a wedge-shaped channel by Caprini and others (2019) |
 | Guiding swimmers near the opening and turning them away elsewhere gives a much faster escape than one rule for all walls, in a box but not in a circle | Not found in this search |
+| With little diffusion, this gain needs a flat wall around the exit | Not searched for yet |
 
 Some differences are worth noting:
 
