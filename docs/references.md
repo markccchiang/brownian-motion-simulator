@@ -59,6 +59,9 @@ opened, so chapter and equation numbers are left out.
 - **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after
   Kramers", [*Reviews of Modern Physics* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251):
   [double well](forces.md#double-well)
+- **H. A. Kramers**, "Brownian motion in a field of force and the diffusion model of chemical reactions",
+  [*Physica* 7, 284 (1940)](https://doi.org/10.1016/S0031-8914%2840%2990098-2). Not read; its results are quoted in later papers:
+  [barrier crossing with inertia](forces.md#barrier-crossing-with-inertia)
 - **P. L. Krapivsky, K. Mallick and T. Sadhu**, "Large Deviations in Single-File Diffusion",
   [*Physical Review Letters* 113, 078101 (2014)](https://doi.org/10.1103/PhysRevLett.113.078101),
   [arXiv:1405.1014](https://arxiv.org/abs/1405.1014). Read in part:
@@ -73,6 +76,9 @@ opened, so chapter and equation numbers are left out.
 - **S. Lifson and J. L. Jackson**, "On the Self-Diffusion of Ions in a Polyelectrolyte Solution",
   [*Journal of Chemical Physics* 36, 2410 (1962)](https://doi.org/10.1063/1.1732899). Not read:
   [tilted washboard](forces.md#tilted-washboard)
+- **V. I. Mel'nikov and S. V. Meshkov**, "Theory of activated rate processes: Exact solution of the Kramers problem",
+  [*Journal of Chemical Physics* 85, 1018 (1986)](https://doi.org/10.1063/1.451844). Not read. The formula was checked in its limits and against the numerical solution:
+  [barrier crossing with inertia](forces.md#barrier-crossing-with-inertia)
 - **A. Pal and S. Reuveni**, "First Passage under Restart",
   [*Physical Review Letters* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603),
   [arXiv:1607.06048](https://arxiv.org/abs/1607.06048). Read in part:
@@ -86,6 +92,10 @@ opened, so chapter and equation numbers are left out.
   [*Physical Review Letters* 116, 170601 (2016)](https://doi.org/10.1103/PhysRevLett.116.170601),
   [arXiv:1512.01600](https://arxiv.org/abs/1512.01600). Only a summary was read:
   [stochastic resetting](active-motion.md#stochastic-resetting)
+- **L. Rondin and others**, "Direct measurement of Kramers turnover with a levitated nanoparticle",
+  [*Nature Nanotechnology* 12, 1130 (2017)](https://doi.org/10.1038/nnano.2017.198),
+  [arXiv:1703.07699](https://arxiv.org/abs/1703.07699). Only a summary was read:
+  [barrier crossing with inertia](forces.md#barrier-crossing-with-inertia)
 - **J.-F. Rupprecht, O. Bénichou, D. S. Grebenkov and R. Voituriez**, "Exit Time Distribution
   in Spherically Symmetric Two-Dimensional Domains",
   [*Journal of Statistical Physics* 158, 192 (2015)](https://doi.org/10.1007/s10955-014-1116-6),

@@ -158,6 +158,18 @@ def double_well_step(x, barrier, a, diffusion, dt, rng):
     return x - diffusion * slope * dt + rng.normal(scale=step_sigma(diffusion, dt), size=x.shape)
 
 
+def inertial_double_well_step(x, v, barrier, a, friction, thermal_speed, dt, rng):
+    """Return positions and velocities after one step of a particle with inertia in the double well.
+
+    Half a push by the force, then a step of Langevin motion without force, then the other half of the push.
+    """
+    def push(x):
+        return -4 * barrier * x / a**2 * ((x / a) ** 2 - 1) * thermal_speed**2 * dt / 2
+
+    x, v = langevin_step(x, v + push(x), friction, thermal_speed, dt, rng)
+    return x, v + push(x)
+
+
 def washboard_step(x, height, tilt, period, diffusion, dt, rng):
     """Return positions after one step in the potential height * cos(2 pi x / period) - tilt * x, in units of kT.
 

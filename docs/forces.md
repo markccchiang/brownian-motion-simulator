@@ -2,7 +2,8 @@
 
 # Forces and potentials
 
-Particles that feel a steady force or sit in a potential, with inertia ignored.
+Particles that feel a steady force or sit in a potential. Inertia is ignored, except in
+[one study](#barrier-crossing-with-inertia).
 
 ## Constant drift
 
@@ -78,6 +79,41 @@ time about 3% too long at 1 kT. No error was detected at 2, 4 and 5 kT, with sta
 errors of 1%. Lower the value for more accuracy.
 
 Reading: Risken; Hänggi, Talkner and Borkovec on reaction-rate theory.
+
+## Barrier crossing with inertia
+
+```sh
+uv run python -m cases.kramers_turnover     # uses most CPU cores for about a minute
+```
+
+The same double well, for particles with a mass. Without inertia, more friction always slows crossing down. With inertia, crossing is fastest at medium friction:
+
+- **High friction:** the particle creeps over the top and often turns back.
+- **Low friction:** the kicks are weak too, so it rarely gains enough energy to reach the top.
+
+![Barrier crossing with inertia](../results/kramers_turnover.png)
+
+Crossing rate for a barrier of 5 kT, over that of transition-state theory, `omega exp(-B) / (2 pi)`. The friction rate `gamma / m` is given over the angular frequency `omega` in a well:
+
+| Friction | Simulation | Numerical solution | Mel'nikov and Meshkov |
+| --- | --- | --- | --- |
+| 0.01 | 0.109 ± 0.002 | 0.109 | 0.139 |
+| 0.03 | 0.277 ± 0.005 | 0.272 | 0.328 |
+| 0.1 | 0.591 ± 0.009 | 0.593 | 0.655 |
+| 0.3 | 0.747 ± 0.012 | 0.746 | 0.782 |
+| 1 | 0.508 ± 0.008 | 0.490 | 0.518 |
+| 3 | 0.212 ± 0.004 | 0.207 | 0.224 |
+| 10 | 0.066 ± 0.001 | 0.064 | 0.070 |
+
+The numerical solution comes from the equation for the density of positions and velocities, without random numbers. The simulation agrees with it within 2.4 standard errors. At high friction it also agrees
+with the exact time of the [double-well study](#double-well), to about 1%.
+
+The formula of Mel'nikov and Meshkov (1986) covers all frictions but assumes a high barrier. At 5 kT it is 5% to 27% too high, and at 12 kT 2% to 10%.
+
+The time step must also be short against the damping. With `gamma dt / m = 1`, the rate was 10% too high. The study uses at most 0.3.
+
+Reading: Kramers (1940); Mel'nikov and Meshkov (1986); Hänggi, Talkner and Borkovec (1990); Rondin and others (2017), an experiment. See the
+[references](references.md#diffusion-and-barrier-crossing).
 
 ## Jarzynski equality
 

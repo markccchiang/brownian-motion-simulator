@@ -16,6 +16,7 @@ which explore questions without one.
 | [Constant drift](forces.md#constant-drift) | Falling particles settle to an exponential | `cases.constant_drift` |
 | [Harmonic trap](forces.md#harmonic-trap) | Spread settles to `kT / k` | `cases.harmonic_trap` |
 | [Double well](forces.md#double-well) | Time to cross a barrier, and Kramers' formula | `cases.double_well` |
+| [Barrier crossing with inertia](forces.md#barrier-crossing-with-inertia) | Crossing is fastest at medium friction | `cases.kramers_turnover` |
 | [Jarzynski equality](forces.md#jarzynski-equality) | The free-energy difference from the work of fast pulls | `cases.jarzynski` |
 | [Tilted washboard](forces.md#tilted-washboard) | Bumps on a slope can make particles spread many times faster | `cases.washboard` |
 | [Self-propelled particles](active-motion.md#self-propelled-particles) | How swimming changes spreading and escape | `cases.self_propelled` |
@@ -45,7 +46,7 @@ uv run python -m cases.free_diffusion
 
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
-`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers`, `cases.resetting`, `cases.single_file` and `cases.washboard` use several CPU cores and take up to about
+`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers`, `cases.resetting`, `cases.single_file`, `cases.washboard` and `cases.kramers_turnover` use several CPU cores and take up to about
 90 seconds. `cases.guided_checks` takes up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` up to five. `cases.jarzynski` takes about 40 seconds. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add

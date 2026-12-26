@@ -28,6 +28,7 @@ gate_width
 constant_drift
 harmonic_trap
 double_well
+kramers_turnover
 jarzynski
 washboard
 :::

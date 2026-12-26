@@ -1,0 +1,16 @@
+# D at friction 1: 0.005
+# a: 1.0
+# units: friction over the angular frequency in a well; rates over that of transition-state theory
+# particles: 4000
+# barrier: 5.0
+# resolution: 0.1
+# crossings: 3.0
+# seed: 1
+friction,rate,error,numerical_solution,melnikov_meshkov,without_inertia
+0.01,0.108753,0.00189192,0.109194,0.138951,63.8992
+0.03,0.276822,0.00512676,0.271917,0.328386,21.2997
+0.1,0.590822,0.00895262,0.592538,0.655353,6.38992
+0.3,0.746809,0.0122199,0.745668,0.782413,2.12997
+1,0.507513,0.00750103,0.490099,0.517623,0.638992
+3,0.211519,0.00372855,0.206669,0.223888,0.212997
+10,0.0658162,0.00101013,0.0644559,0.0703606,0.0638992

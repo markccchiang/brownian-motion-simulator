@@ -71,6 +71,10 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 **D. Holcman and Z. Schuss**, "The Narrow Escape Problem",
 [*SIAM Review* 56, 213 (2014)](https://doi.org/10.1137/120898395).
 
+(ref-kramers)=
+**H. A. Kramers**, "Brownian motion in a field of force and the diffusion model of chemical reactions",
+[*Physica* 7, 284 (1940)](https://doi.org/10.1016/S0031-8914%2840%2990098-2). Not read; its results are quoted in later papers.
+
 (ref-krapivsky)=
 **P. L. Krapivsky, K. Mallick and T. Sadhu**, "Large Deviations in Single-File Diffusion",
 [*Phys. Rev. Lett.* 113, 078101 (2014)](https://doi.org/10.1103/PhysRevLett.113.078101).
@@ -91,6 +95,10 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 **T. W. Marshall and E. J. Watson**, "A drop of ink falls from my pen... it comes to earth, I know not when",
 [*J. Phys. A* 18, 3531 (1985)](https://doi.org/10.1088/0305-4470/18/18/016).
 
+(ref-melnikov)=
+**V. I. Mel'nikov and S. V. Meshkov**, "Theory of activated rate processes: Exact solution of the Kramers problem",
+[*J. Chem. Phys.* 85, 1018 (1986)](https://doi.org/10.1063/1.451844). Not read for this project.
+
 (ref-pal)=
 **A. Pal and S. Reuveni**, "First Passage under Restart",
 [*Phys. Rev. Lett.* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603).
@@ -103,6 +111,10 @@ universality, and scaling", [*Phys. Rev. E* 65, 031104 (2002)](https://doi.org/1
 (ref-reuveni)=
 **S. Reuveni**, "Optimal Stochastic Restart Renders Fluctuations in First Passage Times Universal",
 [*Phys. Rev. Lett.* 116, 170601 (2016)](https://doi.org/10.1103/PhysRevLett.116.170601).
+
+(ref-rondin)=
+**L. Rondin and others**, "Direct measurement of Kramers turnover with a levitated nanoparticle",
+[*Nat. Nanotechnol.* 12, 1130 (2017)](https://doi.org/10.1038/nnano.2017.198).
 
 (ref-rupprecht)=
 **J.-F. Rupprecht, O. Bénichou, D. S. Grebenkov and R. Voituriez**, "Exit Time Distribution in Spherically Symmetric

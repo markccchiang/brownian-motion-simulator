@@ -331,6 +331,71 @@ def crossing_time(barrier, a, diffusion, points=20001):
     return np.trapezoid(inner, outer) / diffusion
 
 
+def spatial_factor(friction):
+    """Kramers' factor for recrossing at the barrier top, for medium to high friction (in units of the well's frequency)."""
+    top = np.sqrt(0.5)  # frequency at the top of the double well
+    return np.sqrt(1 + (friction / (2 * top)) ** 2) - friction / (2 * top)
+
+
+def energy_loss(barrier, friction):
+    """Energy in kT lost to friction on one swing through a well from the barrier top (friction in units of the well's frequency)."""
+    return 8 / 3 * np.sqrt(barrier) * np.sqrt(8 * barrier) * friction
+
+
+def turnover_factor(barrier, friction):
+    """Crossing rate over that of transition-state theory at any friction (Mel'nikov and Meshkov, 1986), for high barriers."""
+    s = np.linspace(-200, 200, 400001)
+    q = s**2 + 0.25
+
+    def supply(loss):
+        return np.exp(np.trapezoid(np.log(-np.expm1(-loss * q)) / q, s) / (2 * np.pi))
+
+    loss = energy_loss(barrier, friction)
+    return spatial_factor(friction) * supply(loss) ** 2 / supply(2 * loss)
+
+
+def inertial_crossing_factor(barrier, friction, positions=80, speeds=500, width=0.3):
+    """Crossing rate over that of transition-state theory for any barrier, from the equation for the density of x and v.
+
+    The slowest decay of the density is that of the difference between the wells, at twice the crossing rate. The
+    density is written as a sum of oscillator functions in x (positions of them, of this width) and in v (speeds).
+    Neighbouring functions in v are coupled, which gives a chain of small matrices. Units: well at x = 1, frequency 1.
+    """
+    size = 2 * positions + 8
+    up = np.diag(np.sqrt(np.arange(1, size) / 2), 1)
+    x = width * (up + up.T)
+    slope, force = (up - up.T) / width, 2 * barrier * (x @ x @ x - x)
+    thermal_speed = 1 / np.sqrt(8 * barrier)
+    # The difference between the wells changes sign if x and v do, which leaves every other function.
+    sets = np.arange(1, 2 * positions, 2), np.arange(0, 2 * positions, 2)
+    lower = [None] + [-np.sqrt(m) * thermal_speed * (slope + force)[np.ix_(sets[m % 2], sets[(m - 1) % 2])] for m in range(1, speeds)]
+    upper = [-np.sqrt(m + 1) * thermal_speed * (slope - force)[np.ix_(sets[m % 2], sets[(m + 1) % 2])] for m in range(speeds - 1)]
+    inverse = [None] * speeds
+    carried = 0.0
+    for m in range(speeds - 1, -1, -1):
+        inverse[m] = np.linalg.inv(-friction * m * np.eye(positions) - carried)
+        if m:
+            carried = upper[m - 1] @ inverse[m] @ lower[m]
+    # Applying the inverse again and again leaves the slowest decay.
+    c = np.zeros((speeds, positions))
+    c[0] = 1
+    decay = 0.0
+    for _ in range(200):
+        c /= np.sqrt((c**2).sum())
+        right = c.copy()
+        for m in range(speeds - 1, 0, -1):
+            right[m - 1] -= upper[m - 1] @ (inverse[m] @ right[m])
+        new = np.empty_like(c)
+        new[0] = inverse[0] @ right[0]
+        for m in range(1, speeds):
+            new[m] = inverse[m] @ (right[m] - lower[m] @ new[m - 1])
+        last, decay = decay, -(c * new).sum() / (new**2).sum()
+        c = new
+        if abs(decay - last) < 1e-10 * decay:
+            break
+    return decay / 2 * 2 * np.pi * np.exp(barrier)
+
+
 # --- Output ---
 
 
