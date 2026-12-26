@@ -7,7 +7,7 @@
 **Self-propelled particles leave a box much sooner if they push along the wall with the
 exit but are turned away by the other walls.** In simulations with the exit in the middle
 of a wall, this was about 3.5 to 7 times faster than the best rule we tried that treats all walls
-alike. The gain falls to about 1.5 to 2 times for an exit in a corner. It is gone in a circular chamber, where
+alike. The gain falls to about 1.2 to 2 times for an exit in a corner. It is gone in a circular chamber, where
 swimmers that line up with the whole wall do better still. We have not found this
 combination in published work and would like to know if it is known.
 
@@ -81,7 +81,7 @@ combination.
 **It survives changes to the model, but depends on where the exit is.** Below, each row changes one
 thing, and each rule is shown at its best run length (speed over turning rate). Swimmers with a
 size, faster swimmers and sudden tumbles all leave a gain of about 4 to 7 times. An exit off centre gives
-2.8 to 4.0 times, and one in a corner 1.5 to 2.2, because swimmers that line up with the walls are led
+2.8 to 4.0 times, and one in a corner about 1.2 to 2.0, because swimmers that line up with the walls are led
 into the corner.
 
 ![Checks on the guided rule](../results/guided_checks.png)

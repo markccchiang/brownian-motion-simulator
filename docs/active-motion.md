@@ -415,7 +415,7 @@ are for other walls that bounce swimmers, and for ones they leave at 45 degrees:
 | Disks of radius 0.1 | 4.1 and 6.4 |
 | Disks of radius 0.15 | 4.5 and 6.8 |
 | Exit off centre, by half the way to the corner | 2.8 and 4.0 |
-| Exit in a corner | 1.5 and 2.2 |
+| Exit in a corner | about 1.2 and 2.0 (see below) |
 | Swimming 8 times faster | 4.3 and 6.8 |
 | Tumbling (sudden random turns) instead of gradual turning | 4.0 and 6.7 |
 
@@ -434,6 +434,10 @@ Statistical errors are 3 to 7% per time, or up to about 10% in a gain. Halving t
 four of the cases changed the gains by no more than about 17%: 3.7 and 5.7 for the standard case, 3.4 and
 6.7 for a radius of 0.1, 2.5 and 3.7 off centre, and 1.4 and 2.1 in the corner. The guided rules often did
 best at the longest runs tried, so their gains may be slightly underestimated.
+
+The corner values come from a larger run than the figure, which has 300 swimmers per point and
+gives 1.5 and 2.2. With 2,000 swimmers (`-n 2000 --seed 101`) the gains are 1.25 ± 0.04 and
+1.97 ± 0.05. With 1,000 swimmers and half the step they are 1.16 ± 0.05 and 1.94 ± 0.06.
 
 ## Comparison with published work
 
