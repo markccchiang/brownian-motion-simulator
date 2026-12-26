@@ -1,0 +1,75 @@
+# References
+
+Bibliographic details were checked against publisher and library catalogues. The books were not opened, so no chapter
+or equation numbers are given.
+
+## Books
+
+(ref-berg)=
+**H. C. Berg**, *Random Walks in Biology*, Princeton University Press (1983).
+
+(ref-gardiner)=
+**C. Gardiner**, *Stochastic Methods: A Handbook for the Natural and Social Sciences*, 4th edition, Springer (2009).
+
+(ref-redner)=
+**S. Redner**, [*A Guide to First-Passage Processes*](https://doi.org/10.1017/CBO9780511606014), Cambridge University
+Press (2001).
+
+(ref-reif)=
+**F. Reif**, *Fundamentals of Statistical and Thermal Physics*, McGraw-Hill (1965).
+
+(ref-risken)=
+**H. Risken**, [*The Fokker-Planck Equation*](https://doi.org/10.1007/978-3-642-61544-3), Springer (1984; 1996
+printing).
+
+## Diffusion and barrier crossing
+
+(ref-burschka)=
+**M. A. Burschka and U. M. Titulaer**, "The kinetic boundary layer for the Fokker-Planck equation with absorbing
+boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804).
+
+(ref-hanggi)=
+**P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after Kramers",
+[*Rev. Mod. Phys.* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251).
+
+(ref-holcman)=
+**D. Holcman and Z. Schuss**, "The Narrow Escape Problem",
+[*SIAM Review* 56, 213 (2014)](https://doi.org/10.1137/120898395).
+
+(ref-marshall)=
+**T. W. Marshall and E. J. Watson**, "A drop of ink falls from my pen... it comes to earth, I know not when",
+[*J. Phys. A* 18, 3531 (1985)](https://doi.org/10.1088/0305-4470/18/18/016).
+
+(ref-schuss)=
+**Z. Schuss, A. Singer and D. Holcman**, "The narrow escape problem for diffusion in cellular microdomains",
+[*PNAS* 104, 16098 (2007)](https://doi.org/10.1073/pnas.0706599104).
+
+(ref-singer)=
+**A. Singer, Z. Schuss and D. Holcman**, "Narrow Escape, Part II: The Circular Disk",
+[*J. Stat. Phys.* 122, 465 (2006)](https://doi.org/10.1007/s10955-005-8027-5).
+
+## Self-propelled particles
+
+(ref-angelani)=
+**L. Angelani**, "Optimal escapes in active matter",
+[*Eur. Phys. J. E* 47, 9 (2024)](https://doi.org/10.1140/epje/s10189-023-00402-7).
+
+(ref-bechinger)=
+**C. Bechinger and others**, "Active Particles in Complex and Crowded Environments",
+[*Rev. Mod. Phys.* 88, 045006 (2016)](https://doi.org/10.1103/RevModPhys.88.045006).
+
+(ref-debnath)=
+**T. Debnath and others**, "Escape kinetics of self-propelled particles from a circular cavity",
+[*J. Chem. Phys.* 155, 194102 (2021)](https://doi.org/10.1063/5.0070842).
+
+(ref-moen)=
+**E. Q. Z. Moen and others**, "Trapping of active Brownian and run-and-tumble particles: A first-passage time
+approach", [*Phys. Rev. Research* 4, 043012 (2022)](https://doi.org/10.1103/PhysRevResearch.4.043012).
+
+(ref-romanczuk)=
+**P. Romanczuk and others**, "Active Brownian particles",
+[*Eur. Phys. J. Special Topics* 202, 1 (2012)](https://doi.org/10.1140/epjst/e2012-01529-y).
+
+(ref-souzy)=
+**M. Souzy and others**, "Microbial narrow-escape is facilitated by wall interactions",
+[*Phys. Rev. Research* 4, L022029 (2022)](https://doi.org/10.1103/PhysRevResearch.4.L022029).

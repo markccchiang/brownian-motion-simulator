@@ -26,6 +26,18 @@ The tests use fixed seeds. Most compare a study with theory, within 4 standard e
 GitHub also runs them on every push and pull request, with Python 3.12 and 3.13. The
 settings are in [`tests.yml`](../.github/workflows/tests.yml).
 
+## Mathematics pages
+
+The pages in [`docs/sphinx/`](sphinx) give the model, derivation and equations of each study. They are
+best read as a website. Build it with [Sphinx](https://www.sphinx-doc.org), then open
+`docs/sphinx/_build/html/index.html` in a browser:
+
+```sh
+uv run --group docs sphinx-build -W -b html docs/sphinx docs/sphinx/_build/html
+```
+
+The equations are drawn by MathJax, which needs an internet connection.
+
 ## Adding a study
 
 1. Add the motion to `simulation.py` and the formula to `analysis.py`.
@@ -33,6 +45,7 @@ settings are in [`tests.yml`](../.github/workflows/tests.yml).
    [`cases/common.py`](../cases/common.py).
 3. Add a test that compares the simulation with the formula.
 4. Describe the study in these docs and link it from [Studies](studies.md).
+5. Add a page with its equations to `docs/sphinx/`, and list it in `index.md` there.
 
 ---
 

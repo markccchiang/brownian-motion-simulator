@@ -1,0 +1,52 @@
+# Brownian motion simulator
+
+The mathematics behind each study: the model, the derivation of its formulas, how the program
+solves it, and what came out. Every page has the same layout, so you can read them in any order.
+If the subject is new to you, start with [](model.md) and then [](free_diffusion.md).
+
+The full tables, checks and commands are in the
+{src}`study notes <docs/studies.md>` on GitHub.
+
+:::{toctree}
+:caption: Basics
+:maxdepth: 1
+
+model
+numerics
+:::
+
+:::{toctree}
+:caption: Textbook studies
+:maxdepth: 1
+
+free_diffusion
+langevin
+first_passage
+closed_box
+gate_width
+constant_drift
+harmonic_trap
+double_well
+:::
+
+:::{toctree}
+:caption: Self-propelled particles
+:maxdepth: 1
+
+self_propelled
+turning_rate
+wall_sliding
+guided_escape
+chamber_size
+run_length
+circular_chamber
+wall_angles
+guided_checks
+:::
+
+:::{toctree}
+:caption: Appendix
+:maxdepth: 1
+
+references
+:::

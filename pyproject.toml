@@ -19,6 +19,11 @@ package = false
 dev = [
     "pytest>=9.2.0",
 ]
+docs = [
+    "furo>=2025.12.19",
+    "myst-parser>=5.2.1",
+    "sphinx>=9.1.1",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
