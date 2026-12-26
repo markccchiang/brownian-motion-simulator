@@ -85,7 +85,8 @@ up to five points of the scan, so the choice of points adds some uncertainty.
 and only rises for fast turning. So the optimum depends on how walls treat swimmers, not
 on swimming alone.
 
-The [next study](#wall-sliding) looks at why.
+The [next study](#wall-sliding) looks at why, and [another](#best-run-length) explains the
+`v^0.6`.
 
 The default step is `sigma = 0.05`. A repeat with `--sigma 0.025`, 4,000 particles and
 another seed gave best rates within about 7% of these, and again no clear optimum for
@@ -193,8 +194,88 @@ Gates of 0.1 and 0.2 use steps of `sigma = 0.025`, and wider ones 0.05. In a che
 1,000 particles at widths of 0.1, 0.4 and 1.6, halving the steps changed escape times by up
 to about 11%, and the gain over bounce by up to 10%, or about two standard errors. At speeds of
 0.04 and 0.16 the pattern was the same, with a larger gain for faster swimmers: at a width
-of 0.1, slow turners escaped 6 and 17 times faster than under bounce. The chamber size and
-the centred gate are still the only ones tried.
+of 0.1, slow turners escaped 6 and 17 times faster than under bounce. The
+[next study](#chamber-size-and-shape) varies the chamber. Only a centred gate has been tried.
+
+## Chamber size and shape
+
+```sh
+uv run python -m cases.chamber_size     # uses most CPU cores for about half a minute
+```
+
+This study changes one side of the right chamber at a time, with the gate kept at 0.4 and
+`v = 0.08`: first the length of the dividing wall (2 to 16), then the depth of the chamber
+(1.5 to 12).
+
+![Chamber size and shape](../results/chamber_size.png)
+
+**The guided rule was fastest in every chamber tried.** For slow turners (`Dr = 0.005`) its
+lead over bounce grows with the chamber, from about 4 times in the smallest to 6.5 times
+with the longest wall and 8 times in the deepest chamber.
+
+How fast the escape time grows, as a power of the size between the smallest and largest:
+
+| | Longer dividing wall | Deeper chamber |
+| --- | --- | --- |
+| Push, `Dr = 0.005` | 0.58 | 0.15 |
+| Bounce, `Dr = 0.005` | 1.05 | 1.05 |
+| Guided, `Dr = 0.005` | 0.83 | 0.69 |
+| Guided, `Dr = 0.05` | 1.02 | 1.05 |
+
+The errors are about 0.01.
+
+- **Bounce follows the area,** whichever side grows, close to the
+  [estimate](#guided-escape-and-gate-width) (within 13%).
+- **Guided escape by slow turners grows more slowly than the area.** It does take longer
+  along a longer wall, as it should if swimmers sweep along it. But depth matters nearly as
+  much, so sweeping along the wall is not the whole story. Swimmers must also reach that
+  wall, probably several times, but this was not measured.
+- **With faster turning, the guided time also follows the area.** At `Dr = 0.05` a run is
+  1.6 long, shorter than most of these chambers.
+- **Under push, depth hardly matters to slow turners,** which spend most of their time held
+  at the walls.
+
+Repeats with `--sigma 0.025` and 600 particles, and at a speed of 0.16 with 800, gave the
+same pattern. Halving the step made the escape times up to about 14% shorter. At the higher speed, guided
+escape by slow turners grows more slowly still with wall length, with a power of 0.68.
+
+## Best run length
+
+```sh
+uv run python -m cases.run_length     # uses most CPU cores for under a minute
+```
+
+[Above](#best-turning-rate), the best turning rate under push rises roughly as `v^0.6`.
+Without ordinary diffusion it would have to be proportional to `v`: speed, turning rate
+and the lengths of the chamber are then the only quantities, so the best run length
+`v / Dr` can depend only on the chamber. This study raises the speed to 1.28, where
+swimming outweighs diffusion, to see whether the best run length levels off.
+
+![Best run length](../results/run_length.png)
+
+| Speed | Best `Dr` (68% range) | Best run length |
+| --- | --- | --- |
+| 0.02 | 0.019 (0.018 to 0.021) | 1.0 |
+| 0.04 | 0.028 (0.027 to 0.029) | 1.4 |
+| 0.08 | 0.044 (0.043 to 0.045) | 1.8 |
+| 0.16 | 0.079 (0.075 to 0.084) | 2.0 |
+| 0.32 | 0.143 (0.138 to 0.147) | 2.2 |
+| 0.64 | 0.252 (0.242 to 0.262) | 2.5 |
+| 1.28 | 0.526 (0.508 to 0.542) | 2.4 |
+
+**It does level off, at about 2.4,** a little less than the chamber's depth of 3. So the
+`v^0.6` is not a law of its own. It comes from ordinary diffusion, which matters more for
+slow swimmers and shortens their best run. In the left panel, the curves for the fastest
+swimmers fall on top of each other, as they should when diffusion no longer matters.
+
+Raising the speed is the same as enlarging the chamber and gate together: doubling every
+length gives the same motion as doubling the speed, with times 4 times longer. The tests check
+this.
+
+Fast swimmers use smaller steps, so that none swims more than 0.04 in a step. A repeat with
+half the step (`--sigma 0.025 --move 0.01`), 2,500 particles and another seed also levels
+off, at 2.2 to 2.6. The minimum is shallow, so single values shift by up to about 17%
+between the two runs.
 
 ## Comparison with published work
 
@@ -213,8 +294,9 @@ Some differences are worth noting:
 
 - **Best run length.** When inertia is negligible, Debnath and others estimate that escape is
   fastest when the persistence length equals the diameter of the chamber. The best `Dr` would
-  then be proportional to `v`. Here it rises more slowly, roughly as `v^0.6`. The chamber shape and
-  the strength of ordinary diffusion both differ, and the cause has not been tested.
+  then be proportional to `v`. Here that holds only for fast swimmers, with a
+  [best run length](#best-run-length) of about 2.4 in a chamber 3 deep and 4 high. For slower
+  ones ordinary diffusion shortens it.
 - **Wall rules.** Angelani's rule without alignment is the same idea as push. In two
   dimensions the alternative there is to turn swimmers *along* the wall, not away from it
   as bounce does. The reversing wall was studied only on a line.

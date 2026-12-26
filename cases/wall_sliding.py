@@ -9,6 +9,7 @@ from analysis import mean_and_error, write_csv
 from cases.common import AQUA, BLUE, INK, MUTED, ORANGE, make_parser, plt, positive, save_figure
 from cases.self_propelled import random_headings
 from simulation import (
+    BOX,
     CLOSED,
     GATE,
     MAX_SIGMA,
@@ -51,7 +52,7 @@ def turn_at_walls(heading, away, rule):
     return turn_away(heading, np.column_stack((away[:, 0] * turns, away[:, 1] * outer)))
 
 
-def escapes(rule, speed, turning, sigma, particles, diffusion, seed, gate=GATE):
+def escapes(rule, speed, turning, sigma, particles, diffusion, seed, gate=GATE, box=BOX):
     """Return each swimmer's escape time and how it came to the gate.
 
     The second array holds the distance from the dividing wall at which the swimmer
@@ -60,7 +61,7 @@ def escapes(rule, speed, turning, sigma, particles, diffusion, seed, gate=GATE):
     """
     rng = np.random.default_rng(seed)
     dt = step_dt(diffusion, sigma)
-    positions = uniform_right(particles, rng)
+    positions = uniform_right(particles, rng, box)
     heading = random_headings(particles, rng)
     entry = np.full(particles, np.nan)
     was_close = np.hypot(positions[:, 0] - WALL_X, positions[:, 1]) < APPROACH
@@ -69,7 +70,7 @@ def escapes(rule, speed, turning, sigma, particles, diffusion, seed, gate=GATE):
     while len(positions):
         i += 1
         move, heading = swim(heading, speed, turning, dt, rng)
-        positions, away = step_with_contacts(positions, sigma, rng, gate, move)
+        positions, away = step_with_contacts(positions, sigma, rng, gate, move, box)
         heading = turn_at_walls(heading, away, rule)
         depth = positions[:, 0] - WALL_X
         close = np.hypot(depth, positions[:, 1]) < APPROACH

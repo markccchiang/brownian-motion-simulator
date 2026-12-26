@@ -9,6 +9,7 @@ import numpy as np
 # Box walls
 X_MIN, X_MAX = -2.0, 4.0
 Y_MIN, Y_MAX = -2.0, 2.0
+BOX = (X_MIN, X_MAX, Y_MIN, Y_MAX)
 
 # Dividing wall at x = WALL_X, open for GATE[0] <= y <= GATE[1]
 WALL_X = 1.0
@@ -47,13 +48,15 @@ def reflect(values, low, high):
     return np.where(values > high, 2 * high - values, values)
 
 
-def step_with_contacts(positions, sigma, rng, gate=GATE, push=0.0):
+def step_with_contacts(positions, sigma, rng, gate=GATE, push=0.0, box=BOX):
     """Return the positions in the box after one random step, and the walls hit.
 
     push is an extra displacement, such as the swimming of active particles.
+    box holds the outer walls, as (x_min, x_max, y_min, y_max).
     Walls hit are given as (n, 2) directions pointing away from the wall: 1 or -1
     along each axis on which the particle was reflected, and 0 elsewhere.
     """
+    x_min, x_max, y_min, y_max = box
     x_old, y_old = positions.T
     x, y = (positions + push + rng.normal(scale=sigma, size=positions.shape)).T
 
@@ -67,9 +70,9 @@ def step_with_contacts(positions, sigma, rng, gate=GATE, push=0.0):
     x = np.where(blocked, 2 * WALL_X - x, x)
 
     away_x = np.where(blocked, np.where(x_old < WALL_X, -1, 1), 0)
-    away_x = np.where(x < X_MIN, 1, np.where(x > X_MAX, -1, away_x))
-    away_y = np.where(y < Y_MIN, 1, np.where(y > Y_MAX, -1, 0))
-    positions = np.column_stack((reflect(x, X_MIN, X_MAX), reflect(y, Y_MIN, Y_MAX)))
+    away_x = np.where(x < x_min, 1, np.where(x > x_max, -1, away_x))
+    away_y = np.where(y < y_min, 1, np.where(y > y_max, -1, 0))
+    positions = np.column_stack((reflect(x, x_min, x_max), reflect(y, y_min, y_max)))
     return positions, np.column_stack((away_x, away_y))
 
 
@@ -85,9 +88,10 @@ def turn_away(heading, away):
     return np.where((away != 0).any(axis=1), np.arctan2(direction[:, 1], direction[:, 0]), heading)
 
 
-def uniform_right(particles, rng):
+def uniform_right(particles, rng, box=BOX):
     """Return positions spread evenly over the right chamber."""
-    return rng.uniform((WALL_X, Y_MIN), (X_MAX, Y_MAX), size=(particles, 2))
+    _, x_max, y_min, y_max = box
+    return rng.uniform((WALL_X, y_min), (x_max, y_max), size=(particles, 2))
 
 
 def drift_step(z, velocity, dt, sigma, rng):
