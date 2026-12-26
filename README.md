@@ -39,5 +39,6 @@ uv run python -m cases.double_well      # run one study and save it in results/
 | [Walls and gates](docs/walls-and-gates.md) | First passage, closed box, gate width |
 | [Forces and potentials](docs/forces.md) | Constant drift, harmonic trap, double well |
 | [Active motion](docs/active-motion.md) | Self-propelled particles, best turning rate for escape, wall sliding, guided escape, chamber size, circular chamber |
+| [Guided escape: summary](docs/guided-escape-summary.md) | Two-page research summary of the main result |
 | [References](docs/references.md) | Books and papers |
 | [Development](docs/development.md) | Code layout, tests, adding a study |

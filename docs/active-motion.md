@@ -2,7 +2,8 @@
 
 # Active motion
 
-Particles that swim as well as diffuse, such as bacteria or self-driven colloids.
+Particles that swim as well as diffuse, such as bacteria or self-driven colloids. For the
+main result in short, see the [research summary](guided-escape-summary.md).
 
 ## Self-propelled particles
 

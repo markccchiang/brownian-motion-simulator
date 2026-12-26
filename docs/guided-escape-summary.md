@@ -1,0 +1,134 @@
+[Home](../README.md) | Details: [Active motion](active-motion.md) | [References](references.md)
+
+# Walls that guide swimmers to the exit
+
+*Research summary, draft of December 2026. Not peer reviewed.*
+
+**Self-propelled particles leave a chamber much sooner if they can slide along the wall
+near the exit but are turned away by the other walls.** In simulations of a box, this was
+about 4 times faster than the best result when all walls act alike. The gain was 1.7 times in a
+circular chamber. We have not found this combination in published work and would like to
+know if it is known.
+
+## Question
+
+Bacteria, algae and self-driven colloids swim steadily while their heading turns at random. When
+they meet a wall, many keep pushing against it and slide along it. That has two effects on
+how soon they find a way out, both already known:
+
+- **Walls guide.** A swimmer sliding along the wall with the exit in it comes to the exit.
+- **Walls trap.** A swimmer pushing against any other wall stays there until its heading turns.
+
+Can a chamber keep the first effect and lose the second?
+
+## Model
+
+Each swimmer moves at speed `v`, its heading diffuses at a turning rate `Dr`, and it also
+diffuses with constant `D`. Swimmers don't affect each other, and there is no fluid flow.
+Three wall rules are compared:
+
+- **Push:** all walls stop a swimmer but leave its heading unchanged.
+- **Bounce:** all walls turn a swimmer away, at the mirrored angle.
+- **Guided:** the wall with the exit acts as in push, and the others as in bounce.
+
+![One example path for each rule](../results/example_paths.png)
+
+*One simulated swimmer per rule, with the same start and heading. Each was picked from 40
+because its escape time is close to the mean for its rule.*
+
+The box is 3 deep and 4 high, with an exit 0.4 wide in the middle of one long side. Unless
+stated otherwise, `v = 0.08` and `D = 0.005`, so swimming clearly outweighs diffusion over
+the size of the box (`v * depth / D = 48`). Swimmers start spread evenly, with random headings.
+
+## Results
+
+**Guided escape was fastest for every exit width and turning rate tried.** For slow
+turners (`Dr = 0.005`), the mean escape times are:
+
+| Exit width | Push | Bounce | Guided |
+| --- | --- | --- | --- |
+| 0.1 | 1555 ± 33 | 2274 ± 46 | **209 ± 4** |
+| 0.4 | 1252 ± 27 | 832 ± 17 | **153 ± 2** |
+| 1.6 | 907 ± 20 | 211 ± 4 | **101 ± 2** |
+
+Push does much better at faster turning rates, so the fairest comparison lets each rule
+use its best of the four rates tried. Guided escape is then 4.2 times faster than the better of the
+two at a width of 0.1, 3.9 times at 0.4 and 2.1 times at 1.6.
+
+**The exit width hardly matters to guided swimmers.** Making the exit 16 times narrower
+doubles their escape time, against 11 times for bounce. The left panel shows this.
+
+![Escape time against exit width](../results/guided_escape.png)
+
+**It holds in other chambers.** With the dividing wall from 2 to 16 long, or the chamber
+from 1.5 to 12 deep, guided escape was always fastest. For slow turners its lead over
+bounce grew with the chamber, from about 4 to 8 times.
+
+**In a circle, there is a best amount of guiding wall.** Swimmers push along an arc around the
+exit and bounce elsewhere. A short arc catches few swimmers and a long one traps them. The best
+arc shrinks as turning slows, from about 170° to 57° of the wall in the cases tried. If
+each rule uses the best turning rate tried for it (only three for the guided rule), the gain is 1.7 times. For the slowest turners tried
+it is 7.9 times.
+
+![Circular chamber](../results/circular_chamber.png)
+
+## How far to trust it
+
+- **Agreement with theory and published work.** The simulation reproduces formulas for
+  escape by plain diffusion in the box and the circle. In the circle, push is fastest at
+  a persistence length `v / Dr` of 1.88 radii, close to the published estimate of 2.
+- **Robustness.** The pattern is the same with half-size steps and other random seeds, and in
+  the box at half and double the speed. Step size changes escape times by up to about
+  14% in the box, far less than the gains reported.
+- **Idealised walls.** Real swimmers do neither of the two things exactly. Algae tend to leave
+  walls at a typical angle, and some bacteria line up with them. The guided rule also
+  assumes that one chamber can have two kinds of wall, which we have not tried to
+  design.
+- **Left out.** Fluid flow, collisions, swimmer size and shape, three dimensions, and exits
+  away from the middle of the wall.
+- **Explanation only partly tested.** Guided times grow with the length of the wall, as
+  sliding along it should give, but they grow nearly as fast with the depth of the chamber.
+
+The code, simulations and text were produced with an AI assistant (Claude). The
+derivations below have not been checked independently.
+
+## What is known, and what may be new
+
+| Finding | Status |
+| --- | --- |
+| Walls guide swimmers to openings | Known: Khatami and others (2016), Caprini and others (2019), Souzy and others (2022) |
+| Walls trap slow turners, so one turning rate is best | Known: Debnath and others (2021), Angelani (2024) |
+| The best rate depends on the wall rule | Known: Angelani (2024) |
+| Different rules near the exit and elsewhere give a much faster escape | Not found |
+| A best length of guiding wall | Not found |
+| Slow turners in a circle take longer than the published formula, because they lag behind their heading | Not found |
+
+The search covered openly available papers and did not follow every citation, so "not
+found" does not mean new. Full details are in the [references](references.md#self-propelled-particles).
+
+## Questions for a reader who knows the field
+
+1. Is the guided effect, or a best length of guiding wall, already known, perhaps under another name?
+2. Is the [lag correction](active-motion.md#against-published-results) sound? It uses the
+   Milne length of a particle with inertia, and gives 368 where the simulation gives
+   366 ± 9 and the published formula 322.
+3. Is there a slip of `ln(pi)` in equation 8 of Debnath and others? The
+   [check](active-motion.md#against-published-results) suggests so.
+4. Could a real chamber have walls that some swimmers slide along and others that turn them away?
+
+## Reproducing the figures
+
+```sh
+uv sync
+uv run python -m cases.example_paths
+uv run python -m cases.guided_escape
+uv run python -m cases.chamber_size
+uv run python -m cases.circular_chamber
+```
+
+Each takes up to about 80 seconds, and all use fixed random seeds. The data are in
+[`results/`](../results).
+
+---
+
+[Home](../README.md) | Details: [Active motion](active-motion.md) | [References](references.md)

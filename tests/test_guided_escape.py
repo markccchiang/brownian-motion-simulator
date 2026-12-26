@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from analysis import bouncing_escape_time, escape_time, mean_and_error
+from cases.example_paths import START, path
 from cases.guided_escape import GUIDED, bounce_estimate, faster, mean_escape, ratio, step_size
 from cases.wall_sliding import escapes
 
@@ -46,3 +47,13 @@ def test_guiding_helps_more_at_a_narrower_gate():
 
     (narrow, narrow_error), (wide, wide_error) = speed_up(0.4, 3), speed_up(1.6, 5)
     assert narrow - wide > 4 * np.hypot(narrow_error, wide_error)
+
+
+def test_example_path_leaves_through_the_gate():
+    points, time = path(GUIDED, D, seed=1)
+    assert tuple(points[0]) == START
+    assert np.all(points[:-1, 0] >= 1) and points[-1, 0] < 1
+    # The last step crosses the wall within the gate.
+    (x0, y0), (x1, y1) = points[-2:]
+    assert abs(y0 + (1 - x0) * (y1 - y0) / (x1 - x0)) <= 0.2
+    assert time == pytest.approx((len(points) - 1) * 0.25)
