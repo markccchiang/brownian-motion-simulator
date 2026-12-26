@@ -42,6 +42,11 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 **M. R. Evans and S. N. Majumdar**, "Diffusion with Stochastic Resetting",
 [*Phys. Rev. Lett.* 106, 160601 (2011)](https://doi.org/10.1103/PhysRevLett.106.160601).
 
+(ref-agranov)=
+**T. Agranov and B. Meerson**, "Narrow Escape of Interacting Diffusing Particles",
+[*Phys. Rev. Lett.* 120, 120601 (2018)](https://doi.org/10.1103/PhysRevLett.120.120601),
+[arXiv:1711.02465](https://arxiv.org/abs/1711.02465).
+
 (ref-hagan)=
 **P. S. Hagan, C. R. Doering and C. D. Levermore**, "Mean Exit Times for Particles Driven by Weakly Colored Noise",
 [*SIAM J. Appl. Math.* 49, 1480 (1989)](https://doi.org/10.1137/0149090). Only the abstract was read.
@@ -49,6 +54,10 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 (ref-hanggi)=
 **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after Kramers",
 [*Rev. Mod. Phys.* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251).
+
+(ref-henderson)=
+**D. Henderson**, "A simple equation of state for hard discs",
+[*Mol. Phys.* 30, 971 (1975)](https://doi.org/10.1080/00268977500102511). Not read for this project.
 
 (ref-holcman)=
 **D. Holcman and Z. Schuss**, "The Narrow Escape Problem",

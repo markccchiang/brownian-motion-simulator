@@ -30,6 +30,10 @@ opened, so chapter and equation numbers are left out.
 
 ## Diffusion and barrier crossing
 
+- **T. Agranov and B. Meerson**, "Narrow Escape of Interacting Diffusing Particles",
+  [*Physical Review Letters* 120, 120601 (2018)](https://doi.org/10.1103/PhysRevLett.120.120601),
+  [arXiv:1711.02465](https://arxiv.org/abs/1711.02465). Read in part:
+  [why crowds help](active-motion.md#why-crowds-help)
 - **J. Bertoin**, "Reflecting a Langevin process at an absorbing boundary",
   [*Annals of Probability* 35, 2021 (2007)](https://doi.org/10.1214/009117906000001213),
   [arXiv:math/0601657](https://arxiv.org/abs/math/0601657):
@@ -42,6 +46,9 @@ opened, so chapter and equation numbers are left out.
   Weakly Colored Noise",
   [*SIAM Journal on Applied Mathematics* 49, 1480 (1989)](https://doi.org/10.1137/0149090). Only
   the abstract was read: [circular chamber](active-motion.md#circular-chamber)
+- **D. Henderson**, "A simple equation of state for hard discs",
+  [*Molecular Physics* 30, 971 (1975)](https://doi.org/10.1080/00268977500102511). Gives the pressure; the paper itself was not read:
+  [why crowds help](active-motion.md#why-crowds-help)
 - **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after
   Kramers", [*Reviews of Modern Physics* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251):
   [double well](forces.md#double-well)

@@ -66,7 +66,7 @@ For $R=0.1$, $w=0.4$ and $A=12$, with each rule at the better of two run lengths
 - **The guided rule still wins in a crowd.** Its gain {eq}`eq-gain` falls from 7.6 to about 3.
 - **It nearly fills the exit.** From about $\phi=0.35$ on, the faster guided rule is close to {eq}`eq-full`. Then the exit sets the time, and no wall
   rule could do much better.
-- **Push gets faster in a crowd**, probably because swimmers knock each other off the walls. This was not tested separately.
+- **Push gets faster in a crowd**, as do the other single rules. [](crowd_causes.md) finds out why.
 - **No lasting blockage** was seen, even for $R=0.18$, where swimmers leave one at a time.
 
 **How exact this is.** With half the step and another seed, the faster guided rule took up to 13% longer, and 27% at $\phi=0.35$, where a different run length was chosen.

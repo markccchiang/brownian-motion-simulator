@@ -2,7 +2,7 @@
 
 # Studies
 
-Each study compares the simulation with a textbook formula, except ten of the last fourteen,
+Each study compares the simulation with a textbook formula, except eleven of the last fifteen,
 which explore questions without one.
 
 | Study | What it shows | Script |
@@ -29,6 +29,7 @@ which explore questions without one.
 | [Circling swimmers](active-motion.md#circling-swimmers) | How swimmers that turn steadily find the exit, against published results, and how much of the gain is left | `cases.circling_swimmers` |
 | [Sorting by turning direction](active-motion.md#sorting-by-turning-direction) | How an exit off centre separates swimmers that turn left from those that turn right | `cases.sorting_swimmers` |
 | [Crowded swimmers](active-motion.md#crowded-swimmers) | How much of the gain is left when swimmers block each other | `cases.crowded_swimmers` |
+| [Why crowds help](active-motion.md#why-crowds-help) | Why swimmers leave faster in a crowd, by switching off its effects one by one | `cases.crowd_causes` |
 | [Stochastic resetting](active-motion.md#stochastic-resetting) | How starting over at random times shortens a search, on a line and for swimmers in the box | `cases.resetting` |
 
 ## Running a study
@@ -42,7 +43,7 @@ uv run python -m cases.free_diffusion
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
 `cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers` and `cases.resetting` use several CPU cores and take up to about
-90 seconds. `cases.guided_checks` takes up to three minutes, `cases.box_to_circle` up to four and `cases.crowded_swimmers` up to five. The others take a few seconds.
+90 seconds. `cases.guided_checks` takes up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` up to five. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
 `--help` to see the rest.

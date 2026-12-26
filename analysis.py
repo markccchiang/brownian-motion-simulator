@@ -201,6 +201,11 @@ def full_exit_escape_time(coverage, area, width):
     return coverage * area / (np.pi / np.sqrt(12) * width)
 
 
+def hard_disk_pressure(coverage):
+    """Pressure of hard disks relative to an ideal gas of the same density (Henderson, 1975)."""
+    return (1 + coverage**2 / 8) / (1 - coverage) ** 2
+
+
 def resetting_passage_time(rate, distance, diffusion):
     """Mean time to reach a point on a line for a particle sent back to its start at this rate (Evans and Majumdar, 2011)."""
     return np.expm1(np.sqrt(rate / diffusion) * distance) / rate

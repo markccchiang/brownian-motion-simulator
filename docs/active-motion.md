@@ -686,8 +686,7 @@ of 11.6 at 35% and 16.5 at 50%. The faster guided rule is already at about that 
 faster than this estimate, because swimmers behind push those in front. The crowd at the exit, not finding it, now sets the time. The single rules are far
 from this limit.
 
-**Crowding helps push.** Without a crowd, the wall holds a swimmer until its heading turns. A likely reason for the change is that others knock it loose or
-take its place at the wall. This was not tested separately.
+**Crowding helps push,** and the other single rules. The [next study](#why-crowds-help) finds out why.
 
 **No lasting blockage was seen,** even with swimmers of radius 0.18, which fit through the exit one at a time. At 35% covered they took 19.1 with the guided
 rule, against 13.2 for single ones, and 64.9 against 96.3 with push. Real cells may stick to each other or rub, which makes blockages more likely.
@@ -696,6 +695,38 @@ rule, against 13.2 for single ones, and 64.9 against 96.3 with push. Real cells 
 27% at 35% covered, where a different run length was chosen. The gains changed by up to 13%, and 23% there. In dense crowds the gains given are therefore a little too high. The slow rules have few
 escapes to count, and changed by up to 36%. Swimmers pressed against a wall can overlap for a moment. A stricter version without this changed the times checked by up to
 20%, about 2.5 standard errors.
+
+## Why crowds help
+
+```sh
+uv run python -m cases.crowd_causes     # uses most CPU cores for about four minutes
+```
+
+In a crowd, swimmers under the single rules leave faster. An earlier version of these notes guessed that they knock each other off the walls. Here the effects of the crowd
+are switched off one by one. The run length is 4 for all rules, and disks that don't swim are included for comparison.
+
+![Why crowds help](../results/crowd_causes.png)
+
+`v` times the mean escape time, alone and with 50% of the floor covered. "Without shoves out" means that collisions don't move swimmers in the exit outwards:
+
+| | Alone | In the crowd | Without shoves out | Held at walls, alone and in the crowd |
+| --- | --- | --- | --- | --- |
+| Push | 64.6 ± 0.9 | 44.9 ± 0.7 | 48.8 ± 1.0 | 45%, 21% |
+| Bounce | 129.3 ± 3.0 | 73.7 ± 3.2 | 111.1 ± 4.2 | 1%, 1% |
+| Lines up | 87.9 ± 1.8 | 61.4 ± 2.2 | 86.3 ± 2.4 | 4%, 2% |
+| Not swimming | 241.9 ± 7.1 | 72.9 ± 1.4 | | 3%, 7% |
+
+**The guess was wrong.** If collisions cannot move swimmers that are held at walls, push takes 44.2 ± 0.9, the same as before.
+
+**A crowd presses its members out.** Even disks that don't swim leave 3.3 times faster. The pressure of hard disks gives an estimate of 4.1. For bounce and swimmers that line up, shoves
+through the exit are the main reason.
+
+**For push, the walls also fill up.** There is only room for some of the swimmers, and the others stay free to find the exit. If swimmers held at walls pass through all others, so that room is unlimited, push takes
+47.5 ± 1.0. Without shoves out as well, it takes 53.9 ± 1.1. This is about half of the change, so part of it is not explained. The time multiplied by the share of
+swimmers that are not held stays between 35 and 39 at all coverages, as if only that share mattered.
+
+**How exact this is.** With half the step, half the distance and another seed, the conclusions are the same. Times changed by up to 14%. For push, the effect of shoves out alone was then too small to be sure of.
+Putting swimmers back at a random free place or anywhere makes no difference.
 
 ## Stochastic resetting
 
@@ -754,6 +785,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | An exit off centre in a plain box sorts them, and the wall rule decides which kind leaves first | Not found in this search |
 | Swimmers crowd at walls and can block an opening | Known: Yang and others (2014) for walls; Caprini and others (2020) for channels that swimmers clog by gathering on the walls; Brun-Cosme-Bruny and others (2019) for algae, in experiments |
 | The guided rule still wins in a crowd, until the exit is packed full | Not found in this search |
+| Single rules let swimmers out faster in a crowd, because of its pressure and because walls fill up | Not found for swimmers. Agranov and Meerson (2018) treat interacting particles that diffuse through a small hole |
 | Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
 | Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |
 | Resetting slows guided swimmers down | Not found in this search |
