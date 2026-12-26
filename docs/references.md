@@ -38,6 +38,10 @@ opened, so chapter and equation numbers are left out.
   [*Annals of Probability* 35, 2021 (2007)](https://doi.org/10.1214/009117906000001213),
   [arXiv:math/0601657](https://arxiv.org/abs/math/0601657):
   [from box to circle](active-motion.md#from-box-to-circle)
+- **J. Cividini and A. Kundu**, "Tagged particle in single-file diffusion with arbitrary initial conditions",
+  [*Journal of Statistical Mechanics* 2017, 083203](https://doi.org/10.1088/1742-5468/aa75de),
+  [arXiv:1704.04017](https://arxiv.org/abs/1704.04017). Only a summary was read:
+  [single-file diffusion](free-motion.md#single-file-diffusion)
 - **M. R. Evans and S. N. Majumdar**, "Diffusion with Stochastic Resetting",
   [*Physical Review Letters* 106, 160601 (2011)](https://doi.org/10.1103/PhysRevLett.106.160601),
   [arXiv:1102.2704](https://arxiv.org/abs/1102.2704). Read in part:
@@ -46,12 +50,22 @@ opened, so chapter and equation numbers are left out.
   Weakly Colored Noise",
   [*SIAM Journal on Applied Mathematics* 49, 1480 (1989)](https://doi.org/10.1137/0149090). Only
   the abstract was read: [circular chamber](active-motion.md#circular-chamber)
+- **T. E. Harris**, "Diffusion with 'collisions' between particles",
+  [*Journal of Applied Probability* 2, 323 (1965)](https://doi.org/10.2307/3212197). Not read; its result is quoted in later papers:
+  [single-file diffusion](free-motion.md#single-file-diffusion)
 - **D. Henderson**, "A simple equation of state for hard discs",
   [*Molecular Physics* 30, 971 (1975)](https://doi.org/10.1080/00268977500102511). Gives the pressure; the paper itself was not read:
   [why crowds help](active-motion.md#why-crowds-help)
 - **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after
   Kramers", [*Reviews of Modern Physics* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251):
   [double well](forces.md#double-well)
+- **P. L. Krapivsky, K. Mallick and T. Sadhu**, "Large Deviations in Single-File Diffusion",
+  [*Physical Review Letters* 113, 078101 (2014)](https://doi.org/10.1103/PhysRevLett.113.078101),
+  [arXiv:1405.1014](https://arxiv.org/abs/1405.1014). Read in part:
+  [single-file diffusion](free-motion.md#single-file-diffusion)
+- **N. Leibovich and E. Barkai**, "Everlasting effect of initial conditions on single-file diffusion",
+  [*Physical Review E* 88, 032107 (2013)](https://doi.org/10.1103/PhysRevE.88.032107). Not read:
+  [single-file diffusion](free-motion.md#single-file-diffusion)
 - **A. Pal and S. Reuveni**, "First Passage under Restart",
   [*Physical Review Letters* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603),
   [arXiv:1607.06048](https://arxiv.org/abs/1607.06048). Read in part:
@@ -76,10 +90,16 @@ opened, so chapter and equation numbers are left out.
 - **Z. Schuss, A. Singer and D. Holcman**, "The narrow escape problem for diffusion in
   cellular microdomains", [*PNAS* 104, 16098 (2007)](https://doi.org/10.1073/pnas.0706599104):
   [gate width](walls-and-gates.md#gate-width)
+- **U. Siems and others**, "Non-monotonic crossover from single-file to regular diffusion in micro-channels",
+  [*Scientific Reports* 2, 1015 (2012)](https://doi.org/10.1038/srep01015). Only a summary was read:
+  [single-file diffusion](free-motion.md#single-file-diffusion)
 - **O. Tal-Friedman, A. Pal, A. Sekhon, S. Reuveni and Y. Roichman**, "Experimental Realization of Diffusion with
   Stochastic Resetting", [*Journal of Physical Chemistry Letters* 11, 7350 (2020)](https://doi.org/10.1021/acs.jpclett.0c02122),
   [arXiv:2003.03096](https://arxiv.org/abs/2003.03096). Only a summary was read:
   [stochastic resetting](active-motion.md#stochastic-resetting)
+- **Q.-H. Wei, C. Bechinger and P. Leiderer**, "Single-File Diffusion of Colloids in One-Dimensional Channels",
+  [*Science* 287, 625 (2000)](https://doi.org/10.1126/science.287.5453.625). Only the abstract was read:
+  [single-file diffusion](free-motion.md#single-file-diffusion)
 
 ## Work and free energy
 

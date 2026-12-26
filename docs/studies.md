@@ -9,6 +9,7 @@ which explore questions without one.
 | --- | --- | --- |
 | [Free diffusion](free-motion.md#free-diffusion) | Mean squared displacement grows as `4 D t` | `cases.free_diffusion` |
 | [Langevin motion with inertia](free-motion.md#langevin-motion-with-inertia) | Ballistic motion becomes diffusive | `cases.langevin` |
+| [Single-file diffusion](free-motion.md#single-file-diffusion) | Particles that cannot pass each other spread as `sqrt(t)` | `cases.single_file` |
 | [First passage](walls-and-gates.md#first-passage) | Survival near an absorbing boundary | `cases.first_passage` |
 | [Closed box](walls-and-gates.md#closed-box) | Density evens out between walls | `cases.closed_box` |
 | [Gate width](walls-and-gates.md#gate-width) | Escape time from a chamber through a gate | `cases.gate_width` |
@@ -43,7 +44,7 @@ uv run python -m cases.free_diffusion
 
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
-`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers` and `cases.resetting` use several CPU cores and take up to about
+`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers`, `cases.resetting` and `cases.single_file` use several CPU cores and take up to about
 90 seconds. `cases.guided_checks` takes up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` up to five. `cases.jarzynski` takes about 40 seconds. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add

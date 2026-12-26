@@ -38,6 +38,10 @@ Background on the generalised arcsine law; not read for this project.
 **M. A. Burschka and U. M. Titulaer**, "The kinetic boundary layer for the Fokker-Planck equation with absorbing
 boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804).
 
+(ref-cividini)=
+**J. Cividini and A. Kundu**, "Tagged particle in single-file diffusion with arbitrary initial conditions",
+[*J. Stat. Mech.* 2017, 083203](https://doi.org/10.1088/1742-5468/aa75de).
+
 (ref-evans)=
 **M. R. Evans and S. N. Majumdar**, "Diffusion with Stochastic Resetting",
 [*Phys. Rev. Lett.* 106, 160601 (2011)](https://doi.org/10.1103/PhysRevLett.106.160601).
@@ -55,6 +59,10 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after Kramers",
 [*Rev. Mod. Phys.* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251).
 
+(ref-harris)=
+**T. E. Harris**, "Diffusion with 'collisions' between particles",
+[*J. Appl. Probab.* 2, 323 (1965)](https://doi.org/10.2307/3212197). Not read; its result is quoted in later papers.
+
 (ref-henderson)=
 **D. Henderson**, "A simple equation of state for hard discs",
 [*Mol. Phys.* 30, 971 (1975)](https://doi.org/10.1080/00268977500102511). Not read for this project.
@@ -62,6 +70,14 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 (ref-holcman)=
 **D. Holcman and Z. Schuss**, "The Narrow Escape Problem",
 [*SIAM Review* 56, 213 (2014)](https://doi.org/10.1137/120898395).
+
+(ref-krapivsky)=
+**P. L. Krapivsky, K. Mallick and T. Sadhu**, "Large Deviations in Single-File Diffusion",
+[*Phys. Rev. Lett.* 113, 078101 (2014)](https://doi.org/10.1103/PhysRevLett.113.078101).
+
+(ref-leibovich)=
+**N. Leibovich and E. Barkai**, "Everlasting effect of initial conditions on single-file diffusion",
+[*Phys. Rev. E* 88, 032107 (2013)](https://doi.org/10.1103/PhysRevE.88.032107). Not read for this project.
 
 (ref-marshall)=
 **T. W. Marshall and E. J. Watson**, "A drop of ink falls from my pen... it comes to earth, I know not when",
@@ -87,6 +103,14 @@ Two-Dimensional Domains", [*J. Stat. Phys.* 158, 192 (2015)](https://doi.org/10.
 (ref-singer)=
 **A. Singer, Z. Schuss and D. Holcman**, "Narrow Escape, Part II: The Circular Disk",
 [*J. Stat. Phys.* 122, 465 (2006)](https://doi.org/10.1007/s10955-005-8027-5).
+
+(ref-siems)=
+**U. Siems and others**, "Non-monotonic crossover from single-file to regular diffusion in micro-channels",
+[*Sci. Rep.* 2, 1015 (2012)](https://doi.org/10.1038/srep01015).
+
+(ref-wei)=
+**Q.-H. Wei, C. Bechinger and P. Leiderer**, "Single-File Diffusion of Colloids in One-Dimensional Channels",
+[*Science* 287, 625 (2000)](https://doi.org/10.1126/science.287.5453.625).
 
 ## Work and free energy
 

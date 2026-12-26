@@ -1,7 +1,7 @@
 """Measurements, error bars and textbook formulas for the case studies."""
 
 import csv
-from math import erf, erfc
+from math import erf, erfc, lgamma
 
 import numpy as np
 
@@ -199,6 +199,30 @@ def full_exit_escape_time(coverage, area, width):
     as closely as disks can be.
     """
     return coverage * area / (np.pi / np.sqrt(12) * width)
+
+
+def single_file_law(t, density, diffusion):
+    """Long-time mean squared displacement of points on a line that cannot pass each other (Harris, 1965)."""
+    return 2 / density * np.sqrt(diffusion * t / np.pi)
+
+
+def single_file_msd(t, density, diffusion, points=1201):
+    """Mean squared displacement at any time of points on a line that cannot pass each other, placed at random.
+
+    Colliding particles that swap names move freely. A marked one that starts at 0 is beyond y if more of the left ones
+    are beyond y than of the right ones are below it, counting itself. The numbers of both have Poisson distributions.
+    """
+    spread = np.sqrt(2 * diffusion * t)
+    y = np.linspace(0, 9 * min(spread, np.sqrt(single_file_law(t, density, diffusion))), points)
+    beyond = np.array([erfc(value / np.sqrt(2)) / 2 for value in y / spread])
+    left = density * spread * (gaussian(y / spread, 1.0) - y / spread * beyond)  # mean number from the left that is beyond y
+    right = left + density * y  # mean number from the right that is below y
+    n = np.arange(int(right.max() + 12 * np.sqrt(right.max() + 1) + 30))
+    log_factorial = np.array([lgamma(k + 1) for k in n])
+    p_left, p_right = (np.exp(n * np.log(np.maximum(m, 1e-300))[:, None] - m[:, None] - log_factorial) for m in (left, right))
+    at_most = np.cumsum(p_right, axis=1)
+    as_many, more = (p_left * at_most).sum(axis=1), (p_left[:, 1:] * at_most[:, :-1]).sum(axis=1)
+    return 4 * np.trapezoid(y * (beyond * as_many + (1 - beyond) * more), y)
 
 
 def hard_disk_pressure(coverage):

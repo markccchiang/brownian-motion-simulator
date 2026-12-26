@@ -28,13 +28,18 @@ SWEEPS = 8
 LEFT_OVER = 0.005  # overlap that is ignored, as a share of the diameter
 
 
-def push_apart(positions, pairs, radius, sweeps=SWEEPS):
-    """Move overlapping disks apart, half the overlap each, and repeat because this can make new overlaps."""
+def push_apart(positions, pairs, radius, sweeps=SWEEPS, period=np.inf):
+    """Move overlapping disks apart, half the overlap each, and repeat because this can make new overlaps.
+
+    With a period, the disks are on a ring of this length along x.
+    """
     x, y = positions.T
     i, j = pairs
     dx, dy = x[i] - x[j], y[i] - y[j]
+    around = period * np.round(dx / period) if np.isfinite(period) else np.zeros(len(dx))
+    dx = dx - around
     near = np.flatnonzero(dx * dx + dy * dy < (2.6 * radius) ** 2)
-    i, j, dx, dy = i[near], j[near], dx[near], dy[near]
+    i, j, dx, dy, around = i[near], j[near], dx[near], dy[near], around[near]
     for _ in range(sweeps):
         distance = np.sqrt(dx * dx + dy * dy)
         hit = np.flatnonzero(distance < 2 * radius)
@@ -45,7 +50,7 @@ def push_apart(positions, pairs, radius, sweeps=SWEEPS):
         a, b = i[hit], j[hit]
         x = x + np.bincount(a, move_x, len(x)) - np.bincount(b, move_x, len(x))
         y = y + np.bincount(a, move_y, len(y)) - np.bincount(b, move_y, len(y))
-        dx, dy = x[i] - x[j], y[i] - y[j]
+        dx, dy = x[i] - x[j] - around, y[i] - y[j]
     return np.column_stack((x, y))
 
 
