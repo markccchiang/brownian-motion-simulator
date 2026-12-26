@@ -1,5 +1,7 @@
 # Brownian motion simulator
 
+[![Tests](https://github.com/markccchiang/brownian-motion-simulator/actions/workflows/tests.yml/badge.svg)](https://github.com/markccchiang/brownian-motion-simulator/actions/workflows/tests.yml)
+
 Simulates Brownian motion and checks it against textbook results. It has two parts:
 
 - A **video** of particles spreading through a box split into two chambers by a wall
@@ -42,3 +44,7 @@ uv run python -m cases.double_well      # run one study and save it in results/
 | [Guided escape: summary](docs/guided-escape-summary.md) | Two-page research summary of the main result |
 | [References](docs/references.md) | Books and papers |
 | [Development](docs/development.md) | Code layout, tests, adding a study |
+
+## License
+
+[MIT](LICENSE)

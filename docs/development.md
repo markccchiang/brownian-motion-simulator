@@ -23,6 +23,9 @@ uv run pytest
 
 The tests use fixed seeds. Most compare a study with theory, within 4 standard errors.
 
+GitHub also runs them on every push and pull request, with Python 3.12 and 3.13. The
+settings are in [`tests.yml`](../.github/workflows/tests.yml).
+
 ## Adding a study
 
 1. Add the motion to `simulation.py` and the formula to `analysis.py`.

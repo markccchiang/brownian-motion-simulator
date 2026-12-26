@@ -3,6 +3,8 @@ name = "brownian-motion-simulator"
 version = "0.1.0"
 description = "2-D Brownian motion in a box with two chambers"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "imageio-ffmpeg>=0.8.2",
