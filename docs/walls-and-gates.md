@@ -66,7 +66,7 @@ it makes the escape time about 28% too long. The error shrinks roughly in
 proportion to the step, to about 6% at 0.025, so use small steps or extrapolate
 to zero when measuring rates.
 
-Reading: Holcman and Schuss on the narrow escape problem.
+Reading: Holcman and Schuss; Schuss, Singer and Holcman, both on the narrow escape problem.
 
 ---
 

@@ -133,10 +133,43 @@ The left panel shows the mean stay at a wall with the gate closed. A stay starts
 0.1 of a wall and ends more than 0.3 from every wall. Stays get longer for slow turners
 under push, as expected, but by less than `1 / Dr`. The mean counts every stay equally, so
 many short stays may hide a few long ones; the study does not separate them.
+For a single flat wall, Moen and others calculate a mean trapping time of about `1.04 / Dr`.
+Their trapping ends as soon as the swimmer turns away from the wall, so it is not the same
+measure as a stay here.
 
 The same pattern appeared with `--sigma 0.025`, and at speeds of 0.04 and 0.16, using
 2,000 particles. The results are for one chamber shape, with the gate in the middle of
 a wall.
+
+## Comparison with published work
+
+A literature search in December 2026 found that most of these effects are already known.
+Full details are in the [references](references.md#self-propelled-particles).
+
+| Result here | Published work |
+| --- | --- |
+| Under push, one turning rate gives the fastest escape | Known for circular chambers: Debnath and others (2021), Angelani (2024). The formula fitted by Paoluzzi and others (2020) also implies it |
+| The best rate depends on the wall rule, and disappears when walls don't hold swimmers | Known: Angelani (2024), for run-and-tumble swimmers on a line and in a circle |
+| Slow turners are held up at walls | Known: Angelani explains the best rate as time in the bulk against time at the walls |
+| Walls guide swimmers to an opening | Known: seen in experiments with algae by Souzy and others (2022), and in simulations of a maze by Khatami and others (2016) and of a wedge-shaped channel by Caprini and others (2019) |
+| Turning swimmers only at the outer walls gives a much faster escape than either plain rule | Not found in this search |
+
+Some differences are worth noting:
+
+- **Best run length.** When inertia is negligible, Debnath and others estimate that escape is
+  fastest when the persistence length equals the diameter of the chamber. The best `Dr` would
+  then be proportional to `v`. Here it rises more slowly, roughly as `v^0.6`. The chamber shape and
+  the strength of ordinary diffusion both differ, and the cause has not been tested.
+- **Wall rules.** Angelani's rule without alignment is the same idea as push. In two
+  dimensions the alternative there is to turn swimmers *along* the wall, not away from it
+  as bounce does. The reversing wall was studied only on a line.
+- **Different rules on different walls.** On Angelani's line, the exit is one end and only the
+  other end has a wall rule. None of the papers read here gives a wall with an exit in it one
+  rule and the other walls another.
+
+Not finding the last result does not prove it is new. The search was limited to what is
+openly available online, and it did not follow every paper that cites these. The maze paper
+was read only in part.
 
 ---
 

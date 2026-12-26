@@ -2,30 +2,79 @@
 
 # References
 
-Books and papers behind the studies. Chapter and equation numbers are left out because
-they have not been checked against the books.
+Books and papers behind the studies. Titles, authors, years and page numbers were checked
+against publisher and library catalogues in December 2026. The books themselves were not
+opened, so chapter and equation numbers are left out.
 
-- **Bechinger and others**, "Active particles in complex and crowded environments",
-  *Reviews of Modern Physics* (2016): [self-propelled particles](active-motion.md#self-propelled-particles)
-- **Berg**, *Random Walks in Biology*:
+## Books
+
+- **H. C. Berg**, *Random Walks in Biology*, Princeton University Press (1983;
+  [later edition](https://doi.org/10.1515/9781400820023)):
   [free diffusion](free-motion.md#free-diffusion), [closed box](walls-and-gates.md#closed-box)
-- **Gardiner**, *Stochastic Methods*:
+- **C. Gardiner**, *Stochastic Methods: A Handbook for the Natural and Social Sciences*,
+  4th edition, [Springer (2009)](https://link.springer.com/book/9783540707127). Earlier
+  editions are called *Handbook of Stochastic Methods*:
   [closed box](walls-and-gates.md#closed-box), [harmonic trap](forces.md#harmonic-trap)
-- **Hänggi, Talkner and Borkovec**, "Reaction-rate theory: fifty years after Kramers",
-  *Reviews of Modern Physics* (1990): [double well](forces.md#double-well)
-- **Holcman and Schuss**, work on the narrow escape problem:
-  [gate width](walls-and-gates.md#gate-width)
-- **Redner**, *A Guide to First-Passage Processes*:
+- **S. Redner**, *A Guide to First-Passage Processes*,
+  [Cambridge University Press (2001)](https://doi.org/10.1017/CBO9780511606014):
   [first passage](walls-and-gates.md#first-passage)
-- **Reif**, *Fundamentals of Statistical and Thermal Physics*:
+- **F. Reif**, *Fundamentals of Statistical and Thermal Physics*, McGraw-Hill (1965),
+  reissued by Waveland Press (2009):
   [free diffusion](free-motion.md#free-diffusion),
   [Langevin motion](free-motion.md#langevin-motion-with-inertia),
   [constant drift](forces.md#constant-drift)
-- **Romanczuk and others**, "Active Brownian particles", *European Physical Journal
-  Special Topics* (2012): [self-propelled particles](active-motion.md#self-propelled-particles)
-- **Risken**, *The Fokker-Planck Equation*:
+- **H. Risken**, *The Fokker-Planck Equation: Methods of Solution and Applications*,
+  [Springer (1984; 1996 printing)](https://doi.org/10.1007/978-3-642-61544-3):
   [first passage](walls-and-gates.md#first-passage), [constant drift](forces.md#constant-drift),
   [harmonic trap](forces.md#harmonic-trap), [double well](forces.md#double-well)
+
+## Diffusion and barrier crossing
+
+- **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after
+  Kramers", [*Reviews of Modern Physics* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251):
+  [double well](forces.md#double-well)
+- **D. Holcman and Z. Schuss**, "The Narrow Escape Problem",
+  [*SIAM Review* 56, 213 (2014)](https://doi.org/10.1137/120898395):
+  [gate width](walls-and-gates.md#gate-width)
+- **Z. Schuss, A. Singer and D. Holcman**, "The narrow escape problem for diffusion in
+  cellular microdomains", [*PNAS* 104, 16098 (2007)](https://doi.org/10.1073/pnas.0706599104):
+  [gate width](walls-and-gates.md#gate-width)
+
+## Self-propelled particles
+
+Reviews:
+
+- **C. Bechinger and others**, "Active Particles in Complex and Crowded Environments",
+  [*Reviews of Modern Physics* 88, 045006 (2016)](https://doi.org/10.1103/RevModPhys.88.045006)
+- **P. Romanczuk and others**, "Active Brownian particles",
+  [*European Physical Journal Special Topics* 202, 1 (2012)](https://doi.org/10.1140/epjst/e2012-01529-y)
+
+Escape and walls. The [comparison with published work](active-motion.md#comparison-with-published-work)
+says how these relate to the studies here:
+
+- **L. Angelani**, "Optimal escapes in active matter",
+  [*European Physical Journal E* 47, 9 (2024)](https://doi.org/10.1140/epje/s10189-023-00402-7),
+  [arXiv:2311.11873](https://arxiv.org/abs/2311.11873)
+- **L. Caprini, F. Cecconi and U. Marini Bettolo Marconi**, "Transport of active particles
+  in an open-wedge channel",
+  [*Journal of Chemical Physics* 150, 144903 (2019)](https://doi.org/10.1063/1.5090104),
+  [arXiv:1901.08888](https://arxiv.org/abs/1901.08888)
+- **T. Debnath and others**, "Escape kinetics of self-propelled particles from a circular
+  cavity", [*Journal of Chemical Physics* 155, 194102 (2021)](https://doi.org/10.1063/5.0070842),
+  [arXiv:2111.01324](https://arxiv.org/abs/2111.01324)
+- **M. Khatami and others**, "Active Brownian particles and run-and-tumble particles
+  separate inside a maze", [*Scientific Reports* 6, 37670 (2016)](https://doi.org/10.1038/srep37670)
+- **E. Q. Z. Moen and others**, "Trapping of active Brownian and run-and-tumble particles:
+  A first-passage time approach",
+  [*Physical Review Research* 4, 043012 (2022)](https://doi.org/10.1103/PhysRevResearch.4.043012),
+  [arXiv:2208.00806](https://arxiv.org/abs/2208.00806)
+- **M. Paoluzzi, L. Angelani and A. Puglisi**, "Narrow-escape time and sorting of active
+  particles in circular domains",
+  [*Physical Review E* 102, 042617 (2020)](https://doi.org/10.1103/PhysRevE.102.042617),
+  [arXiv:2007.07864](https://arxiv.org/abs/2007.07864)
+- **M. Souzy and others**, "Microbial narrow-escape is facilitated by wall interactions",
+  [*Physical Review Research* 4, L022029 (2022)](https://doi.org/10.1103/PhysRevResearch.4.L022029),
+  [arXiv:2110.00081](https://arxiv.org/abs/2110.00081)
 
 ---
 
