@@ -65,6 +65,15 @@ def escape_time(width, length, height, diffusion):
     return length * height / diffusion * (length / (3 * height) + mouth)
 
 
+def bouncing_escape_time(width, area, speed):
+    """Mean time for swimmers that bounce off the walls to reach a gate, without diffusion.
+
+    Holds when they are spread evenly in place and heading: a share
+    speed * width / (pi * area) of them then reaches the gate per unit time.
+    """
+    return np.pi * area / (speed * width)
+
+
 def box_density(x, t, x0, low, high, diffusion, terms=200):
     """Density at time t of particles from x0, between reflecting walls."""
     length = high - low

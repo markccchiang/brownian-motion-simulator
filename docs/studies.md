@@ -2,7 +2,7 @@
 
 # Studies
 
-Each study compares the simulation with a textbook formula, except the last two, which
+Each study compares the simulation with a textbook formula, except the last three, which
 explore questions without one.
 
 | Study | What it shows | Script |
@@ -18,6 +18,7 @@ explore questions without one.
 | [Self-propelled particles](active-motion.md#self-propelled-particles) | How swimming changes spreading and escape | `cases.self_propelled` |
 | [Best turning rate](active-motion.md#best-turning-rate) | Which turning rate gives the fastest escape, for two wall rules | `cases.turning_rate` |
 | [Wall sliding](active-motion.md#wall-sliding) | How walls trap swimmers and guide them to the gate | `cases.wall_sliding` |
+| [Guided escape and gate width](active-motion.md#guided-escape-and-gate-width) | How much guiding walls speed up escape | `cases.guided_escape` |
 
 ## Running a study
 
@@ -27,8 +28,9 @@ Run them from the project folder, for example:
 uv run python -m cases.free_diffusion
 ```
 
-`cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate` and
-`cases.wall_sliding` use several CPU cores and take up to about a minute. The others take a few seconds.
+`cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
+`cases.wall_sliding` and `cases.guided_escape` use several CPU cores and take up to about
+80 seconds. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
 `--help` to see the rest.

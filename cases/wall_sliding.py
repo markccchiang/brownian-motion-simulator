@@ -51,7 +51,7 @@ def turn_at_walls(heading, away, rule):
     return turn_away(heading, np.column_stack((away[:, 0] * turns, away[:, 1] * outer)))
 
 
-def escapes(rule, speed, turning, sigma, particles, diffusion, seed):
+def escapes(rule, speed, turning, sigma, particles, diffusion, seed, gate=GATE):
     """Return each swimmer's escape time and how it came to the gate.
 
     The second array holds the distance from the dividing wall at which the swimmer
@@ -69,7 +69,7 @@ def escapes(rule, speed, turning, sigma, particles, diffusion, seed):
     while len(positions):
         i += 1
         move, heading = swim(heading, speed, turning, dt, rng)
-        positions, away = step_with_contacts(positions, sigma, rng, GATE, move)
+        positions, away = step_with_contacts(positions, sigma, rng, gate, move)
         heading = turn_at_walls(heading, away, rule)
         depth = positions[:, 0] - WALL_X
         close = np.hypot(depth, positions[:, 1]) < APPROACH

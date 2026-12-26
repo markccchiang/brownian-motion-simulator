@@ -139,7 +139,62 @@ measure as a stay here.
 
 The same pattern appeared with `--sigma 0.025`, and at speeds of 0.04 and 0.16, using
 2,000 particles. The results are for one chamber shape, with the gate in the middle of
-a wall.
+a wall. The [next study](#guided-escape-and-gate-width) varies the gate width.
+
+## Guided escape and gate width
+
+```sh
+uv run python -m cases.guided_escape     # uses most CPU cores for over a minute
+```
+
+The [wall sliding](#wall-sliding) study found a much faster escape when swimmers push along
+the dividing wall but are turned back by the outer walls. Here that is called the guided
+rule. This study repeats the comparison for gates from 0.1 to 1.6 wide, at `v = 0.08`.
+
+![Guided escape and gate width](../results/guided_escape.png)
+
+**The guided rule was fastest at every gate width and turning rate tried.** Mean escape
+times for slow turners (`Dr = 0.005`):
+
+| Gate width | Push | Bounce | Guided | Guided against bounce |
+| --- | --- | --- | --- | --- |
+| 0.1 | 1555 ± 33 | 2274 ± 46 | 209 ± 4 | 10.9 times faster |
+| 0.2 | 1385 ± 29 | 1348 ± 28 | 172 ± 3 | 7.8 |
+| 0.4 | 1252 ± 27 | 832 ± 17 | 153 ± 2 | 5.4 |
+| 0.8 | 1102 ± 24 | 434 ± 9 | 126 ± 2 | 3.4 |
+| 1.6 | 907 ± 20 | 211 ± 4 | 101 ± 2 | 2.1 |
+
+**Guided escape hardly depends on the gate.** A gate 16 times narrower makes slow turners
+only about twice as slow under the guided rule, but 11 times slower under bounce. A
+likely reason is that guided swimmers sweep along the dividing wall and so pass the gate
+whatever its width, while bouncing swimmers have to hit it by chance.
+
+The chance of hitting the gate can be estimated. Swimmers spread evenly in place and heading
+over a chamber of area `A`, without diffusion, take
+
+```
+pi A / (v w)
+```
+
+on average to reach a gate of width `w`. Adding this rate to that of
+[ordinary diffusion](walls-and-gates.md#gate-width) gives the dotted line. It is a rough
+estimate, not an exact result: it is within 11% for gates of 0.2 and wider, and 18% too
+short at 0.1, partly because of the step size.
+
+**Against push, the gain depends on the turning rate instead.** Compared with the faster
+of the two plain rules, narrowing the gate increases the gain only for slow turners. At
+`Dr = 0.05` it stays near 2 times for gates up to 0.8, and at `Dr = 0.2` near 1.2 to 1.3
+times, because push also guides swimmers along the dividing wall.
+
+If each rule may use its own best turning rate of the four tried, the guided rule is 4.2
+times faster than the best plain rule at a width of 0.1, and 2.1 times at 1.6.
+
+Gates of 0.1 and 0.2 use steps of `sigma = 0.025`, and wider ones 0.05. In a check with
+1,000 particles at widths of 0.1, 0.4 and 1.6, halving the steps changed escape times by up
+to about 11%, and the gain over bounce by up to 10%, or about two standard errors. At speeds of
+0.04 and 0.16 the pattern was the same, with a larger gain for faster swimmers: at a width
+of 0.1, slow turners escaped 6 and 17 times faster than under bounce. The chamber size and
+the centred gate are still the only ones tried.
 
 ## Comparison with published work
 
