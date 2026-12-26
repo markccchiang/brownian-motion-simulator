@@ -30,6 +30,10 @@ opened, so chapter and equation numbers are left out.
 
 ## Diffusion and barrier crossing
 
+- **J. Bertoin**, "Reflecting a Langevin process at an absorbing boundary",
+  [*Annals of Probability* 35, 2021 (2007)](https://doi.org/10.1214/009117906000001213),
+  [arXiv:math/0601657](https://arxiv.org/abs/math/0601657):
+  [from box to circle](active-motion.md#from-box-to-circle)
 - **P. S. Hagan, C. R. Doering and C. D. Levermore**, "Mean Exit Times for Particles Driven by
   Weakly Colored Noise",
   [*SIAM Journal on Applied Mathematics* 49, 1480 (1989)](https://doi.org/10.1137/0149090). Only
@@ -76,6 +80,9 @@ says how these relate to the studies here:
 - **T. Debnath and others**, "Escape kinetics of self-propelled particles from a circular
   cavity", [*Journal of Chemical Physics* 155, 194102 (2021)](https://doi.org/10.1063/5.0070842),
   [arXiv:2111.01324](https://arxiv.org/abs/2111.01324)
+- **Y. Fily, A. Baskaran and M. F. Hagan**, "Dynamics of self-propelled particles under strong
+  confinement", [*Soft Matter* 10, 5609 (2014)](https://doi.org/10.1039/C4SM00975D),
+  [arXiv:1402.5583](https://arxiv.org/abs/1402.5583)
 - **M. Khatami and others**, "Active Brownian particles and run-and-tumble particles
   separate inside a maze", [*Scientific Reports* 6, 37670 (2016)](https://doi.org/10.1038/srep37670)
 - **E. Q. Z. Moen and others**, "Trapping of active Brownian and run-and-tumble particles:
@@ -86,6 +93,9 @@ says how these relate to the studies here:
   particles in circular domains",
   [*Physical Review E* 102, 042617 (2020)](https://doi.org/10.1103/PhysRevE.102.042617),
   [arXiv:2007.07864](https://arxiv.org/abs/2007.07864)
+- **B. Simma and others**, "Geometry-induced orientational trapping dictates escape of active
+  rods in corrugated channels", [*APS Open Science* 1, 000252 (2026)](https://doi.org/10.1103/myz6-pmy4),
+  [arXiv:2611.25563](https://arxiv.org/abs/2611.25563)
 - **M. Souzy and others**, "Microbial narrow-escape is facilitated by wall interactions",
   [*Physical Review Research* 4, L022029 (2022)](https://doi.org/10.1103/PhysRevResearch.4.L022029),
   [arXiv:2110.00081](https://arxiv.org/abs/2110.00081)

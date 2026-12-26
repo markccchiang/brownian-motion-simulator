@@ -24,6 +24,16 @@ printing).
 
 ## Diffusion and barrier crossing
 
+(ref-bertoin)=
+**J. Bertoin**, "Reflecting a Langevin process at an absorbing boundary",
+[*Ann. Probab.* 35, 2021 (2007)](https://doi.org/10.1214/009117906000001213),
+[arXiv:math/0601657](https://arxiv.org/abs/math/0601657).
+
+(ref-subordinators)=
+**J. Bertoin**, "Subordinators: Examples and Applications", in
+[*Lectures on Probability Theory and Statistics*, Springer, 1-91 (1999)](https://doi.org/10.1007/978-3-540-48115-7_1).
+Background on the generalised arcsine law; not read for this project.
+
 (ref-burschka)=
 **M. A. Burschka and U. M. Titulaer**, "The kinetic boundary layer for the Fokker-Planck equation with absorbing
 boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804).
@@ -71,6 +81,14 @@ Two-Dimensional Domains", [*J. Stat. Phys.* 158, 192 (2015)](https://doi.org/10.
 **T. Debnath and others**, "Escape kinetics of self-propelled particles from a circular cavity",
 [*J. Chem. Phys.* 155, 194102 (2021)](https://doi.org/10.1063/5.0070842).
 
+(ref-fily)=
+**Y. Fily, A. Baskaran and M. F. Hagan**, "Dynamics of self-propelled particles under strong confinement",
+[*Soft Matter* 10, 5609 (2014)](https://doi.org/10.1039/C4SM00975D).
+
+(ref-khatami)=
+**M. Khatami and others**, "Active Brownian particles and run-and-tumble particles separate inside a maze",
+[*Sci. Rep.* 6, 37670 (2016)](https://doi.org/10.1038/srep37670).
+
 (ref-moen)=
 **E. Q. Z. Moen and others**, "Trapping of active Brownian and run-and-tumble particles: A first-passage time
 approach", [*Phys. Rev. Research* 4, 043012 (2022)](https://doi.org/10.1103/PhysRevResearch.4.043012).
@@ -78,6 +96,10 @@ approach", [*Phys. Rev. Research* 4, 043012 (2022)](https://doi.org/10.1103/Phys
 (ref-romanczuk)=
 **P. Romanczuk and others**, "Active Brownian particles",
 [*Eur. Phys. J. Special Topics* 202, 1 (2012)](https://doi.org/10.1140/epjst/e2012-01529-y).
+
+(ref-simma)=
+**B. Simma and others**, "Geometry-induced orientational trapping dictates escape of active rods in corrugated channels",
+[*APS Open Science* 1, 000252 (2026)](https://doi.org/10.1103/myz6-pmy4).
 
 (ref-souzy)=
 **M. Souzy and others**, "Microbial narrow-escape is facilitated by wall interactions",

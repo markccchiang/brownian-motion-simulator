@@ -489,7 +489,8 @@ p = (2/pi) arccos( sqrt( (s - w) / (s + w) ) )
 
 which is 1 for `s = w` and 0.39 for a wall 5 times as long. If turning takes them off, it is smaller, 0.15.
 Each miss costs about one more trip round the chamber. That predicts the escape time with nothing fitted (lower right panel). With
-diffusion only, it agrees within errors. With turning only, simulated times are 8 to 19% lower, and still
+diffusion only, it agrees within errors. The mathematics is known: the first case is Lévy's arcsine
+law, and Bertoin (2007) solved the second. With turning only, simulated times are 8 to 19% lower, and still
 about 7 to 10% lower with steps 4 times smaller, so there the formula is only an estimate.
 
 **More diffusion blurs the picture.** At `D = 0.032`, which matches the box of the other studies,
@@ -512,7 +513,8 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Slow turners are held up at walls | Known: Angelani explains the best rate as time in the bulk against time at the walls |
 | Walls guide swimmers to an opening | Known: seen in experiments with algae by Souzy and others (2022), and in simulations of a maze by Khatami and others (2016) and of a wedge-shaped channel by Caprini and others (2019) |
 | Guiding swimmers near the opening and turning them away elsewhere gives a much faster escape than one rule for all walls, in a box but not in a circle | Not found in this search |
-| With little diffusion, this gain needs a flat wall around the exit | Not searched for yet |
+| With little diffusion, this gain needs a flat wall around the exit, because lined-up swimmers slide past an exit in it | Not found in this search. Khatami and others (2016) found that wall curvature changes how fast swimmers find openings in a maze, for swimmers that push on walls. Fily and others (2014) described the motion along a flat wall |
+| A curved wall leads lined-up swimmers to the exit | Known for points: Angelani (2024). For rods in a channel, Simma and others (2026) report the opposite: sliding along a circular wall keeps them from the exit. Rods have to turn to fit through, which may be the reason, but this was not tested here |
 
 Some differences are worth noting:
 

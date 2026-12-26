@@ -34,7 +34,7 @@ p=\frac2\pi\arccos\sqrt{\frac{t_1}{t_2}}=\frac2\pi\arccos\sqrt{\frac{s-w}{s+w}} 
 $$ (eq-touch)
 
 **Turning takes them off the wall.** Now the heading $\theta$ diffuses and $\dot y=v\theta$, so $y$ is a randomly accelerated
-particle. Each touch lines the swimmer up again, which resets $y$ and $\theta$ to 0. In both cases the last touch before $t_2$, as a
+particle, as [Fily and others](#ref-fily) noted for a flat edge. Each touch lines the swimmer up again, which resets $y$ and $\theta$ to 0. In both cases the last touch before $t_2$, as a
 fraction $z$ of $t_2$, follows a beta distribution
 
 $$
@@ -42,7 +42,8 @@ f(z)=\frac{\sin\pi\alpha}{\pi}\,z^{\alpha-1}(1-z)^{-\alpha},\qquad p=\int_{t_1/t
 $$ (eq-last-touch)
 
 The chance of not touching the wall for a time $t$ falls as $t^{-\alpha}$. For diffusion $\alpha=\tfrac12$, which gives {eq}`eq-touch`. For
-random acceleration $\alpha=\tfrac14$, a known exponent.
+random acceleration with a reset at each touch $\alpha=\tfrac14$, as proved by [Bertoin](#ref-bertoin). The distribution {eq}`eq-last-touch` is
+known as the generalised arcsine law ([background](#ref-subordinators)).
 
 Neither $D$ nor $D_r$ appears in $p$, only the ratio $s/w$. They decide which case applies: turning wins after a time of about
 $\sqrt{3D/(D_rv^2)}$, when $2Dt=\tfrac23D_rv^2t^3$.
@@ -92,6 +93,12 @@ the formula is an estimate there.
 - **More diffusion blurs this.** At $D=0.032$, as in the box of the other studies, the gain falls from 4.3 in the square to 1.0
   in the circle, but bowing the exit wall by 0.2 still leaves 2.1. Diffusion then takes swimmers off a gently curved wall too.
 
+**What is known.** The mathematics above is known. Its use for swimmers that miss an exit was not found in a literature search
+in December 2026, which was not complete. [Khatami and others](#ref-khatami) found that wall curvature changes how fast
+swimmers find openings in a maze, for swimmers that push on walls. [Simma and others](#ref-simma) report that sliding along
+a circular wall keeps rods *from* the exit of a channel. Rods have to turn to fit through, unlike the points used here, which may
+explain the difference. This was not tested.
+
 Halving the step changed the times by up to 11%, and the gains checked by up to about 10%.
 
 ## Run it
@@ -100,4 +107,5 @@ Halving the step changed the times by up to 11%, and the gains checked by up to 
 uv run python -m cases.box_to_circle
 ```
 
-Code: {src}`cases/box_to_circle.py`. Reading: [Angelani](#ref-angelani), [Redner](#ref-redner).
+Code: {src}`cases/box_to_circle.py`. Reading: [Angelani](#ref-angelani), [Bertoin](#ref-bertoin),
+[Fily and others](#ref-fily), [Khatami and others](#ref-khatami), [Redner](#ref-redner).

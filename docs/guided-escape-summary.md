@@ -130,6 +130,7 @@ derivations below have not been checked independently.
 | Walls trap slow turners, so one turning rate is best | Known: Debnath and others (2021), Angelani (2024) |
 | The best rate depends on the wall rule, and lining up gives fast escape from a circle | Known: Angelani (2024) |
 | In a box, a different rule for the exit wall gives a much faster escape | Not found |
+| With little diffusion, this gain needs a flat wall around the exit, because lined-up swimmers slide past an exit in it | Not found, but wall curvature is known to matter for finding openings in a maze (Khatami and others, 2016) |
 | In a circle, a best length of guiding wall when swimmers push | Not found |
 | Slow turners in a circle take longer than the published formula, because they lag behind their heading | The general formula is known: Hagan and others (1989), for particles driven by noise with a short memory. Its use for swimmers in a circle was not found |
 
