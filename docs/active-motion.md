@@ -180,8 +180,9 @@ pi A / (v w)
 
 on average to reach a gate of width `w`. Adding this rate to that of
 [ordinary diffusion](walls-and-gates.md#gate-width) gives the dotted line. It is a rough
-estimate, not an exact result: it is within 11% for gates of 0.2 and wider, and 18% too
-short at 0.1, partly because of the step size.
+estimate, not an exact result. For slow turners (`Dr = 0.005`) it is within 11% for gates of 0.2 and wider, and 18% too
+short at 0.1, partly because of the step size. It needs runs that are long next to the chamber: at `Dr = 0.2`, where a run is
+0.4 long, it is 20 to 39% too short.
 
 **Against push, the gain depends on the turning rate instead.** Compared with the faster
 of the two plain rules, narrowing the gate increases the gain only for slow turners. At
@@ -490,7 +491,7 @@ p = (2/pi) arccos( sqrt( (s - w) / (s + w) ) )
 which is 1 for `s = w` and 0.39 for a wall 5 times as long. If turning takes them off, it is smaller, 0.15.
 Each miss costs about one more trip round the chamber. That predicts the escape time with nothing fitted (lower right panel). With
 diffusion only, it agrees within errors. The mathematics is known: the first case is Lévy's arcsine
-law, and Bertoin (2007) solved the second. With turning only, simulated times are 8 to 19% lower, and still
+law, and Bertoin (2007) solved the second. With turning only, simulated times are 7 to 19% lower, and still
 about 7 to 10% lower with steps 4 times smaller, so there the formula is only an estimate.
 
 **More diffusion blurs the picture.** At `D = 0.032`, which matches the box of the other studies,
@@ -681,10 +682,10 @@ unit of time. The exit is in the middle and 0.4 wide, and the swimmers have a ra
 **The guided rule still wins, but by less.** Its gain falls from 7.6 to about 3 when half of the floor is covered. Both sides
 change: guided swimmers take about half as long again, and those that push a third less time.
 
-**The guided rule nearly fills the exit.** An exit packed full of swimmers that move at their own speed gives a `v` times escape time
-of 11.6 at 35% and 16.5 at 50%. The faster guided rule is already at about that level: 11.8 and 12.8. It can be a little
-faster than this estimate, because swimmers behind push those in front. The crowd at the exit, not finding it, now sets the time. The single rules are far
-from this limit.
+**The exit is not the limit.** Swimmers that always head straight for the exit are about the best that any rule could do. They take 6.1 at 35% and 7.7 at 50%, so guided
+swimmers are still 1.7 to 1.9 times slower than that, and about twice as slow with half the step. An earlier version of these notes said that the exit was nearly packed full and that no rule could do much
+better. That was wrong. It relied on an estimate for an exit packed with swimmers that move at their own speed, 11.6 and 16.5. But swimmers behind push those in front, so they leave
+faster than that.
 
 **Crowding helps push,** and the other single rules. The [next study](#why-crowds-help) finds out why.
 
@@ -721,8 +722,8 @@ are switched off one by one. The run length is 4 for all rules, and disks that d
 **A crowd presses its members out.** Even disks that don't swim leave 3.3 times faster. The pressure of hard disks gives an estimate of 4.1. For bounce and swimmers that line up, shoves
 through the exit are the main reason.
 
-**For push, the walls also fill up.** There is only room for some of the swimmers, and the others stay free to find the exit. If swimmers held at walls pass through all others, so that room is unlimited, push takes
-47.5 ± 1.0. Without shoves out as well, it takes 53.9 ± 1.1. This is about half of the change, so part of it is not explained. The time multiplied by the share of
+**For push, full walls probably matter too.** There is only room for some of the swimmers, and the others stay free to find the exit. If swimmers held at walls pass through all others, so that room is unlimited, push takes
+47.5 ± 1.0, only 2 standard errors more than in the crowd. Without shoves out as well, it takes 53.9 ± 1.1. This is a little under half of the change, so the rest is not explained. The time multiplied by the share of
 swimmers that are not held stays between 35 and 39 at all coverages, as if only that share mattered.
 
 **How exact this is.** With half the step, half the distance and another seed, the conclusions are the same. Times changed by up to 14%. For push, the effect of shoves out alone was then too small to be sure of.
@@ -784,8 +785,8 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Circling swimmers can be sorted by the direction they turn | Known, with other means: a ring of tilted obstacles (Mijalkov and Volpe, 2013), rows of obstacles (Reichhardt and Olson Reichhardt, 2013; Ai and others, 2015) |
 | An exit off centre in a plain box sorts them, and the wall rule decides which kind leaves first | Not found in this search |
 | Swimmers crowd at walls and can block an opening | Known: Yang and others (2014) for walls; Caprini and others (2020) for channels that swimmers clog by gathering on the walls; Brun-Cosme-Bruny and others (2019) for algae, in experiments |
-| The guided rule still wins in a crowd, until the exit is packed full | Not found in this search |
-| Single rules let swimmers out faster in a crowd, because of its pressure and because walls fill up | Not found for swimmers. Agranov and Meerson (2018) treat interacting particles that diffuse through a small hole |
+| The guided rule still wins in a crowd, by less | Not found in this search |
+| Single rules let swimmers out faster in a crowd, mainly because its pressure shoves them out. For push this explains only part of the change | Not found for swimmers. Agranov and Meerson (2018) treat interacting particles that diffuse through a small hole |
 | Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
 | Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |
 | Resetting slows guided swimmers down | Not found in this search |
@@ -802,12 +803,12 @@ Some differences are worth noting:
 - **Wall rules.** Angelani's rule without alignment is the same idea as push. In two
   dimensions the alternative there is to turn swimmers *along* the wall, not away from it
   as bounce does. The reversing wall was studied only on a line. The
-  [last study](#walls-between-push-and-bounce) adds that alternative.
+  study of [walls between push and bounce](#walls-between-push-and-bounce) adds that alternative.
 - **Different rules on different walls.** On Angelani's line, the exit is one end and only the
   other end has a wall rule. None of the papers read here gives a wall with an exit in it one
   rule and the other walls another.
 
-Not finding the last result does not prove it is new. The search was limited to what is
+"Not found" does not prove that a result is new. The search was limited to what is
 openly available online, and it did not follow every paper that cites these. The maze paper
 was read only in part.
 

@@ -63,6 +63,13 @@ def test_full_exit():
     assert SPEED * number / flow == pytest.approx(full_exit_escape_time(number * np.pi * r**2 / AREA, AREA, WIDTH))
 
 
+def test_heading_straight_for_the_exit_beats_the_guided_rule_and_the_full_exit():
+    aimed = crowded_time(GUIDED, 0.5, RADIUS, 100.0, 20.0, 0.175, 1, D, seed=6, aimed=True)
+    guided = crowded_time(GUIDED, 0.5, RADIUS, 100.0, 20.0, 0.175, 1, D, seed=7)
+    assert aimed[0] < 0.8 * guided[0]  # about 0.6 times
+    assert aimed[0] < 0.8 * full_exit_escape_time(0.5, AREA, WIDTH)  # about half
+
+
 def test_guided_rule_still_wins_in_a_crowd():
     guided = crowded_time(GUIDED, 0.35, RADIUS, 100.0, 20.0, 0.25, 1, D, seed=4)
     push = crowded_time("Push", 0.35, RADIUS, 4.0, 40.0, 0.25, 1, D, seed=5)

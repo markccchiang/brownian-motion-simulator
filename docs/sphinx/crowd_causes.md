@@ -56,14 +56,17 @@ $vT$ alone and at $\phi=0.5$:
 - **Knocks don't matter.** Without them, push takes 44.2 ± 0.9, the same as with them. Our guess was wrong.
 - **Pressure lets everyone out faster, even disks that don't swim.** Their time falls by a factor of 3.3, and {eq}`eq-pressure-time` gives 4.1.
 - **For bounce and swimmers that line up, shoves out are the main reason.** Without them, most or all of the change is gone.
-- **For push, limited room at the walls matters too.** Alone, 45% of the swimmers are held at walls. At $\phi=0.5$ it is 21%, because the walls fill up. With unlimited
-  room, push takes 47.5 ± 1.0, and without shoves out as well, 53.9 ± 1.1.
+- **For push, limited room at the walls probably matters too.** Alone, 45% of the swimmers are held at walls. At $\phi=0.5$ it is 21%, because the walls fill up. With unlimited
+  room, push takes 47.5 ± 1.0, only 2 standard errors more. Without shoves out as well, it is 53.9 ± 1.1.
 
 **A simple picture for push.** Only swimmers that are not held can find the exit. If they find it at the same rate in a crowd as alone, then $vT(1-h)$ is constant, where $h$ is
 the share held. It is 35.7 alone and between 35.4 and 38.7 at all coverages. This fits, but does not prove it.
 
-**What is left open.** Switching off both effects brings back only about half of the change for push. Held swimmers that pass through others also thin out the crowd elsewhere, so the effects
+**What is left open.** Switching off both effects brings back a little under half of the change for push. Held swimmers that pass through others also thin out the crowd elsewhere, so the effects
 cannot be separated cleanly.
+
+**How exact this is.** With half the step, half the distance and another seed, times changed by up to 14%. For push, the effect of shoves out alone was then too small to be sure of. The other
+conclusions stayed the same.
 
 [Agranov and Meerson](#ref-agranov) treat interacting particles that diffuse through a small hole, with a similar equation for their density. For swimmers, we have not found this
 question studied.

@@ -33,7 +33,7 @@ left out, while the crowd settles.
 
 ## Theory: an exit packed full
 
-How many swimmers can leave at most? Disks can be packed to cover at most the share $\phi_\text{max}=\pi/\sqrt{12}=0.907$, which is
+How many swimmers can leave if the exit is packed full? Disks can be packed to cover at most the share $\phi_\text{max}=\pi/\sqrt{12}=0.907$, which is
 $\phi_\text{max}/\pi R^2$ disks per area. If they pass an exit of width $w$ at their own speed $v$, then
 
 $$
@@ -46,8 +46,8 @@ $$
 vT_\text{full}=\frac{\phi A}{\phi_\text{max}\,w} .
 $$ (eq-full)
 
-This is an estimate, not a strict limit. Swimmers behind can push those in front, which then move faster than $v$. Swimmers nearly as wide as the exit
-cannot fill it either.
+This is not a limit. Swimmers behind can push those in front, which then move faster than $v$. Swimmers nearly as wide as the exit
+cannot fill it either. To see what the exit really lets through, we also run swimmers that always head straight for it.
 
 ## Result
 
@@ -55,21 +55,21 @@ cannot fill it either.
 
 For $R=0.1$, $w=0.4$ and $A=12$, with each rule at the better of two run lengths:
 
-| $\phi$ | Push, $vT$ | Guided, bounce elsewhere | Guided, 45° elsewhere | $vT_\text{full}$ | $G$ |
-| --- | --- | --- | --- | --- | --- |
-| Don't meet | 65.8 | 13.8 | 8.6 | | 4.8, 7.6 |
-| 0.1 | 65.2 | 16.5 | 10.6 | 3.3 | 3.9, 6.2 |
-| 0.2 | 54.9 | 15.5 | 11.4 | 6.6 | 3.5, 4.8 |
-| 0.35 | 50.9 | 16.3 | 11.8 | 11.6 | 3.1, 4.3 |
-| 0.5 | 41.5 | 16.1 | 12.8 | 16.5 | 2.6, 3.3 |
+| $\phi$ | Push, $vT$ | Guided, bounce elsewhere | Guided, 45° elsewhere | Straight for the exit | $vT_\text{full}$ | $G$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| Don't meet | 65.8 | 13.8 | 8.6 | | | 4.8, 7.6 |
+| 0.1 | 65.2 | 16.5 | 10.6 | 3.3 | 3.3 | 3.9, 6.2 |
+| 0.2 | 54.9 | 15.5 | 11.4 | 4.4 | 6.6 | 3.5, 4.8 |
+| 0.35 | 50.9 | 16.3 | 11.8 | 6.1 | 11.6 | 3.1, 4.3 |
+| 0.5 | 41.5 | 16.1 | 12.8 | 7.7 | 16.5 | 2.6, 3.3 |
 
 - **The guided rule still wins in a crowd.** Its gain {eq}`eq-gain` falls from 7.6 to about 3.
-- **It nearly fills the exit.** From about $\phi=0.35$ on, the faster guided rule is close to {eq}`eq-full`. Then the exit sets the time, and no wall
-  rule could do much better.
+- **The exit is not the limit.** Swimmers that head straight for it are 1.7 to 1.9 times faster than guided ones at $\phi=0.35$ and 0.5, and faster than {eq}`eq-full`.
+  An earlier version of this page took {eq}`eq-full` for a limit and said that no wall rule could do much better. That was wrong.
 - **Push gets faster in a crowd**, as do the other single rules. [](crowd_causes.md) finds out why.
 - **No lasting blockage** was seen, even for $R=0.18$, where swimmers leave one at a time.
 
-**How exact this is.** With half the step and another seed, the faster guided rule took up to 13% longer, and 27% at $\phi=0.35$, where a different run length was chosen.
+**How exact this is.** With half the step and another seed, the faster guided rule took up to 13% longer, and 27% at $\phi=0.35$, where a different run length was chosen. Swimmers that head straight for the exit took 8 to 16% longer at these coverages.
 In dense crowds the gains given are therefore a little too high. The slow single rules changed by up to 36%, because few of their swimmers leave.
 
 Crowding of swimmers at walls is known ([Yang and others](#ref-yang)), and so is clogging of narrow openings

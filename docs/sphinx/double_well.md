@@ -55,7 +55,8 @@ The time grows exponentially with the barrier.
 
 ## How the program solves it
 
-The time step is a set fraction, 0.02, of the relaxation time $a^2/(8BD)$ in a well.
+The time step is a set fraction, 0.02, of the relaxation time $a^2/(8BD)$ in a well. In a check with 10,000 particles, this made the time
+about 3% too long at $B=1$. No error was detected at $B=2$, 4 and 5, with statistical errors of 1%.
 
 ## Result
 

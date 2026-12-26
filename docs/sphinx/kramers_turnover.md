@@ -79,10 +79,10 @@ For $B=5$, the rate over $k_\text{TST}$:
 | 1 | 0.508 ± 0.008 | 0.490 | 0.518 |
 | 10 | 0.066 ± 0.001 | 0.064 | 0.070 |
 
-- **Crossing is fastest at medium friction,** near $b/\omega_0=0.24$ for $B=5$. For higher barriers the best friction is lower: 0.13 for $B=12$.
+- **Crossing is fastest at medium friction,** near $b/\omega_0\approx0.25$ for $B=5$. For higher barriers the best friction is lower, about 0.13 for $B=12$.
 - **The simulation agrees with the numerical solution** within 2.4 standard errors at all seven frictions.
 - **At high friction** the numerical solution agrees with the exact time {eq}`eq-crossing` without inertia, to about 1%.
-- **The formula {eq}`eq-turnover` is a few percent too high for high barriers, and up to 27% for $B=5$** at low friction. It assumes a high barrier.
+- **The formula {eq}`eq-turnover` is too high,** by 5% to 27% for $B=5$ and by 2% to 10% for $B=12$, most at low friction. It assumes a high barrier.
 
 [Rondin and others](#ref-rondin) measured this turnover with a glass bead held by light in a gas, where the friction can be set by the pressure.
 

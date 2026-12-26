@@ -54,11 +54,12 @@ def push_apart(positions, pairs, radius, sweeps=SWEEPS, period=np.inf):
     return np.column_stack((x, y))
 
 
-def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed):
+def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed, aimed=False):
     """Simulate chambers with a constant number of swimmers, and return the escapes and the last positions.
 
     A swimmer that leaves is put back at a random free place with a random heading. Several
     chambers with at least this many swimmers in all are run together, for the time in which each swims this distance.
+    Aimed swimmers always head straight for the exit, whatever the rule.
     Returns the number of swimmers per chamber, the escapes in each step, the share of
     swimmers that touch the exit wall, and the positions in the first chamber.
     """
@@ -77,7 +78,13 @@ def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmer
     steps = round(distance / (SPEED * dt))
     escapes, at_wall = np.zeros(steps), []
     for k in range(steps):
-        move, heading = swim(heading, SPEED, SPEED / run_length, dt, rng)
+        if aimed:
+            # Head for the nearest point through which the whole disk fits.
+            reach = WIDTH / 2 - radius
+            heading = np.arctan2(np.clip(positions[:, 1], -reach, reach) - positions[:, 1], WALL_X - radius / 2 - positions[:, 0])
+            move = SPEED * dt * np.column_stack((np.cos(heading), np.sin(heading)))
+        else:
+            move, heading = swim(heading, SPEED, SPEED / run_length, dt, rng)
         wanted = push_apart(positions + move + rng.normal(scale=sigma, size=positions.shape), pairs, radius)
         positions, exit_wall, others = disk_step(positions, wanted - positions, radius, (-WIDTH / 2, WIDTH / 2))
         heading = turn_from(heading, exit_wall, exit_rule)
@@ -99,7 +106,7 @@ def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmer
     return number, escapes[int(SETTLE * steps):] / (number * chambers * dt), at_wall, positions[:number]
 
 
-def crowded_time(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed):
+def crowded_time(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed, aimed=False):
     """Return speed times the mean time to escape, its standard error, and the share at the exit wall.
 
     At a constant number of swimmers, the mean time is one over the rate at which each escapes.
@@ -108,7 +115,7 @@ def crowded_time(rule, coverage, radius, run_length, distance, sigma, swimmers, 
     if not coverage:
         times = escape_times(rule, run_length, SPEED, radius, 0.0, False, sigma, 4 * swimmers, diffusion, seed)
         return *(SPEED * np.array(mean_and_error(times))), np.nan
-    _, rate, at_wall, _ = crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed)
+    _, rate, at_wall, _ = crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed, aimed)
     # The rates of blocks of time are nearly independent.
     rate, error = mean_and_error([block.mean() for block in np.array_split(rate, BLOCKS)])
     return SPEED / rate, SPEED / rate * error / rate, at_wall
@@ -133,7 +140,7 @@ def main():
     sizes = [(rule, c, r) for r in SIZES for c in (0.0, SIZE_COVERAGE) for rule in SIZE_RUNS]
     # Each run has its own random stream. The chosen run lengths are run again with new
     # random numbers, because the smallest of several noisy times is too small on average.
-    seeds = iter(np.random.SeedSequence(args.seed).spawn(len(search) + len(options) + len(sizes) + 1))
+    seeds = iter(np.random.SeedSequence(args.seed).spawn(len(search) + len(options) + len(sizes) + 1 + len(COVERAGES[1:])))
     with ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 2)) as pool:
         # Runs with many small swimmers take longest and start first.
         size_jobs = {
@@ -146,7 +153,10 @@ def main():
         jobs = {k: pool.submit(work, *k, RADIUS, chosen[k], distance(k[0]), seed=next(seeds)) for k in options}
         times = {k: job.result() for k, job in jobs.items()}
         size_times = {k: job.result() for k, job in size_jobs.items()}
-    picture = crowded_escapes(GUIDED, SIZE_COVERAGE, RADIUS, 100.0, 40.0, args.sigma * RADIUS, 1, args.diffusion, next(seeds))[3]
+        picture_seed = next(seeds)
+        jobs = {c: pool.submit(work, GUIDED, c, RADIUS, 100.0, args.distance, seed=next(seeds), aimed=True) for c in COVERAGES[1:]}
+        aimed = {c: job.result()[:2] for c, job in jobs.items()}
+    picture = crowded_escapes(GUIDED, SIZE_COVERAGE, RADIUS, 100.0, 40.0, args.sigma * RADIUS, 1, args.diffusion, picture_seed)[3]
 
     names = list(RULES)
     gains = {}
@@ -158,6 +168,8 @@ def main():
             m, e, wall = times[rule, c]
             gains[rule, c] = (best[0] / m, best[0] / m * np.hypot(best[1] / best[0], e / m))
             print(f"  {rule:36} {m:5.1f} +/- {e:.1f} ({chosen[rule, c]:g})  at exit wall {wall:.2f}  gain {gains[rule, c][0]:.2f} +/- {gains[rule, c][1]:.2f}")
+        if c:
+            print(f"  {'Heading straight for the exit':36} {aimed[c][0]:5.1f} +/- {aimed[c][1]:.1f}")
     print(f"Larger swimmers, alone and at coverage {SIZE_COVERAGE:g}")
     for r in SIZES:
         cells = "".join(f"   {rule}: {size_times[rule, 0.0, r][0]:.1f} +/- {size_times[rule, 0.0, r][1]:.1f}, {size_times[rule, SIZE_COVERAGE, r][0]:.1f} +/- "
@@ -174,6 +186,11 @@ def main():
         args.output_dir / "crowded_swimmers.csv", shared | {"radius": RADIUS},
         dict(zip(("rule", "coverage", "run_length", "speed_x_escape_time", "error", "share_at_exit_wall", "gain", "gain_error"), rows.T)),
     )
+    write_csv(
+        args.output_dir / "crowded_swimmers_aimed.csv",
+        {k: v for k, v in shared.items() if k != "rules"} | {"radius": RADIUS, "swimmers": "always head straight for the exit"},
+        {"coverage": COVERAGES[1:], "speed_x_escape_time": [aimed[c][0] for c in COVERAGES[1:]], "error": [aimed[c][1] for c in COVERAGES[1:]]},
+    )
     rows = np.array([(names.index(rule), c, r, SIZE_RUNS[rule], *size_times[rule, c, r]) for rule, c, r in sizes])
     write_csv(
         args.output_dir / "crowded_swimmers_sizes.csv", shared,
@@ -187,12 +204,11 @@ def main():
         a.errorbar(x, *np.array([times[rule, k][:2] for k in COVERAGES]).T, **style, label=rule)
         if "Guided" in rule:
             b.errorbar(x, *np.array([gains[rule, k] for k in COVERAGES]).T, **style, label=rule)
-    fine = np.linspace(0.12, 0.5, 100)
-    a.plot(100 * fine, full_exit_escape_time(fine, AREA, WIDTH), "--", color=MUTED, linewidth=1.2, label="Exit packed full")
+    a.errorbar(x[1:], *np.array([aimed[k] for k in COVERAGES[1:]]).T, fmt="x--", color=MUTED, linewidth=1.2, label="Heading straight for the exit")
     a.set_yscale("log")
-    a.set_yticks((5, 10, 20, 50, 100, 200), ("5", "10", "20", "50", "100", "200"))
+    a.set_yticks((2, 5, 10, 20, 50, 100, 200), ("2", "5", "10", "20", "50", "100", "200"))
     a.yaxis.minorticks_off()
-    a.set_ylim(4, 400)
+    a.set_ylim(2, 500)
     a.set(xlabel="Share of the floor that swimmers cover (%)", ylabel="Speed x mean escape time (log scale)", title="Each rule at its best run length")
     a.legend(fontsize=8, ncols=2, loc="upper center")
     b.axhline(1, color=INK, linewidth=1, linestyle="--")

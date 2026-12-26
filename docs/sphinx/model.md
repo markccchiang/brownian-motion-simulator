@@ -64,8 +64,8 @@ point for [](gate_width.md) and [](double_well.md).
 | $w$ | Width of a gate or exit | `width` |
 | $T$ | Mean escape time | `escape_time` |
 
-Quantities have no units. The default $D=0.005$ is used in every study except the
-[circular chamber](circular_chamber.md).
+Quantities have no units. The default is $D=0.005$. Studies in chambers of other
+shapes use other values, which their pages give.
 
 ## The box
 

@@ -9,7 +9,7 @@ walls. It is compared with push and with bounce for gates of width $w$ from 0.1 
 
 ## Theory: an estimate for bounce
 
-Suppose bouncing keeps swimmers evenly spread over the chamber, with even headings. The density is then $1/A$. Only
+Suppose runs are long, and bouncing keeps swimmers evenly spread over the chamber, with even headings. The density is then $1/A$. Only
 swimmers heading towards the gate cross it, each with speed $v\cos\theta$ across the line. The number crossing per
 unit time is
 
@@ -46,7 +46,8 @@ For slow turners, $D_r=0.005$:
 - The guided rule was fastest at every width and turning rate tried.
 - A gate 16 times narrower makes escape 11 times slower with bounce, but only about 2 times slower with the guided
   rule.
-- The estimate is within 11% for $w\ge0.2$, and 18% too short at $w=0.1$.
+- For these slow turners the estimate is within 11% for $w\ge0.2$, and 18% too short at $w=0.1$. It needs runs that are long next to the chamber. At $D_r=0.2$, where a
+  run is 0.4 long, it is 20 to 39% too short.
 
 Halving the step changed times by up to about 11%.
 

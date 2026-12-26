@@ -2,7 +2,7 @@
 
 ## Time steps
 
-The programs replace the Langevin equation by small steps (the Euler–Maruyama method):
+Most programs replace the Langevin equation by small steps (the Euler–Maruyama method). A few studies use more exact steps, or none, and their pages say so.
 
 $$
 \mathbf r_{n+1} = \mathbf r_n + \frac{\mathbf F(\mathbf r_n)}{\gamma}\,\Delta t + \sigma\,\mathbf N_n,
@@ -11,7 +11,7 @@ $$ (eq-euler)
 
 where each component of $\mathbf N_n$ is a fresh random number from the standard normal distribution.
 Without forces or walls this is exact for any $\Delta t$. Otherwise it carries an error that shrinks with
-the step, and each page says how large it is.
+the step. Where it matters, the page of the study or its {src}`notes <docs/studies.md>` say how large it is.
 
 ## Reflecting walls
 

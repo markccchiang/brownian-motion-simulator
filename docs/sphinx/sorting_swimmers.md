@@ -81,7 +81,7 @@ Exit at $c=1$, unless stated otherwise. The run length is 25 for all.
 | The same, exit in the corner ($c=1.8$) | 1 | 434 | 24.2 | 88% | 90% |
 
 - **A plain box can sort**, and its walls decide which kind leaves first.
-- **The guided rule sorts best for small circles**, the closer the exit is to the corner the better.
+- **The guided rule sorts best for small circles**, and better the closer the exit is to the corner.
 - **Sorting is far from clean.** Mean times that differ sixfold give 78% outside, because slower swimmers that start near the exit leave early.
   What stays inside gets purer with time.
 

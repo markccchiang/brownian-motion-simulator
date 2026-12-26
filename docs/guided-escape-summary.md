@@ -7,7 +7,7 @@
 **Self-propelled particles leave a box much sooner if they push along the wall with the
 exit but are turned away by the other walls.** In simulations with the exit in the middle
 of a wall, this was about 3.5 to 7 times faster than the best rule we tried that treats all walls
-alike. The gain falls to about 1.2 to 2 times for an exit in a corner. It is gone in a circular chamber, where
+alike, for exits up to a fifth of the wall. The gain falls to about 1.2 to 2 times for an exit in a corner. It is gone in a circular chamber, where
 swimmers that line up with the whole wall do better still. We have not found this
 combination in published work and would like to know if it is known.
 
@@ -25,15 +25,16 @@ Can a chamber keep the first effect and lose the second?
 ## Model
 
 Each swimmer moves at speed `v`, its heading diffuses at a turning rate `Dr`, and it also
-diffuses with constant `D`. Swimmers don't affect each other, except in the last study, and there is no fluid flow.
+diffuses with constant `D`. Swimmers don't affect each other, except in the study of crowds, and there is no fluid flow.
 Three wall rules are compared first:
 
 - **Push:** all walls stop a swimmer but leave its heading unchanged.
 - **Bounce:** all walls turn a swimmer away, at the mirrored angle.
 - **Guided:** the wall with the exit acts as in push, and the others as in bounce.
 
-A later comparison adds walls that swimmers leave at a set angle, including 0, which lines them up
-with the wall.
+Later studies add walls that swimmers leave at a set angle, including 0, which lines them up
+with the wall. In a box, guided escape is usually faster if the other walls send swimmers off at 45° instead of bouncing them. From
+the checks on the model onwards, both versions are used, and a single gain is for the faster one.
 
 ![One example path for each rule](../results/example_paths.png)
 
@@ -115,7 +116,7 @@ With an exit off centre, such swimmers are also sorted by the direction they tur
 push. [Details](active-motion.md#sorting-by-turning-direction).
 
 **It survives crowds, with a smaller gain.** When swimmers are disks that block each other, the gain falls from 7.6 to about 3 as they cover half
-of the floor. By then the exit is nearly packed full, so no rule could do much better. [Details](active-motion.md#crowded-swimmers).
+of the floor. The exit is not the limit: swimmers that head straight for it would leave about 1.7 times sooner still. [Details](active-motion.md#crowded-swimmers).
 
 ![Crowded swimmers](../results/crowded_swimmers.png)
 
@@ -127,7 +128,8 @@ of the floor. By then the exit is nearly packed full, so no rule could do much b
   that line up take 4.12 ± 0.05, against 4.09 from Angelani (2024).
 - **Robustness.** The pattern is the same with half-size steps and other random seeds, and in
   the box at half and double the speed. Step size changes escape times by up to about
-  20% in the box, far less than the gains reported.
+  20% in the box, far less than the gains reported. In crowds it is up to 36% for the slowest rules and 27% for the guided one, so those
+  gains are less certain.
 - **Idealised walls.** The gain needs swimmers that keep pushing on the exit wall. Algae tend to
   leave walls at 30° to 50°, and many bacteria line up with them, so they would gain little or
   less, unless their leaving angles are widely scattered. The guided rule also assumes that one chamber can have two kinds of wall, which
