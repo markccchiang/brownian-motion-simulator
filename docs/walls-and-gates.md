@@ -53,8 +53,10 @@ T = (L H / D) * [ L / (3 H) + (1/pi) ln(1 / sin(pi w / (2 H))) ]
 ```
 
 For a small gate it grows as `ln(1/w)`, the narrow-escape law. For a fully open
-side it is the 1-D result `L^2 / (3 D)`. The formula was derived for this
-project and agrees with a separate grid solution to about 0.02%.
+side it is the 1-D result `L^2 / (3 D)`. The formula is not new:
+it is the result of Rupprecht and others (2015) for a rectangle, without their small
+corrections for finite depth. It was rederived for this project before that paper was
+found, and agrees with a separate grid solution to about 0.02%.
 
 If particles can return, the left chamber fills as `(1 - exp(-t/T)) / 2` when the
 gate is small, with the same `T`.
@@ -66,7 +68,8 @@ it makes the escape time about 28% too long. The error shrinks roughly in
 proportion to the step, to about 6% at 0.025, so use small steps or extrapolate
 to zero when measuring rates.
 
-Reading: Holcman and Schuss; Schuss, Singer and Holcman, both on the narrow escape problem.
+Reading: Rupprecht and others; Holcman and Schuss; Schuss, Singer and Holcman, all on
+escape through small openings.
 
 ---
 

@@ -40,6 +40,11 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 **T. W. Marshall and E. J. Watson**, "A drop of ink falls from my pen... it comes to earth, I know not when",
 [*J. Phys. A* 18, 3531 (1985)](https://doi.org/10.1088/0305-4470/18/18/016).
 
+(ref-rupprecht)=
+**J.-F. Rupprecht, O. Bénichou, D. S. Grebenkov and R. Voituriez**, "Exit Time Distribution in Spherically Symmetric
+Two-Dimensional Domains", [*J. Stat. Phys.* 158, 192 (2015)](https://doi.org/10.1007/s10955-014-1116-6),
+[arXiv:1409.7624](https://arxiv.org/abs/1409.7624).
+
 (ref-schuss)=
 **Z. Schuss, A. Singer and D. Holcman**, "The narrow escape problem for diffusion in cellular microdomains",
 [*PNAS* 104, 16098 (2007)](https://doi.org/10.1073/pnas.0706599104).

@@ -58,8 +58,11 @@ $$
 \overline T = \frac{A}{D}\left[\frac{L}{3H}+\frac1\pi\ln\frac{1}{\sin(\pi w/2H)}\right].
 $$ (eq-gate)
 
-The finite depth changes this only by terms of relative order $e^{-4\pi L/H}$, below 0.01% here. The formula
-was derived for this project, and agrees with a separate grid solution to about 0.02%.
+The finite depth changes this only by terms of relative order $e^{-4\pi L/H}$, below 0.01% here.
+
+**This formula is not new.** It is the result of [Rupprecht and others](#ref-rupprecht) for a rectangle, without
+their small corrections for finite depth. It was rederived for this project before that paper was found, and agrees
+with a separate grid solution to about 0.02%.
 
 **Two limits.** With the side fully open, $w=H$, the logarithm vanishes and $\overline T=L^2/3D$. For a narrow
 gate,
@@ -99,5 +102,6 @@ The error shrinks roughly in proportion to $\sigma$.
 uv run python -m cases.gate_width
 ```
 
-Code: {src}`cases/gate_width.py`. Reading: [Holcman and Schuss](#ref-holcman),
+Code: {src}`cases/gate_width.py`. Reading: [Rupprecht and others](#ref-rupprecht),
+[Holcman and Schuss](#ref-holcman),
 [Schuss, Singer and Holcman](#ref-schuss).

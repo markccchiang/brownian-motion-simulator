@@ -26,6 +26,8 @@ $$
 T = \frac{1}{D'}\left[\ln\frac{1}{\sin(\delta/4)}+\frac14\right]\approx\frac{1}{D'}\left[\ln\frac4\delta+\frac14\right].
 $$ (eq-disk)
 
+The constant is also given by [Rupprecht and others](#ref-rupprecht).
+
 ### Bounce
 
 The flux estimate {eq}`eq-flux` in [](guided_escape.md) with $A=\pi$ and $w=\delta$ gives $T\approx\pi^2/(v\delta)=197$.
@@ -124,5 +126,6 @@ uv run python -m cases.circular_chamber
 ```
 
 Code: {src}`cases/circular_chamber.py`. Reading: [Debnath and others](#ref-debnath),
+[Rupprecht and others](#ref-rupprecht),
 [Singer, Schuss and Holcman](#ref-singer), [Burschka and Titulaer](#ref-burschka),
 [Marshall and Watson](#ref-marshall).
