@@ -857,6 +857,8 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Slow turners are held up at walls | Known: Angelani explains the best rate as time in the bulk against time at the walls |
 | Walls guide swimmers to an opening | Known: seen in experiments with algae by Souzy and others (2022), and in simulations of a maze by Khatami and others (2016) and of a wedge-shaped channel by Caprini and others (2019) |
 | Guiding swimmers near the opening and turning them away elsewhere gives a much faster escape than one rule for all walls, in a box but not in a circle | Not found in this search |
+| In a circle, a best length of guiding wall when swimmers push | Not found in this search |
+| Slow turners that push in a circle take longer than the published formula, because they lag behind their heading | The general formula is known: Hagan and others (1989), for particles driven by noise with a short memory. Its use for swimmers in a circle was not found |
 | With little diffusion, this gain needs a flat wall around the exit, because lined-up swimmers slide past an exit in it | Not found in this search. Khatami and others (2016) found that wall curvature changes how fast swimmers find openings in a maze, for swimmers that push on walls. Fily and others (2014) described the motion along a flat wall |
 | Circling swimmers that push escape fastest when their circle is a little larger than the chamber | Known for a circular chamber: Upadhyaya and Akella (2024); Iyaniwura and others (2026) also found a best circling rate in a disk. Van Teeffelen and Löwen (2008) described the sliding along walls, in a channel. For a box, not found |
 | Circling removes most of the guided rule's gain in a box | Not found in this search |
