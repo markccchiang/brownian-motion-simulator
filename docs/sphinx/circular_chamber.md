@@ -74,6 +74,12 @@ $$ (eq-lag)
 
 For $\lambda\to0$ this is {eq}`eq-slow` again. It needs $\lambda\ll1$.
 
+**How far to trust it.** Only the term $\lambda\Delta$ is well founded. The extrapolation is inaccurate for swimmers
+that start within about $\lambda$ of an end of the arc. They are a share of order $\lambda/\Delta$, and the error in
+their time is of order $\lambda\Delta/D_r$. This changes the mean by about $\lambda^2/D_r$, as much as the $\lambda^2$
+term itself. The small-angle step also leaves out corrections of relative order $\lambda^2$. For $\ell=4$, where
+$\lambda=0.73$, the formula is already too short: 23.9 against $26.5\pm0.6$.
+
 :::{warning}
 {eq}`eq-lag` was worked out for this project and agrees with the simulations below. It has not been checked by an
 independent expert.
