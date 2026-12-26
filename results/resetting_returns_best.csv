@@ -1,0 +1,24 @@
+# particles: 4000
+# D: 0.005
+# seed: 1
+# particles without resetting: 16000
+# speed: 0.08
+# sigma: 0.05
+# start: (2.5, 0.0)
+# rate: resets per distance swum
+# return_speed: over the swimming speed
+# options: 0 = push with run length 100, 1 = push with run length 25, 2 = push with run length 4, 3 = guided (leave others at 45 degrees) with run length 100
+# best: predicted, best of the rates
+option,return_speed,without_resetting,without_error,best_rate,best,best_error
+0,inf,423.545,3.72464,0.585159,55.7454,1.61318
+0,1,423.545,3.72464,0.430363,91.8344,2.6076
+0,0.25,423.545,3.72464,0.232786,183.323,4.98904
+1,inf,137.135,1.15882,0.501828,53.2322,1.45123
+1,1,137.135,1.15882,0.316516,83.9557,2.14387
+1,0.25,137.135,1.15882,0.0232362,135.199,1.72024
+2,inf,53.1537,0.431529,0.316516,45.1443,0.957822
+2,1,53.1537,0.431529,0.005,53.2838,0.442411
+2,0.25,53.1537,0.431529,0.005,54.8281,0.455564
+3,inf,8.00293,0.0323654,0.005,8.12194,0.0332926
+3,1,8.00293,0.0323654,0.005,8.1814,0.0335607
+3,0.25,8.00293,0.0323654,0.005,8.35977,0.0343654

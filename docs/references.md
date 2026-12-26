@@ -79,6 +79,16 @@ opened, so chapter and equation numbers are left out.
 - **V. I. Mel'nikov and S. V. Meshkov**, "Theory of activated rate processes: Exact solution of the Kramers problem",
   [*Journal of Chemical Physics* 85, 1018 (1986)](https://doi.org/10.1063/1.451844). Not read. The formula was checked in its limits and against the numerical solution:
   [barrier crossing with inertia](forces.md#barrier-crossing-with-inertia)
+- **A. S. Bodrova and I. M. Sokolov**, "Resetting processes with noninstantaneous return",
+  [*Physical Review E* 101, 052130 (2020)](https://doi.org/10.1103/PhysRevE.101.052130). Only a summary was read:
+  [resetting with a real trip back](active-motion.md#resetting-with-a-real-trip-back)
+- **A. Pal, Ł. Kuśmierz and S. Reuveni**, "Time-dependent density of diffusion with stochastic resetting is invariant to return speed",
+  [*Physical Review E* 100, 040101 (2019)](https://doi.org/10.1103/PhysRevE.100.040101). Only a summary was read:
+  [resetting with a real trip back](active-motion.md#resetting-with-a-real-trip-back)
+- **A. Pal, Ł. Kuśmierz and S. Reuveni**, "Search with home returns provides advantage under high uncertainty",
+  [*Physical Review Research* 2, 043174 (2020)](https://doi.org/10.1103/PhysRevResearch.2.043174),
+  [arXiv:1906.06987](https://arxiv.org/abs/1906.06987). Read in part. Gives the formula with a way back:
+  [resetting with a real trip back](active-motion.md#resetting-with-a-real-trip-back)
 - **A. Pal and S. Reuveni**, "First Passage under Restart",
   [*Physical Review Letters* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603),
   [arXiv:1607.06048](https://arxiv.org/abs/1607.06048). Read in part:

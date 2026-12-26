@@ -235,6 +235,12 @@ def resetting_passage_time(rate, distance, diffusion):
     return np.expm1(np.sqrt(rate / diffusion) * distance) / rate
 
 
+def returning_passage_time(rate, distance, diffusion, return_speed):
+    """The same if the way back takes time, at a steady speed (Pal, Kusmierz and Reuveni, 2020)."""
+    z = np.sqrt(rate / diffusion) * distance
+    return resetting_passage_time(rate, distance, diffusion) + distance / return_speed * (2 * np.sinh(z) / z - 1)
+
+
 def resetting_density(x, rate, diffusion):
     """Steady density of a free particle on a line that is sent back to x = 0 at this rate."""
     scale = np.sqrt(rate / diffusion)
@@ -245,6 +251,17 @@ def predicted_resetting_time(times, rate):
     """Return the mean time with resetting at this rate, and its standard error, from times without resetting."""
     in_time, error = mean_and_error(np.exp(-rate * np.asarray(times)))
     return (1 - in_time) / (rate * in_time), error / (rate * in_time**2)
+
+
+def predicted_returning_time(in_time, distance, rate, return_speed):
+    """Return the mean time with resetting and a way back at this speed, and its standard error.
+
+    From runs without resetting: for each particle, in_time is exp(-rate t) for its time t, and distance is
+    its distance from the start, averaged over the moment of a first reset and counted as 0 if t comes first.
+    """
+    spent = (1 - np.asarray(in_time)) / rate + np.asarray(distance) / return_speed
+    ratio = spent.mean() / np.mean(in_time)
+    return ratio, mean_and_error(spent - ratio * in_time)[1] / np.mean(in_time)
 
 
 def dragging_work(distance, duration, rate, diffusion):

@@ -56,6 +56,7 @@ crowd_causes
 guide_length
 crowd_delays
 resetting
+resetting_returns
 :::
 
 :::{toctree}

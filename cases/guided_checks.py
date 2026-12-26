@@ -95,14 +95,16 @@ def turn_from(heading, normal, rule):
 
 def escape_times(
     rule, run_length, speed, radius, centre, tumble, sigma, particles, diffusion, seed,
-    circling=0.0, limit=np.inf, start=None, resetting=0.0,
+    circling=0.0, limit=np.inf, start=None, resetting=0.0, return_speed=np.inf, watch=None,
 ):
     """Return the time each swimmer takes to leave the right chamber.
 
     Headings diffuse, or with tumble jump to a random direction, at rate speed / run_length.
     They also turn steadily at the rate circling. Those still inside after the time limit get
     an infinite time. All start at the point start, if it is given, or else spread evenly. Each goes
-    back to a new start, with a random heading, at the rate resetting.
+    back to a new start, with a random heading, at the rate resetting. The way back is straight, and takes
+    no time unless a return_speed is given. After each step, watch is called with the time, the positions
+    and which swimmers are still inside; the others are then removed.
     """
     rng = np.random.default_rng(seed)
     dt = step_dt(diffusion, sigma)
@@ -117,6 +119,7 @@ def escape_times(
 
     positions = starts(particles)
     heading = random_headings(particles, rng)
+    returning = np.zeros(particles)  # time spent on the way back
     times = []
     i = 0
     while len(positions) and i * dt < limit:
@@ -129,12 +132,16 @@ def escape_times(
         for axis in np.eye(2):
             heading = turn_from(heading, others * axis, other_rule)
         inside = positions[:, 0] >= WALL_X
+        if watch:
+            watch(i * dt, positions, inside)
         if not inside.all():
-            times.extend([i * dt] * np.count_nonzero(~inside))
-            positions, heading = positions[inside], heading[inside]
+            times.extend(i * dt + returning[~inside])
+            positions, heading, returning = positions[inside], heading[inside], returning[inside]
         if resetting:
             again = np.flatnonzero(rng.random(len(positions)) < -np.expm1(-resetting * dt))
-            positions[again], heading[again] = starts(len(again)), random_headings(len(again), rng)
+            new = starts(len(again))
+            returning[again] += np.linalg.norm(positions[again] - new, axis=1) / return_speed
+            positions[again], heading[again] = new, random_headings(len(again), rng)
     return np.array(times + [np.inf] * len(positions))
 
 

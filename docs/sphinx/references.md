@@ -99,6 +99,19 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 **V. I. Mel'nikov and S. V. Meshkov**, "Theory of activated rate processes: Exact solution of the Kramers problem",
 [*J. Chem. Phys.* 85, 1018 (1986)](https://doi.org/10.1063/1.451844). Not read for this project.
 
+(ref-bodrova)=
+**A. S. Bodrova and I. M. Sokolov**, "Resetting processes with noninstantaneous return",
+[*Phys. Rev. E* 101, 052130 (2020)](https://doi.org/10.1103/PhysRevE.101.052130). Only a summary was read.
+
+(ref-pal-invariant)=
+**A. Pal, Ł. Kuśmierz and S. Reuveni**, "Time-dependent density of diffusion with stochastic resetting is invariant to return speed",
+[*Phys. Rev. E* 100, 040101 (2019)](https://doi.org/10.1103/PhysRevE.100.040101). Only a summary was read.
+
+(ref-pal-home)=
+**A. Pal, Ł. Kuśmierz and S. Reuveni**, "Search with home returns provides advantage under high uncertainty",
+[*Phys. Rev. Research* 2, 043174 (2020)](https://doi.org/10.1103/PhysRevResearch.2.043174),
+[arXiv:1906.06987](https://arxiv.org/abs/1906.06987). Read in part.
+
 (ref-pal)=
 **A. Pal and S. Reuveni**, "First Passage under Restart",
 [*Phys. Rev. Lett.* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603).

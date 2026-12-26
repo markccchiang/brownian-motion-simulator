@@ -78,6 +78,8 @@ For bounce and swimmers that line up, $\sigma_t/\langle t\rangle$ is 1 within th
 [Zhang and others](#ref-zhang) found before that resetting helps swimmers with long runs to leave a circular cavity, where they spend most of their time at the wall. We have not found a
 comparison of wall rules.
 
+In reality the way back takes time. [](resetting_returns.md) includes it.
+
 ## Run it
 
 ```sh

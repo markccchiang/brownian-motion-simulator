@@ -843,7 +843,50 @@ the times is larger than their mean.
 For bounce and swimmers that line up, the ratio is 1 within the errors, so it is not clear whether resetting would help them.
 
 **How exact this is.** With half the step and another seed, times in the box were up to 9% shorter for push and guided swimmers, and up to 14% for the other two rules. The pattern is the same.
-Resetting is free here. In reality the way back takes time, which would make it less useful.
+Resetting is free here. In reality the way back takes time, which the [next study](#resetting-with-a-real-trip-back) includes.
+
+## Resetting with a real trip back
+
+```sh
+uv run python -m cases.resetting_returns     # uses most CPU cores for about 40 seconds
+```
+
+In the study above, a particle that starts over is back at once. Here it goes straight back at a steady speed `u`, and then searches again. It cannot find the exit on the way.
+
+**On a line,** the mean time has a formula (Pal, Kuśmierz and Reuveni, 2020), and the simulation agrees with it. For `x0 = 1` and `D = 0.005`:
+
+| Speed of the way back | Best rate, times `x0^2 / D` | Shortest mean time (theory) |
+| --- | --- | --- |
+| No time needed | 2.54 | 309 |
+| `4 D / x0` | 1.70 | 396 |
+| `D / x0` | 0.99 | 614 |
+
+So the slower the way back, the fewer resets are best.
+
+**Without a target, the speed of the way back does not change where particles are found,** even when 61% of them are on their way back. This was known, and the simulation shows it.
+
+**In the box,** the times can again be predicted from runs without resetting. The simulation agrees at all 40 points, within 2.2 standard errors.
+
+![Resetting with a real trip back](../results/resetting_returns.png)
+
+`v` times the mean escape time. The columns with resetting are predictions at the best of 40 rates:
+
+| Rule and run length | Without resetting | Instant return | Return at speed `v` | Return at speed `v / 4` |
+| --- | --- | --- | --- | --- |
+| Push, 100 | 424 ± 4 | 56 ± 2 | 92 ± 3 | 183 ± 5 |
+| Push, 25 | 137 ± 1 | 53 ± 1 | 84 ± 2 | 135 ± 2 |
+| Push, 4 | 53.2 ± 0.4 | 45 ± 1 | no gain | no gain |
+| Guided, 45° elsewhere, 100 | 8.0 | no gain | no gain | no gain |
+
+- **Swimmers that are badly stuck still gain a lot.** With a run length of 100, resetting makes them 4.6 times faster if they swim back at their own speed, against 7.6 times if the return is instant. It helps as long as the way back is
+  faster than roughly 1/20 to 1/30 of the swimming speed.
+- **For the others, the trip costs most or all of the gain.** At a run length of 4 nothing is left if they swim back at their own speed.
+- **Resetting no longer beats a good run length.** Push without resetting takes 47.1 ± 0.8 at a run length of 1.6. No push swimmers that swim back at their own speed came below 53.
+- **The guided rule stays far ahead.** Its swimmers are hardly ever stuck, so going back only costs time.
+
+**How exact this is.** With half the step and another seed, times in the box were up to 11% shorter, and the pattern is the same: push with a run length of 100 takes 83 ± 3 if swimmers return at speed `v`.
+Two of the 40 points then missed the prediction by 3.1 and 3.2 standard errors, but both agreed when repeated with new seeds.
+Real swimmers would also have to know the way back and be able to steer, which is assumed here.
 
 ## Comparison with published work
 
@@ -872,6 +915,8 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
 | Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |
 | Resetting slows guided swimmers down | Not found in this search |
+| If the way back takes time, resetting helps less and the best rate falls, but the steady density on a line stays the same | Known: Pal, Kuśmierz and Reuveni (2019, 2020), Bodrova and Sokolov (2020) |
+| Swimmers that push and are badly stuck gain even if they have to swim back | Not found in a short search. Zhang and others (2023) studied instant returns |
 | A curved wall leads lined-up swimmers to the exit | Known for points: Angelani (2024). For rods in a channel, Simma and others (2026) report the opposite: sliding along a circular wall keeps them from the exit. Rods have to turn to fit through, which may be the reason, but this was not tested here |
 
 Some differences are worth noting:

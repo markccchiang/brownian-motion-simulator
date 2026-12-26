@@ -25,23 +25,27 @@ BOX_RATES = (0.01, 0.03, 0.1, 0.25, 0.5, 1.0)  # resets per distance swum
 SCAN = np.geomspace(0.005, 2, 60)
 
 
-def line_times(rate, dt, particles, diffusion, seed):
+def line_times(rate, dt, particles, diffusion, seed, return_speed=np.inf):
     """Return the times at which particles on a line first reach the target, if they are sent back to their start at this rate.
 
-    Touches within a step are included, as in the first-passage study.
+    Touches within a step are included, as in the first-passage study. The way back takes no time unless a
+    return_speed is given.
     """
     rng = np.random.default_rng(seed)
     sigma = step_sigma(diffusion, dt)
     x = np.full(particles, DISTANCE)
+    returning = np.zeros(particles)  # time spent on the way back
     times = []
     i = 0
     while len(x):
         i += 1
         new = x + rng.normal(scale=sigma, size=len(x))
         reached = (new <= 0) | (rng.random(len(x)) < np.exp(-np.maximum(x * new, 0) / (diffusion * dt)))
-        times.extend([i * dt] * np.count_nonzero(reached))
-        x = new[~reached]
-        x[rng.random(len(x)) < -np.expm1(-rate * dt)] = DISTANCE
+        times.extend(i * dt + returning[reached])
+        x, returning = new[~reached], returning[~reached]
+        again = rng.random(len(x)) < -np.expm1(-rate * dt)
+        returning[again] += np.abs(x[again] - DISTANCE) / return_speed
+        x[again] = DISTANCE
     return np.array(times)
 
 
@@ -55,10 +59,11 @@ def free_positions(rate, dt, particles, diffusion, seed):
     return x
 
 
-def box_times(rule, run_length, rate, sigma, particles, diffusion, seed):
+def box_times(rule, run_length, rate, sigma, particles, diffusion, seed, return_speed=np.inf, watch=None):
     """Return speed times the escape times of swimmers released in the middle, with resets per distance swum."""
     return SPEED * escape_times(
-        rule, run_length, SPEED, 0.0, 0.0, False, sigma, particles, diffusion, seed, start=START, resetting=rate * SPEED
+        rule, run_length, SPEED, 0.0, 0.0, False, sigma, particles, diffusion, seed, start=START, resetting=rate * SPEED,
+        return_speed=return_speed, watch=watch,
     )
 
 
