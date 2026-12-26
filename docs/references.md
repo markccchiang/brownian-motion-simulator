@@ -30,6 +30,10 @@ opened, so chapter and equation numbers are left out.
 
 ## Diffusion and barrier crossing
 
+- **P. S. Hagan, C. R. Doering and C. D. Levermore**, "Mean Exit Times for Particles Driven by
+  Weakly Colored Noise",
+  [*SIAM Journal on Applied Mathematics* 49, 1480 (1989)](https://doi.org/10.1137/0149090). Only
+  the abstract was read: [circular chamber](active-motion.md#circular-chamber)
 - **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after
   Kramers", [*Reviews of Modern Physics* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251):
   [double well](forces.md#double-well)

@@ -302,8 +302,9 @@ to 1.72), so here it does depend somewhat on the opening, while they find that i
 slides to where its heading points and stays there until that turns to the opening. The
 published time for this, about `pi^2 / (3 Dr)`, assumes that the swimmer follows its heading at
 once. In fact it lags behind, like a particle with inertia. Such particles overshoot an
-absorbing point by a known average distance, the Milne length, here `1.46 sqrt(Dr)`. Adding it
-was worked out for this project:
+absorbing point by a known average distance, the Milne length, here `1.46 sqrt(Dr)`. The
+general formula with this length was published by Hagan and others (1989), for particles driven by
+noise with a short memory. Only its use for swimmers in a circle was worked out here:
 
 | Persistence length | Simulation | Published formula | With lag |
 | --- | --- | --- | --- |

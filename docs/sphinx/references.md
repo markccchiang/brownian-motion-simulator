@@ -28,6 +28,10 @@ printing).
 **M. A. Burschka and U. M. Titulaer**, "The kinetic boundary layer for the Fokker-Planck equation with absorbing
 boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804).
 
+(ref-hagan)=
+**P. S. Hagan, C. R. Doering and C. D. Levermore**, "Mean Exit Times for Particles Driven by Weakly Colored Noise",
+[*SIAM J. Appl. Math.* 49, 1480 (1989)](https://doi.org/10.1137/0149090). Only the abstract was read.
+
 (ref-hanggi)=
 **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after Kramers",
 [*Rev. Mod. Phys.* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251).

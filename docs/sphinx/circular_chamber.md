@@ -82,10 +82,12 @@ their time is of order $\lambda\Delta/D_r$. This changes the mean by about $\lam
 term itself. The small-angle step also leaves out corrections of relative order $\lambda^2$. For $\ell=4$, where
 $\lambda=0.73$, the formula is already too short: 23.9 against $26.5\pm0.6$.
 
-:::{warning}
-{eq}`eq-lag` was worked out for this project and agrees with the simulations below. It has not been checked by an
-independent expert.
-:::
+**What is known.** The step with $\lambda$ is not new. [Hagan, Doering and Levermore](#ref-hagan) solved the same
+equation for a particle driven by noise with a short memory. For a start at distances $a$ and $b$ from the two ends,
+with $\omega=0$, they find $(a+\lambda)(b+\lambda)/2D_r+0.227/v$, with the same $\lambda$. {eq}`eq-lag` is the average
+of the first term over the arc. The small constant $0.227/v$ is left out, and is another reason not to rely on the
+$\lambda^2$ term. Only the use for swimmers in a circle was worked out for this project, and no independent expert has
+checked it.
 
 ## Result
 
@@ -126,6 +128,7 @@ uv run python -m cases.circular_chamber
 ```
 
 Code: {src}`cases/circular_chamber.py`. Reading: [Debnath and others](#ref-debnath),
+[Hagan, Doering and Levermore](#ref-hagan),
 [Rupprecht and others](#ref-rupprecht),
 [Singer, Schuss and Holcman](#ref-singer), [Burschka and Titulaer](#ref-burschka),
 [Marshall and Watson](#ref-marshall).

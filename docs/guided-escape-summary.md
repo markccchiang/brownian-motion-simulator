@@ -122,7 +122,7 @@ derivations below have not been checked independently.
 | The best rate depends on the wall rule, and lining up gives fast escape from a circle | Known: Angelani (2024) |
 | In a box, a different rule for the exit wall gives a much faster escape | Not found |
 | In a circle, a best length of guiding wall when swimmers push | Not found |
-| Slow turners in a circle take longer than the published formula, because they lag behind their heading | Not found |
+| Slow turners in a circle take longer than the published formula, because they lag behind their heading | The general formula is known: Hagan and others (1989), for particles driven by noise with a short memory. Its use for swimmers in a circle was not found |
 
 The search covered openly available papers and did not follow every citation, so "not
 found" does not mean new. Full details are in the [references](references.md#self-propelled-particles).
