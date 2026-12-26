@@ -549,6 +549,65 @@ Half the step and another seed changed the times by up to 14% and the gains by u
 0.1 or 0.4 instead of 0.2 changed the times checked by up to about 15%. The imperfections are simple models, not
 measurements of real walls.
 
+## Circling swimmers
+
+```sh
+uv run python -m cases.circling_swimmers     # uses most CPU cores for about a minute
+```
+
+Many swimmers don't swim straight. *E. coli* near a surface goes round in circles, with a radius of 10 to 50 µm
+(Lauga and others, 2006). Here the heading also turns steadily at a rate `w`, so that a swimmer without noise moves on a
+circle of radius `a = v / w`. Does the guided rule still win?
+
+**Free motion.** Circling slows spreading. The long-time diffusion constant is
+`D' = D + v^2 Dr / (2 (Dr^2 + w^2))`, from the formula of van Teeffelen and Löwen (2008). The tests check it.
+
+**Circular chamber.** Upadhyaya and Akella (2024) simulated circling swimmers that push on the wall of a
+circular chamber of radius `R`. They escaped fastest at `R / a` of about 0.8. The left panel repeats this with their
+noise. It has a flat minimum from 0.6 to 0.8, of 7.4 in units of `R / v`, and a steep rise above 1, as in
+their figure. Without noise, swimmers slide around the wall in one direction, and the time follows from a short
+[calculation](https://markccchiang.github.io/brownian-motion-simulator/circling_swimmers.html). It agrees within 3% with
+runs that have almost no noise, except at 0.9, where it is 4% too long.
+
+**Box.** The box and its exit are those of the [checks](#checks-on-the-guided-rule). Each rule is shown at its best run
+length:
+
+![Circling swimmers](../results/circling_swimmers.png)
+
+| Radius of the circle | Push | Bounce | Lines up | Guided, bounce elsewhere | Guided, 45° elsewhere | Gains |
+| --- | --- | --- | --- | --- | --- | --- |
+| Straight | 46.8 ± 1.1 | 67.5 ± 1.6 | 44.3 ± 1.0 | 11.8 ± 0.2 | 7.8 ± 0.1 | 3.8, 5.7 |
+| 16 | 49.2 ± 1.1 | 65.8 ± 1.5 | 49.3 ± 1.1 | 12.1 ± 0.2 | 7.8 ± 0.1 | 4.1, 6.3 |
+| 8 | 31.9 ± 0.5 | 66.0 ± 1.5 | 45.5 ± 1.0 | 12.6 ± 0.3 | 8.7 ± 0.1 | 2.5, 3.7 |
+| 4 | 20.3 ± 0.3 | 66.4 ± 1.5 | 46.1 ± 1.0 | 11.9 ± 0.2 | 14.2 ± 0.3 | 1.7, 1.4 |
+| 2.5 | 18.4 ± 0.3 | 65.1 ± 1.5 | 45.1 ± 1.0 | 13.7 ± 0.3 | 15.8 ± 0.3 | 1.3, 1.2 |
+| 2 | 19.7 ± 0.4 | 63.6 ± 1.4 | 41.1 ± 0.9 | 15.5 ± 0.3 | 18.8 ± 0.4 | 1.3, 1.0 |
+| 1 | 46.3 ± 1.0 | 59.7 ± 1.3 | 47.3 ± 1.1 | 26.0 ± 0.5 | 27.8 ± 0.5 | 1.8, 1.7 |
+| 0.5 | 74.6 ± 1.7 | 58.2 ± 1.3 | 61.3 ± 1.3 | 54.1 ± 1.2 | 53.8 ± 1.2 | 1.1, 1.1 |
+
+Entries are `v` times the mean escape time. The box is 3 deep and 4 high.
+
+**Circling rescues the push rule.** Straight swimmers that push on all walls get stuck. Circling ones cannot: their
+heading keeps turning, so they slide along one wall, turn at the corner and slide along the next, always the same
+way round. That leads them to the exit without any guiding. Push becomes 2.5 times faster, and the
+guided rule's gain falls from 5.7 to about 1.3. Even circles much larger than the box
+make a difference: at a radius of 8, the gain is 3.7.
+
+**The circle must not be too small.** Without noise, a circling swimmer leaves a wall at a distance `a` from the
+last corner. It reaches the next wall only if less than `a` is left, so it goes all the way around only if `a` is more than half
+the longer wall, here 2. The tests confirm this. In smaller circles swimmers stop following the
+walls, and all rules get slow.
+
+**Guided is still the fastest rule, but not by much.** One of the two guided rules had the shortest time at every radius down to 0.7. At
+0.5 all rules are about equally slow, and with half the step bounce came out slightly ahead. For strongly circling swimmers, bouncing off the other walls is a little better than leaving them
+at 45 degrees; for nearly straight ones it is the reverse.
+
+Half the step and another seed changed the times by up to 16% and the gains by up to about 15%, or 21% at a radius of 0.5. The times in
+the disk and with almost no noise changed by up to 6%.
+
+Every swimmer here turns the same way at the same rate. The exit is in the middle of the wall, so the direction doesn't
+matter; for an exit off centre it could, which was not tested.
+
 ## Comparison with published work
 
 A literature search in December 2026 found that most of these effects are already known.
@@ -562,6 +621,8 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Walls guide swimmers to an opening | Known: seen in experiments with algae by Souzy and others (2022), and in simulations of a maze by Khatami and others (2016) and of a wedge-shaped channel by Caprini and others (2019) |
 | Guiding swimmers near the opening and turning them away elsewhere gives a much faster escape than one rule for all walls, in a box but not in a circle | Not found in this search |
 | With little diffusion, this gain needs a flat wall around the exit, because lined-up swimmers slide past an exit in it | Not found in this search. Khatami and others (2016) found that wall curvature changes how fast swimmers find openings in a maze, for swimmers that push on walls. Fily and others (2014) described the motion along a flat wall |
+| Circling swimmers that push escape fastest when their circle is a little larger than the chamber | Known for a circular chamber: Upadhyaya and Akella (2024); Iyaniwura and others (2026) also found a best circling rate in a disk. Van Teeffelen and Löwen (2008) described the sliding along walls, in a channel. For a box, not found |
+| Circling removes most of the guided rule's gain in a box | Not found in this search |
 | A curved wall leads lined-up swimmers to the exit | Known for points: Angelani (2024). For rods in a channel, Simma and others (2026) report the opposite: sliding along a circular wall keeps them from the exit. Rods have to turn to fit through, which may be the reason, but this was not tested here |
 
 Some differences are worth noting:

@@ -151,16 +151,18 @@ def double_well_step(x, barrier, a, diffusion, dt, rng):
     return x - diffusion * slope * dt + rng.normal(scale=step_sigma(diffusion, dt), size=x.shape)
 
 
-def swim(heading, speed, turning, dt, rng):
+def swim(heading, speed, turning, dt, rng, circling=0.0):
     """Return the displacement from swimming for one step, and the new headings.
 
-    Headings are angles that diffuse with rotational diffusion constant turning.
+    Headings are angles that diffuse with rotational diffusion constant turning, and
+    turn steadily at the rate circling, counterclockwise if it is positive.
     Half of the turn comes before the move and half after it.
     """
     half_turn = np.sqrt(turning * dt)
-    heading = heading + rng.normal(scale=half_turn, size=heading.shape)
+    steady = circling * dt / 2
+    heading = heading + steady + rng.normal(scale=half_turn, size=heading.shape)
     move = speed * dt * np.column_stack((np.cos(heading), np.sin(heading)))
-    return move, heading + rng.normal(scale=half_turn, size=heading.shape)
+    return move, heading + steady + rng.normal(scale=half_turn, size=heading.shape)
 
 
 def langevin_step(x, v, friction, thermal_speed, dt, rng):

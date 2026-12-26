@@ -168,6 +168,30 @@ def active_diffusion(speed, turning, diffusion):
     return diffusion + speed**2 / (2 * turning)
 
 
+def circling_msd(t, speed, turning, circling, diffusion):
+    """Mean squared displacement of a free swimmer that also turns steadily (van Teeffelen and Loewen, 2008)."""
+    a, w = turning, circling
+    fading = np.exp(-a * t) * ((a**2 - w**2) * np.cos(w * t) - 2 * a * w * np.sin(w * t))
+    return 4 * diffusion * t + 2 * speed**2 / (a**2 + w**2) ** 2 * (w**2 - a**2 + a * (a**2 + w**2) * t + fading)
+
+
+def circling_diffusion(speed, turning, circling, diffusion):
+    """Long-time diffusion constant of a swimmer that also turns steadily."""
+    return diffusion + speed**2 * turning / (2 * (turning**2 + circling**2))
+
+
+def circling_disk_escape_time(opening, circling):
+    """Mean escape time of a circling swimmer without noise that pushes on the wall of a disk.
+
+    The disk has radius 1, the swimmer has speed 1 and starts at the centre. circling must
+    be below 1, or the swimmer leaves the wall. It slides around the wall, and its angle from the
+    wall's normal settles to arcsin(circling), which is taken to happen before it leaves.
+    """
+    first = np.arcsin(circling / 2)  # angle from the normal when it reaches the wall
+    missed = 1 - opening / (2 * np.pi)
+    return (2 * first + missed * (np.pi - opening / 2 + np.arcsin(circling) - first)) / circling
+
+
 def double_well_potential(x, barrier, a):
     """Double-well potential in units of kT, zero at the minima -a and a."""
     return barrier * ((x / a) ** 2 - 1) ** 2

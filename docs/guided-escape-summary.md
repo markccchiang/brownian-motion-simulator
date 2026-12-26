@@ -105,6 +105,12 @@ wall keeps bringing them back. With more diffusion, a slightly bowed wall still 
 visitors and still leave a gain of 3.9 times. But if the other walls trap only 5% of theirs, it falls from 5.7 to 3.4. With 20% of both,
 and an exit wall that also lets go early, 1.4 times is left. [Details](active-motion.md#imperfect-walls).
 
+**It mostly disappears for swimmers that swim in circles.** Many bacteria do so near surfaces. If their circle is about as
+large as the box, push alone leads them around the walls to the exit, and the gain falls from 5.7 to about 1.3.
+It is still 3.7 for circles about three times larger. [Details](active-motion.md#circling-swimmers).
+
+![Circling swimmers](../results/circling_swimmers.png)
+
 ## How far to trust it
 
 - **Agreement with theory and published work.** The simulation reproduces formulas for
@@ -135,6 +141,8 @@ derivations below have not been checked independently.
 | The best rate depends on the wall rule, and lining up gives fast escape from a circle | Known: Angelani (2024) |
 | In a box, a different rule for the exit wall gives a much faster escape | Not found |
 | With little diffusion, this gain needs a flat wall around the exit, because lined-up swimmers slide past an exit in it | Not found, but wall curvature is known to matter for finding openings in a maze (Khatami and others, 2016) |
+| Swimmers that circle escape fastest from a circular chamber at one circling rate | Known: Upadhyaya and Akella (2024) |
+| In a box, circling removes most of the gain | Not found |
 | In a circle, a best length of guiding wall when swimmers push | Not found |
 | Slow turners in a circle take longer than the published formula, because they lag behind their heading | The general formula is known: Hagan and others (1989), for particles driven by noise with a short memory. Its use for swimmers in a circle was not found |
 
@@ -163,6 +171,7 @@ uv run python -m cases.wall_angles
 uv run python -m cases.guided_checks
 uv run python -m cases.box_to_circle
 uv run python -m cases.imperfect_walls
+uv run python -m cases.circling_swimmers
 ```
 
 Each takes up to about 90 seconds, except `guided_checks` and `box_to_circle` (up to four minutes), and all use fixed random seeds. The data are in

@@ -83,8 +83,16 @@ says how these relate to the studies here:
 - **Y. Fily, A. Baskaran and M. F. Hagan**, "Dynamics of self-propelled particles under strong
   confinement", [*Soft Matter* 10, 5609 (2014)](https://doi.org/10.1039/C4SM00975D),
   [arXiv:1402.5583](https://arxiv.org/abs/1402.5583)
+- **S. A. Iyaniwura, M. Qiu and Z. Peng**, "Mean first passage time of chiral active Brownian particles",
+  [*Soft Matter* 22, 4489 (2026)](https://doi.org/10.1039/D6SM00448B),
+  [arXiv:2605.23095](https://arxiv.org/abs/2605.23095). Read in part:
+  [circling swimmers](active-motion.md#circling-swimmers)
 - **M. Khatami and others**, "Active Brownian particles and run-and-tumble particles
   separate inside a maze", [*Scientific Reports* 6, 37670 (2016)](https://doi.org/10.1038/srep37670)
+- **E. Lauga and others**, "Swimming in Circles: Motion of Bacteria near Solid Boundaries",
+  [*Biophysical Journal* 90, 400 (2006)](https://doi.org/10.1529/biophysj.105.069401),
+  [arXiv:cond-mat/0506675](https://arxiv.org/abs/cond-mat/0506675). Read in part:
+  [circling swimmers](active-motion.md#circling-swimmers)
 - **E. Q. Z. Moen and others**, "Trapping of active Brownian and run-and-tumble particles:
   A first-passage time approach",
   [*Physical Review Research* 4, 043012 (2022)](https://doi.org/10.1103/PhysRevResearch.4.043012),
@@ -99,6 +107,14 @@ says how these relate to the studies here:
 - **M. Souzy and others**, "Microbial narrow-escape is facilitated by wall interactions",
   [*Physical Review Research* 4, L022029 (2022)](https://doi.org/10.1103/PhysRevResearch.4.L022029),
   [arXiv:2110.00081](https://arxiv.org/abs/2110.00081)
+- **A. Upadhyaya and V. S. Akella**, "The narrow escape problem of a chiral active particle (CAP): an optimal
+  scheme", [*Soft Matter* 20, 2280 (2024)](https://doi.org/10.1039/D4SM00045E),
+  [arXiv:2311.17648](https://arxiv.org/abs/2311.17648):
+  [circling swimmers](active-motion.md#circling-swimmers)
+- **S. van Teeffelen and H. Löwen**, "Dynamics of a Brownian circle swimmer",
+  [*Physical Review E* 78, 020101 (2008)](https://doi.org/10.1103/PhysRevE.78.020101),
+  [arXiv:0803.2008](https://arxiv.org/abs/0803.2008). Gives the mean squared displacement:
+  [circling swimmers](active-motion.md#circling-swimmers)
 
 ---
 

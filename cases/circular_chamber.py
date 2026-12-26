@@ -19,13 +19,13 @@ GUIDES = (0.0, 0.1, 0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, FULL)  # angle of th
 GUIDE_LENGTHS = (2.0, 10.0, 100.0)
 
 
-def disk_escapes(guide, speed, turning, opening, dt, particles, diffusion, seed, spread=False, angle=None):
+def disk_escapes(guide, speed, turning, opening, dt, particles, diffusion, seed, spread=False, angle=None, circling=0.0):
     """Return each swimmer's escape time from a disk of radius 1.
 
     Swimmers push against the wall within an arc of angle guide centred on the
     opening, and bounce off the rest of it: 0 means bounce, and 2 pi push. With an
     angle, they leave the rest at that angle to the wall instead of the mirrored one.
-    They start at the centre, or spread evenly over the disk.
+    They start at the centre, or spread evenly over the disk, and turn steadily at the rate circling.
     """
     rng = np.random.default_rng(seed)
     sigma = step_sigma(diffusion, dt)
@@ -38,7 +38,7 @@ def disk_escapes(guide, speed, turning, opening, dt, particles, diffusion, seed,
     i = 0
     while len(positions):
         i += 1
-        move, heading = swim(heading, speed, turning, dt, rng)
+        move, heading = swim(heading, speed, turning, dt, rng, circling)
         positions, left, hit = disk_step(positions, sigma, rng, opening, move)
         if hit.any() and guide < 2 * np.pi:
             wall = np.arctan2(positions[hit, 1], positions[hit, 0])

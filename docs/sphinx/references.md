@@ -85,9 +85,17 @@ Two-Dimensional Domains", [*J. Stat. Phys.* 158, 192 (2015)](https://doi.org/10.
 **Y. Fily, A. Baskaran and M. F. Hagan**, "Dynamics of self-propelled particles under strong confinement",
 [*Soft Matter* 10, 5609 (2014)](https://doi.org/10.1039/C4SM00975D).
 
+(ref-iyaniwura)=
+**S. A. Iyaniwura, M. Qiu and Z. Peng**, "Mean first passage time of chiral active Brownian particles",
+[*Soft Matter* 22, 4489 (2026)](https://doi.org/10.1039/D6SM00448B).
+
 (ref-khatami)=
 **M. Khatami and others**, "Active Brownian particles and run-and-tumble particles separate inside a maze",
 [*Sci. Rep.* 6, 37670 (2016)](https://doi.org/10.1038/srep37670).
+
+(ref-lauga)=
+**E. Lauga and others**, "Swimming in Circles: Motion of Bacteria near Solid Boundaries",
+[*Biophys. J.* 90, 400 (2006)](https://doi.org/10.1529/biophysj.105.069401).
 
 (ref-moen)=
 **E. Q. Z. Moen and others**, "Trapping of active Brownian and run-and-tumble particles: A first-passage time
@@ -104,3 +112,11 @@ approach", [*Phys. Rev. Research* 4, 043012 (2022)](https://doi.org/10.1103/Phys
 (ref-souzy)=
 **M. Souzy and others**, "Microbial narrow-escape is facilitated by wall interactions",
 [*Phys. Rev. Research* 4, L022029 (2022)](https://doi.org/10.1103/PhysRevResearch.4.L022029).
+
+(ref-upadhyaya)=
+**A. Upadhyaya and V. S. Akella**, "The narrow escape problem of a chiral active particle (CAP): an optimal scheme",
+[*Soft Matter* 20, 2280 (2024)](https://doi.org/10.1039/D4SM00045E).
+
+(ref-teeffelen)=
+**S. van Teeffelen and H. Löwen**, "Dynamics of a Brownian circle swimmer",
+[*Phys. Rev. E* 78, 020101 (2008)](https://doi.org/10.1103/PhysRevE.78.020101).

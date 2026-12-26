@@ -93,10 +93,11 @@ def turn_from(heading, normal, rule):
     return np.where(into < 0, np.arctan2(turned[:, 1], turned[:, 0]), heading)
 
 
-def escape_times(rule, run_length, speed, radius, centre, tumble, sigma, particles, diffusion, seed):
+def escape_times(rule, run_length, speed, radius, centre, tumble, sigma, particles, diffusion, seed, circling=0.0):
     """Return the time each swimmer takes to leave the right chamber.
 
     Headings diffuse, or with tumble jump to a random direction, at rate speed / run_length.
+    They also turn steadily at the rate circling.
     """
     rng = np.random.default_rng(seed)
     dt = step_dt(diffusion, sigma)
@@ -111,7 +112,7 @@ def escape_times(rule, run_length, speed, radius, centre, tumble, sigma, particl
         i += 1
         if tumble:
             heading = np.where(rng.random(len(heading)) < -np.expm1(-rate * dt), random_headings(len(heading), rng), heading)
-        move, heading = swim(heading, speed, 0.0 if tumble else rate, dt, rng)
+        move, heading = swim(heading, speed, 0.0 if tumble else rate, dt, rng, circling)
         positions, exit_wall, others = disk_step(positions, move + rng.normal(scale=sigma, size=positions.shape), radius, gate)
         heading = turn_from(heading, exit_wall, exit_rule)
         for axis in np.eye(2):
