@@ -2,7 +2,7 @@
 
 The mathematics behind each study: the model, the derivation of its formulas, how the program
 solves it, and what came out. Every page has the same layout, so you can read them in any order.
-If the subject is new to you, start with [](model.md) and then [](free_diffusion.md).
+If the subject is new to you, start with [](model.md) and then [](free_diffusion.md). [](applications.md) shows what Brownian motion is good for.
 
 The full tables, checks and commands are in the
 {src}`study notes <docs/studies.md>` on GitHub.
@@ -13,6 +13,7 @@ The full tables, checks and commands are in the
 
 model
 numerics
+applications
 :::
 
 :::{toctree}

@@ -231,6 +231,37 @@ says how these relate to the studies here:
   [*Entropy* 25, 271 (2023)](https://doi.org/10.3390/e25020271). Only the abstract was read:
   [stochastic resetting](active-motion.md#stochastic-resetting)
 
+## Applications
+
+Cited on the website page [Where this is used](https://markccchiang.github.io/brownian-motion-simulator/applications.html):
+
+- **O. G. Berg, R. B. Winter and P. H. von Hippel**, "Diffusion-driven mechanisms of protein translocation on nucleic acids. 1. Models and theory",
+  [*Biochemistry* 20, 6929 (1981)](https://doi.org/10.1021/bi00527a028). Not read.
+- **F. Black and M. Scholes**, "The Pricing of Options and Corporate Liabilities",
+  [*Journal of Political Economy* 81, 637 (1973)](https://doi.org/10.1086/260062). Not read.
+- **R. Cont**, "Empirical properties of asset returns: stylized facts and statistical issues",
+  [*Quantitative Finance* 1, 223 (2001)](https://doi.org/10.1080/713665670). Only a summary was read.
+- **A. Einstein**, "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen",
+  [*Annalen der Physik* 322, 549 (1905)](https://doi.org/10.1002/andp.19053220806). Not read.
+- **K. Hahn, J. Kärger and V. Kukla**, "Single-File Diffusion Observation",
+  [*Physical Review Letters* 76, 2762 (1996)](https://doi.org/10.1103/PhysRevLett.76.2762). Only a summary was read.
+- **P. Hammar and others**, "The *lac* Repressor Displays Facilitated Diffusion in Living Cells",
+  [*Science* 336, 1595 (2012)](https://doi.org/10.1126/science.1221648). Only a summary was read.
+- **J. Ho, A. Jain and P. Abbeel**, "Denoising Diffusion Probabilistic Models",
+  [arXiv:2006.11239 (2020)](https://arxiv.org/abs/2006.11239). Not read.
+- **J. B. Johnson**, "Thermal Agitation of Electricity in Conductors",
+  [*Physical Review* 32, 97 (1928)](https://doi.org/10.1103/PhysRev.32.97). Not read.
+- **K. C. Neuman and S. M. Block**, "Optical trapping",
+  [*Review of Scientific Instruments* 75, 2787 (2004)](https://doi.org/10.1063/1.1785844). Not read.
+- **H. Nyquist**, "Thermal Agitation of Electric Charge in Conductors",
+  [*Physical Review* 32, 110 (1928)](https://doi.org/10.1103/PhysRev.32.110). Not read.
+- **J. Sohl-Dickstein and others**, "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+  [arXiv:1503.03585 (2015)](https://arxiv.org/abs/1503.03585). Not read.
+- **Y. Song and others**, "Score-Based Generative Modeling through Stochastic Differential Equations",
+  [arXiv:2011.13456 (2020)](https://arxiv.org/abs/2011.13456). Only summaries were read.
+- **J. Stetefeld, S. A. McKenna and T. R. Patel**, "Dynamic light scattering: a practical guide and applications in biomedical sciences",
+  [*Biophysical Reviews* 8, 409 (2016)](https://doi.org/10.1007/s12551-016-0218-6). Only a summary was read.
+
 ---
 
 [Home](../README.md) | Previous: [Active motion](active-motion.md) | Next: [Development](development.md)

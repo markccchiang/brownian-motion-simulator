@@ -43,7 +43,7 @@ uv run python -m cases.double_well      # run one study and save it in results/
 | [Active motion](docs/active-motion.md) | Self-propelled particles, best turning rate for escape, wall sliding, guided escape, chamber size, circular chamber, other wall rules, checks, circling swimmers, sorting, crowds, why crowds help, length of the guiding wall, delays in a crowd, resetting |
 | [Guided escape: summary](docs/guided-escape-summary.md) | Two-page research summary of the main result |
 | [References](docs/references.md) | Books and papers |
-| [Mathematics of each study](https://markccchiang.github.io/brownian-motion-simulator/) | Website with the models, derivations and equations |
+| [Mathematics of each study](https://markccchiang.github.io/brownian-motion-simulator/) | Website with the models, derivations and equations, and a page on [where this is used](https://markccchiang.github.io/brownian-motion-simulator/applications.html) |
 | [Development](docs/development.md) | Code layout, tests, adding a study |
 
 ## License
