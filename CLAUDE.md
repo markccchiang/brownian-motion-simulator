@@ -20,7 +20,7 @@ uv run --group docs sphinx-build -W -b html docs/sphinx docs/sphinx/_build/html
 
 - Run studies as modules from the project root (`python -m cases.x`), or their imports fail.
 - A study overwrites its tracked files in `results/`. For trial runs, pass `--output-dir` with a folder outside the project (and a smaller `--particles` for speed).
-- Most active-motion studies use several CPU cores and take from about a minute up to four; `docs/studies.md` lists which.
+- Most active-motion studies use several CPU cores and take from about a minute up to five; `docs/studies.md` lists which.
 - No linter is configured. CI runs the tests on Python 3.12 and 3.13. Every push to `master` also builds the Sphinx site with `-W` (warnings are errors) and publishes it.
 
 ## Architecture

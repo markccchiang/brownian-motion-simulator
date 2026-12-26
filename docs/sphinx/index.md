@@ -46,6 +46,7 @@ box_to_circle
 imperfect_walls
 circling_swimmers
 sorting_swimmers
+crowded_swimmers
 :::
 
 :::{toctree}

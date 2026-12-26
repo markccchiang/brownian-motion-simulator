@@ -81,6 +81,14 @@ Two-Dimensional Domains", [*J. Stat. Phys.* 158, 192 (2015)](https://doi.org/10.
 **C. Bechinger and others**, "Active Particles in Complex and Crowded Environments",
 [*Rev. Mod. Phys.* 88, 045006 (2016)](https://doi.org/10.1103/RevModPhys.88.045006).
 
+(ref-brun)=
+**M. Brun-Cosme-Bruny and others**, "Extreme congestion of microswimmers at a bottleneck constriction",
+[arXiv:1911.10681 (2019)](https://arxiv.org/abs/1911.10681).
+
+(ref-clogging)=
+**L. Caprini and others**, "Activity-controlled clogging and unclogging of microchannels",
+[*Phys. Rev. Research* 2, 043359 (2020)](https://doi.org/10.1103/PhysRevResearch.2.043359).
+
 (ref-debnath)=
 **T. Debnath and others**, "Escape kinetics of self-propelled particles from a circular cavity",
 [*J. Chem. Phys.* 155, 194102 (2021)](https://doi.org/10.1063/5.0070842).
@@ -132,3 +140,7 @@ patterned arrays", [*Phys. Rev. E* 88, 042306 (2013)](https://doi.org/10.1103/Ph
 (ref-teeffelen)=
 **S. van Teeffelen and H. Löwen**, "Dynamics of a Brownian circle swimmer",
 [*Phys. Rev. E* 78, 020101 (2008)](https://doi.org/10.1103/PhysRevE.78.020101).
+
+(ref-yang)=
+**X. Yang, M. L. Manning and M. C. Marchetti**, "Aggregation and segregation of confined active particles",
+[*Soft Matter* 10, 6477 (2014)](https://doi.org/10.1039/C4SM00927D).

@@ -655,6 +655,48 @@ Half the step and another seed changed the times by up to 16%, the ratios by up 
 those inside by up to 8. Run lengths of 10 and 100 gave the same pattern. A longer run length mostly
 sorts better. Swimmers don't affect each other here.
 
+## Crowded swimmers
+
+```sh
+uv run python -m cases.crowded_swimmers     # uses most CPU cores for up to five minutes
+```
+
+So far swimmers never met. The guided rule brings many of them to one wall at once, so they could block each other. Here
+they are disks that cannot overlap: after each step, disks that do are pushed apart. To keep the crowd constant, a swimmer that
+leaves is put back at a random free place. The mean escape time is then the number of swimmers divided by the number that leave per
+unit of time. The exit is in the middle and 0.4 wide, and the swimmers have a radius of 0.1.
+
+![Crowded swimmers](../results/crowded_swimmers.png)
+
+`v` times the mean escape time, each rule at the better of two run lengths:
+
+| Share of the floor covered | Push | Bounce | Lines up | Guided, bounce elsewhere | Guided, 45° elsewhere | Gains |
+| --- | --- | --- | --- | --- | --- | --- |
+| Swimmers that don't meet | 65.8 ± 2.5 | 126 ± 6 | 89.0 ± 3.6 | 13.8 ± 0.5 | 8.6 ± 0.2 | 4.8, 7.6 |
+| 10% | 65.2 ± 1.3 | 131 ± 14 | 76.5 ± 4.7 | 16.5 ± 0.7 | 10.6 ± 0.3 | 3.9, 6.2 |
+| 20% | 54.9 ± 2.9 | 109 ± 7 | 74.4 ± 6.1 | 15.5 ± 0.4 | 11.4 ± 0.2 | 3.5, 4.8 |
+| 35% | 50.9 ± 1.8 | 103 ± 4 | 76.0 ± 3.0 | 16.3 ± 0.4 | 11.8 ± 0.2 | 3.1, 4.3 |
+| 50% | 41.5 ± 1.4 | 85 ± 9 | 58.8 ± 3.8 | 16.1 ± 0.5 | 12.8 ± 0.2 | 2.6, 3.3 |
+
+**The guided rule still wins, but by less.** Its gain falls from 7.6 to about 3 when half of the floor is covered. Both sides
+change: guided swimmers take about half as long again, and those that push a third less time.
+
+**The guided rule nearly fills the exit.** An exit packed full of swimmers that move at their own speed gives a `v` times escape time
+of 11.6 at 35% and 16.5 at 50%. The faster guided rule is already at about that level: 11.8 and 12.8. It can be a little
+faster than this estimate, because swimmers behind push those in front. The crowd at the exit, not finding it, now sets the time. The single rules are far
+from this limit.
+
+**Crowding helps push.** Without a crowd, the wall holds a swimmer until its heading turns. A likely reason for the change is that others knock it loose or
+take its place at the wall. This was not tested separately.
+
+**No lasting blockage was seen,** even with swimmers of radius 0.18, which fit through the exit one at a time. At 35% covered they took 19.1 with the guided
+rule, against 13.2 for single ones, and 64.9 against 96.3 with push. Real cells may stick to each other or rub, which makes blockages more likely.
+
+**How exact this is.** Crowds need small steps, and these are not fully small enough. With half the step and another seed, the faster guided rule took up to 13% longer, and
+27% at 35% covered, where a different run length was chosen. The gains changed by up to 13%, and 23% there. In dense crowds the gains given are therefore a little too high. The slow rules have few
+escapes to count, and changed by up to 36%. Swimmers pressed against a wall can overlap for a moment. A stricter version without this changed the times checked by up to
+20%, about 2.5 standard errors.
+
 ## Comparison with published work
 
 A literature search in December 2026 found that most of these effects are already known.
@@ -672,6 +714,8 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Circling removes most of the guided rule's gain in a box | Not found in this search |
 | Circling swimmers can be sorted by the direction they turn | Known, with other means: a ring of tilted obstacles (Mijalkov and Volpe, 2013), rows of obstacles (Reichhardt and Olson Reichhardt, 2013; Ai and others, 2015) |
 | An exit off centre in a plain box sorts them, and the wall rule decides which kind leaves first | Not found in this search |
+| Swimmers crowd at walls and can block an opening | Known: Yang and others (2014) for walls; Caprini and others (2020) for channels that swimmers clog by gathering on the walls; Brun-Cosme-Bruny and others (2019) for algae, in experiments |
+| The guided rule still wins in a crowd, until the exit is packed full | Not found in this search |
 | A curved wall leads lined-up swimmers to the exit | Known for points: Angelani (2024). For rods in a channel, Simma and others (2026) report the opposite: sliding along a circular wall keeps them from the exit. Rods have to turn to fit through, which may be the reason, but this was not tested here |
 
 Some differences are worth noting:

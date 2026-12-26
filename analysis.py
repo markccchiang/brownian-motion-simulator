@@ -192,6 +192,15 @@ def circling_disk_escape_time(opening, circling):
     return (2 * first + missed * (np.pi - opening / 2 + np.arcsin(circling) - first)) / circling
 
 
+def full_exit_escape_time(coverage, area, width):
+    """Mean escape time, times the speed, if swimmers leave through a full exit at their own speed.
+
+    coverage is the share of the chamber's area that they cover. In the exit they are packed
+    as closely as disks can be.
+    """
+    return coverage * area / (np.pi / np.sqrt(12) * width)
+
+
 def double_well_potential(x, barrier, a):
     """Double-well potential in units of kT, zero at the minima -a and a."""
     return barrier * ((x / a) ** 2 - 1) ** 2

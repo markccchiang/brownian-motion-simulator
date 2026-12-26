@@ -25,7 +25,7 @@ Can a chamber keep the first effect and lose the second?
 ## Model
 
 Each swimmer moves at speed `v`, its heading diffuses at a turning rate `Dr`, and it also
-diffuses with constant `D`. Swimmers don't affect each other, and there is no fluid flow.
+diffuses with constant `D`. Swimmers don't affect each other, except in the last study, and there is no fluid flow.
 Three wall rules are compared first:
 
 - **Push:** all walls stop a swimmer but leave its heading unchanged.
@@ -114,6 +114,11 @@ It is still 3.7 for circles about three times larger. [Details](active-motion.md
 With an exit off centre, such swimmers are also sorted by the direction they turn, and the guided rule favours the opposite kind to
 push. [Details](active-motion.md#sorting-by-turning-direction).
 
+**It survives crowds, with a smaller gain.** When swimmers are disks that block each other, the gain falls from 7.6 to about 3 as they cover half
+of the floor. By then the exit is nearly packed full, so no rule could do much better. [Details](active-motion.md#crowded-swimmers).
+
+![Crowded swimmers](../results/crowded_swimmers.png)
+
 ## How far to trust it
 
 - **Agreement with theory and published work.** The simulation reproduces formulas for
@@ -127,7 +132,7 @@ push. [Details](active-motion.md#sorting-by-turning-direction).
   leave walls at 30° to 50°, and many bacteria line up with them, so they would gain little or
   less, unless their leaving angles are widely scattered. The guided rule also assumes that one chamber can have two kinds of wall, which
   we have not tried to design.
-- **Left out.** Fluid flow, collisions between swimmers, shapes other than disks, and three
+- **Left out.** Fluid flow, friction and sticking between swimmers, shapes other than disks, and three
   dimensions.
 - **Explanation only partly tested.** Guided times grow with the length of the wall, as
   sliding along it should give, but they grow nearly as fast with the depth of the chamber.
@@ -177,9 +182,10 @@ uv run python -m cases.box_to_circle
 uv run python -m cases.imperfect_walls
 uv run python -m cases.circling_swimmers
 uv run python -m cases.sorting_swimmers
+uv run python -m cases.crowded_swimmers
 ```
 
-Each takes up to about 90 seconds, except `guided_checks` and `box_to_circle` (up to four minutes), and all use fixed random seeds. The data are in
+Each takes up to about 90 seconds, except `guided_checks`, `box_to_circle` and `crowded_swimmers` (up to five minutes), and all use fixed random seeds. The data are in
 [`results/`](../results).
 
 ---

@@ -77,6 +77,14 @@ says how these relate to the studies here:
 - **L. Angelani**, "Optimal escapes in active matter",
   [*European Physical Journal E* 47, 9 (2024)](https://doi.org/10.1140/epje/s10189-023-00402-7),
   [arXiv:2311.11873](https://arxiv.org/abs/2311.11873)
+- **M. Brun-Cosme-Bruny and others**, "Extreme congestion of microswimmers at a bottleneck constriction",
+  arXiv preprint (2019),
+  [arXiv:1911.10681](https://arxiv.org/abs/1911.10681). Read in part:
+  [crowded swimmers](active-motion.md#crowded-swimmers)
+- **L. Caprini, F. Cecconi, C. Maggi and U. Marini Bettolo Marconi**, "Activity-controlled clogging and unclogging
+  of microchannels", [*Physical Review Research* 2, 043359 (2020)](https://doi.org/10.1103/PhysRevResearch.2.043359),
+  [arXiv:2007.11531](https://arxiv.org/abs/2007.11531). Read in part:
+  [crowded swimmers](active-motion.md#crowded-swimmers)
 - **L. Caprini, F. Cecconi and U. Marini Bettolo Marconi**, "Transport of active particles
   in an open-wedge channel",
   [*Journal of Chemical Physics* 150, 144903 (2019)](https://doi.org/10.1063/1.5090104),
@@ -127,6 +135,10 @@ says how these relate to the studies here:
   [*Physical Review E* 78, 020101 (2008)](https://doi.org/10.1103/PhysRevE.78.020101),
   [arXiv:0803.2008](https://arxiv.org/abs/0803.2008). Gives the mean squared displacement:
   [circling swimmers](active-motion.md#circling-swimmers)
+- **X. Yang, M. L. Manning and M. C. Marchetti**, "Aggregation and segregation of confined active particles",
+  [*Soft Matter* 10, 6477 (2014)](https://doi.org/10.1039/C4SM00927D),
+  [arXiv:1403.0697](https://arxiv.org/abs/1403.0697). Read in part:
+  [crowded swimmers](active-motion.md#crowded-swimmers)
 
 ---
 
