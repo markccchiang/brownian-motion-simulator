@@ -5,9 +5,10 @@
 *Research summary, draft of December 2026. Not peer reviewed.*
 
 **Self-propelled particles leave a box much sooner if they push along the wall with the
-exit but are turned away by the other walls.** In simulations, this was 3.5 to 5 times
-faster than the best rule we tried that treats all walls alike. It does not hold in a circular
-chamber, where swimmers that line up with the whole wall do better still. We have not found this
+exit but are turned away by the other walls.** In simulations with the exit in the middle
+of a wall, this was about 3.5 to 7 times faster than the best rule we tried that treats all walls
+alike. The gain falls to about 1.5 to 2 times for an exit in a corner. It is gone in a circular chamber, where
+swimmers that line up with the whole wall do better still. We have not found this
 combination in published work and would like to know if it is known.
 
 ## Question
@@ -77,6 +78,14 @@ combination.
 
 ![Other wall rules](../results/wall_angles.png)
 
+**It survives changes to the model, but depends on where the exit is.** Below, each row changes one
+thing, and each rule is shown at its best run length (speed over turning rate). Swimmers with a
+size, faster swimmers and sudden tumbles all leave a gain of about 4 to 7 times. An exit off centre gives
+2.8 to 4.0 times, and one in a corner 1.5 to 2.2, because swimmers that line up with the walls are led
+into the corner.
+
+![Checks on the guided rule](../results/guided_checks.png)
+
 **In a circle, lining up with the whole wall is better.** There, swimmers can push along an arc
 around the exit and bounce elsewhere. This beats push and bounce, and there is a best arc, which
 shrinks from about 170° to 57° as turning slows. But slow turners that line up with the whole
@@ -96,8 +105,8 @@ arc, in units of radius over speed. On flat walls they drift off or slide past t
   leave walls at 30° to 50°, and many bacteria line up with them, so they would gain little or
   less. The guided rule also assumes that one chamber can have two kinds of wall, which
   we have not tried to design.
-- **Left out.** Fluid flow, collisions, swimmer size and shape, three dimensions, and exits
-  away from the middle of the wall.
+- **Left out.** Fluid flow, collisions between swimmers, shapes other than disks, and three
+  dimensions.
 - **Explanation only partly tested.** Guided times grow with the length of the wall, as
   sliding along it should give, but they grow nearly as fast with the depth of the chamber.
 
@@ -137,9 +146,10 @@ uv run python -m cases.guided_escape
 uv run python -m cases.chamber_size
 uv run python -m cases.circular_chamber
 uv run python -m cases.wall_angles
+uv run python -m cases.guided_checks
 ```
 
-Each takes up to about 90 seconds, and all use fixed random seeds. The data are in
+Each takes up to about 90 seconds, except the last (up to three minutes), and all use fixed random seeds. The data are in
 [`results/`](../results).
 
 ---

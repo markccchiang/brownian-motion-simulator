@@ -196,7 +196,7 @@ Gates of 0.1 and 0.2 use steps of `sigma = 0.025`, and wider ones 0.05. In a che
 to about 11%, and the gain over bounce by up to 10%, or about two standard errors. At speeds of
 0.04 and 0.16 the pattern was the same, with a larger gain for faster swimmers: at a width
 of 0.1, slow turners escaped 6 and 17 times faster than under bounce. The
-[next study](#chamber-size-and-shape) varies the chamber. Only a centred gate has been tried.
+[next study](#chamber-size-and-shape) varies the chamber. A [later study](#checks-on-the-guided-rule) moves the gate.
 
 ## Chamber size and shape
 
@@ -390,8 +390,50 @@ limit for slow turners is 4.09 (Angelani, 2024), and a simulation gives 4.12 ± 
 Halving the step in the box made times up to 18% shorter without changing the order of the
 main cases. For speeds of 0.32 and 1.28 in the box, the best mixed rule was still more than 5
 times faster than the best single rule, when each used its best of four run lengths.
-Leaving angles here are fixed, while real ones vary, and swimmers have no size, which could matter
-at the edges of the exit.
+Leaving angles here are fixed, while real ones vary. The [next study](#checks-on-the-guided-rule)
+gives swimmers a size.
+
+## Checks on the guided rule
+
+```sh
+uv run python -m cases.guided_checks     # uses most CPU cores for up to three minutes
+```
+
+Does the gain in the box survive when the model changes? Each row of the figure changes one
+thing. Every rule is run at several run lengths (speed over turning rate) and shown at its best,
+so the comparison is fair.
+
+![Checks on the guided rule](../results/guided_checks.png)
+
+The gain compares a guided rule with the best of push, bounce and lining up. The two values
+are for other walls that bounce swimmers, and for ones they leave at 45 degrees:
+
+| Case | Gain |
+| --- | --- |
+| Standard: points, exit 0.4 wide in the middle | 3.8 and 5.6 times |
+| Disks of radius 0.05 | 4.3 and 6.9 |
+| Disks of radius 0.1 | 4.1 and 6.4 |
+| Disks of radius 0.15 | 4.5 and 6.8 |
+| Exit off centre, by half the way to the corner | 2.8 and 4.0 |
+| Exit in a corner | 1.5 and 2.2 |
+| Swimming 8 times faster | 4.3 and 6.8 |
+| Tumbling (sudden random turns) instead of gradual turning | 4.0 and 6.7 |
+
+**The guided rules were fastest in every case, but the exit's position matters.**
+
+- **Size does not remove the gain.** Disks leave once their centre passes the exit wall, and
+  bump into the edges of the exit. Even when they fill three quarters of the opening, guided
+  escape takes only about 40% longer than for points, while bounce takes 3 times as long.
+- **An exit in a corner shrinks the gain most.** Swimmers that line up with the walls are led
+  into the corner, and escape twice as fast as through an exit in the middle. The
+  [circle](#walls-between-push-and-bounce) is similar: its curved wall also turns lined-up
+  swimmers towards the exit.
+- **The way of turning makes little difference.**
+
+Statistical errors are 3 to 7% per time, or up to about 10% in a gain. Halving the steps for
+four of the cases changed the gains by no more than about 17%: 3.7 and 5.7 for the standard case, 3.4 and
+6.7 for a radius of 0.1, 2.5 and 3.7 off centre, and 1.4 and 2.1 in the corner. The guided rules often did
+best at the longest runs tried, so their gains may be slightly underestimated.
 
 ## Comparison with published work
 

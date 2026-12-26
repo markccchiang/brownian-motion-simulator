@@ -6,7 +6,7 @@ Simulates Brownian motion and checks it against textbook results. It has two par
 
 - A **video** of particles spreading through a box split into two chambers by a wall
   with a small gate.
-- Sixteen **studies**, from free diffusion to self-propelled particles. Eleven
+- Seventeen **studies**, from free diffusion to self-propelled particles. Eleven
   of them are compared with theory.
 
 ![Double well](results/double_well.png)
@@ -40,7 +40,7 @@ uv run python -m cases.double_well      # run one study and save it in results/
 | [Free motion](docs/free-motion.md) | Free diffusion, Langevin motion with inertia |
 | [Walls and gates](docs/walls-and-gates.md) | First passage, closed box, gate width |
 | [Forces and potentials](docs/forces.md) | Constant drift, harmonic trap, double well |
-| [Active motion](docs/active-motion.md) | Self-propelled particles, best turning rate for escape, wall sliding, guided escape, chamber size, circular chamber, other wall rules |
+| [Active motion](docs/active-motion.md) | Self-propelled particles, best turning rate for escape, wall sliding, guided escape, chamber size, circular chamber, other wall rules, checks |
 | [Guided escape: summary](docs/guided-escape-summary.md) | Two-page research summary of the main result |
 | [References](docs/references.md) | Books and papers |
 | [Development](docs/development.md) | Code layout, tests, adding a study |
