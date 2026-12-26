@@ -54,6 +54,19 @@ def push_apart(positions, pairs, radius, sweeps=SWEEPS, period=np.inf):
     return np.column_stack((x, y))
 
 
+def stop_at_ridges(before, positions, heading, ridge, radius, rule):
+    """Turn back swimmers that crossed a ridge on the exit wall away from the exit.
+
+    The ridges are this far from each other, and before is the height at the start of the step.
+    Returns the new positions and headings.
+    """
+    side = np.sign(positions[:, 1])
+    stopped = (positions[:, 0] < WALL_X + 2 * radius) & (side * positions[:, 1] > ridge / 2) & (side * before <= ridge / 2)
+    y = np.where(stopped, side * ridge - positions[:, 1], positions[:, 1])
+    heading = turn_from(heading, np.column_stack((np.zeros(len(side)), -side * stopped)), rule)
+    return np.column_stack((positions[:, 0], y)), heading
+
+
 def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed, aimed=False, guide=np.inf, ridge=np.inf):
     """Simulate chambers with a constant number of swimmers, and return the escapes and the last positions.
 
@@ -92,10 +105,7 @@ def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmer
         before = positions[:, 1]
         positions, exit_wall, others = disk_step(positions, wanted - positions, radius, (-WIDTH / 2, WIDTH / 2))
         if np.isfinite(ridge):
-            side = np.sign(positions[:, 1])
-            stopped = (positions[:, 0] < WALL_X + 2 * radius) & (side * positions[:, 1] > ridge / 2) & (side * before <= ridge / 2)
-            positions[stopped, 1] = (side * ridge - positions[:, 1])[stopped]
-            heading = turn_from(heading, np.column_stack((np.zeros(len(side)), -side * stopped)), other_rule)
+            positions, heading = stop_at_ridges(before, positions, heading, ridge, radius, other_rule)
         near = np.abs(positions[:, 1:]) <= guide / 2
         heading = turn_from(heading, exit_wall * near, exit_rule)
         heading = turn_from(heading, exit_wall * ~near, other_rule)

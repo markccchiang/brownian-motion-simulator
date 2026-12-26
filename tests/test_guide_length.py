@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from cases.crowded_swimmers import GUIDED, RADIUS, crowded_escapes
+from cases.crowded_swimmers import GUIDED, RADIUS, crowded_escapes, stop_at_ridges
 from cases.guide_length import RUN_LENGTH, WALL, guided_time
 
 D = 0.005
@@ -21,13 +21,15 @@ def test_ridges_out_of_reach_change_nothing():
 
 
 def test_ridges_work_one_way():
-    # Turning back swimmers on their way out, but not in, gathers them between the ridges.
-    def share_between(ridge):
-        positions = np.concatenate([crowded_escapes(GUIDED, 0.2, RADIUS, RUN_LENGTH, 10.0, 0.025, 1, D, seed=s, ridge=ridge)[3] for s in range(6)])
-        at_wall = positions[positions[:, 0] < 1 + 2 * RADIUS]
-        return np.mean(np.abs(at_wall[:, 1]) < 0.6)
-
-    assert share_between(1.2) > share_between(np.inf) + 0.1
+    # Up and away from the exit, down and away, back towards the exit, and away but too far from the wall.
+    before = np.array([0.55, -0.55, 0.65, 0.55])
+    positions = np.array([[1.1, 0.65], [1.1, -0.65], [1.1, 0.55], [1.3, 0.65]])
+    heading = np.radians([135.0, 225.0, 225.0, 135.0])  # all point into the exit wall
+    moved, turned = stop_at_ridges(before, positions, heading, 1.2, RADIUS, 45)
+    assert moved == pytest.approx(np.array([[1.1, 0.55], [1.1, -0.55], [1.1, 0.55], [1.3, 0.65]]))
+    # Those that are stopped slide back along the exit wall.
+    expected = np.radians([225.0, 135.0, 225.0, 135.0])
+    assert np.cos(turned - expected) == pytest.approx(np.ones(4))
 
 
 def test_a_short_guide_is_slow_and_ridges_at_its_ends_repair_it():
