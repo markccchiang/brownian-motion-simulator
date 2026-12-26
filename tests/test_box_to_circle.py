@@ -56,3 +56,16 @@ def test_touch_chance_is_the_arcsine_law_for_diffusion():
 def test_swimmers_slide_past_an_exit_in_a_flat_wall():
     mean, error = mean_and_error(escape_times(cut_circle(1.0), 1, 0, 0, 1e8, 1e-4, 0.002, 600, seed=5))
     assert mean == pytest.approx(slide_past_time(1.0, 0.5), abs=4 * error)
+
+
+def test_randomly_accelerated_swimmers_stay_off_the_wall_with_exponent_one_quarter():
+    rng = np.random.default_rng(7)
+    start = 100000
+    y, speed = np.zeros((2, start))
+    left = {}
+    for i in range(1, 1025):
+        kick = rng.normal(size=len(y))
+        y, speed = y + speed + kick / 2, speed + kick
+        y, speed = y[y > 0], speed[y > 0]
+        left[i] = len(y)
+    assert np.log(left[64] / left[1024]) / np.log(16) == pytest.approx(0.25, abs=0.01)
