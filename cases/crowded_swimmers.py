@@ -54,12 +54,15 @@ def push_apart(positions, pairs, radius, sweeps=SWEEPS, period=np.inf):
     return np.column_stack((x, y))
 
 
-def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed, aimed=False):
+def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed, aimed=False, guide=np.inf, ridge=np.inf):
     """Simulate chambers with a constant number of swimmers, and return the escapes and the last positions.
 
     A swimmer that leaves is put back at a random free place with a random heading. Several
     chambers with at least this many swimmers in all are run together, for the time in which each swims this distance.
-    Aimed swimmers always head straight for the exit, whatever the rule.
+    Aimed swimmers always head straight for the exit, whatever the rule. The rule of the exit wall holds only
+    within a length guide centred on the exit, and that of the other walls beyond it. Ridges across the exit wall,
+    this far from each other and as high as a swimmer, turn back those that move away from the exit, by the rule of
+    the other walls. Swimmers can pass them towards the exit.
     Returns the number of swimmers per chamber, the escapes in each step, the share of
     swimmers that touch the exit wall, and the positions in the first chamber.
     """
@@ -86,8 +89,16 @@ def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmer
         else:
             move, heading = swim(heading, SPEED, SPEED / run_length, dt, rng)
         wanted = push_apart(positions + move + rng.normal(scale=sigma, size=positions.shape), pairs, radius)
+        before = positions[:, 1]
         positions, exit_wall, others = disk_step(positions, wanted - positions, radius, (-WIDTH / 2, WIDTH / 2))
-        heading = turn_from(heading, exit_wall, exit_rule)
+        if np.isfinite(ridge):
+            side = np.sign(positions[:, 1])
+            stopped = (positions[:, 0] < WALL_X + 2 * radius) & (side * positions[:, 1] > ridge / 2) & (side * before <= ridge / 2)
+            positions[stopped, 1] = (side * ridge - positions[:, 1])[stopped]
+            heading = turn_from(heading, np.column_stack((np.zeros(len(side)), -side * stopped)), other_rule)
+        near = np.abs(positions[:, 1:]) <= guide / 2
+        heading = turn_from(heading, exit_wall * near, exit_rule)
+        heading = turn_from(heading, exit_wall * ~near, other_rule)
         for axis in np.eye(2):
             heading = turn_from(heading, others * axis, other_rule)
         left = np.flatnonzero(positions[:, 0] < WALL_X)

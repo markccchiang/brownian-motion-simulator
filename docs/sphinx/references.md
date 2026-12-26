@@ -193,6 +193,10 @@ Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152)
 **Y. Fily, A. Baskaran and M. F. Hagan**, "Dynamics of self-propelled particles under strong confinement",
 [*Soft Matter* 10, 5609 (2014)](https://doi.org/10.1039/C4SM00975D).
 
+(ref-galajda)=
+**P. Galajda, J. Keymer, P. Chaikin and R. Austin**, "A Wall of Funnels Concentrates Swimming Bacteria",
+[*J. Bacteriol.* 189, 8704 (2007)](https://doi.org/10.1128/JB.01033-07). Only a summary was read.
+
 (ref-iyaniwura)=
 **S. A. Iyaniwura, M. Qiu and Z. Peng**, "Mean first passage time of chiral active Brownian particles",
 [*Soft Matter* 22, 4489 (2026)](https://doi.org/10.1039/D6SM00448B).

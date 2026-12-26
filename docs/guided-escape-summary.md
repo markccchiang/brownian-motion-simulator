@@ -118,6 +118,9 @@ push. [Details](active-motion.md#sorting-by-turning-direction).
 **It survives crowds, with a smaller gain.** When swimmers are disks that block each other, the gain falls from 7.6 to about 3 as they cover half
 of the floor. The exit is not the limit: swimmers that head straight for it would leave about 1.7 times sooner still. [Details](active-motion.md#crowded-swimmers).
 
+**The guiding wall has to reach the corners,** which turn back swimmers that slide the wrong way. Two one-way ridges near the exit do the same
+and shorten the escape time by about 20% for single swimmers. [Details](active-motion.md#how-long-the-guiding-wall-must-be).
+
 ![Crowded swimmers](../results/crowded_swimmers.png)
 
 ## How far to trust it
@@ -185,6 +188,7 @@ uv run python -m cases.imperfect_walls
 uv run python -m cases.circling_swimmers
 uv run python -m cases.sorting_swimmers
 uv run python -m cases.crowded_swimmers
+uv run python -m cases.guide_length
 ```
 
 Each takes up to about 90 seconds, except `guided_checks`, `box_to_circle` and `crowded_swimmers` (up to five minutes), and all use fixed random seeds. The data are in

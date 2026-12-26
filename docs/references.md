@@ -180,6 +180,9 @@ says how these relate to the studies here:
 - **Y. Fily, A. Baskaran and M. F. Hagan**, "Dynamics of self-propelled particles under strong
   confinement", [*Soft Matter* 10, 5609 (2014)](https://doi.org/10.1039/C4SM00975D),
   [arXiv:1402.5583](https://arxiv.org/abs/1402.5583)
+- **P. Galajda, J. Keymer, P. Chaikin and R. Austin**, "A Wall of Funnels Concentrates Swimming Bacteria",
+  [*Journal of Bacteriology* 189, 8704 (2007)](https://doi.org/10.1128/JB.01033-07). Only a summary was read:
+  [length of the guiding wall](active-motion.md#how-long-the-guiding-wall-must-be)
 - **S. A. Iyaniwura, M. Qiu and Z. Peng**, "Mean first passage time of chiral active Brownian particles",
   [*Soft Matter* 22, 4489 (2026)](https://doi.org/10.1039/D6SM00448B),
   [arXiv:2605.23095](https://arxiv.org/abs/2605.23095). Read in part:

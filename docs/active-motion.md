@@ -729,6 +729,42 @@ swimmers that are not held stays between 35 and 39 at all coverages, as if only 
 **How exact this is.** With half the step, half the distance and another seed, the conclusions are the same. Times changed by up to 14%. For push, the effect of shoves out alone was then too small to be sure of.
 Putting swimmers back at a random free place or anywhere makes no difference.
 
+## How long the guiding wall must be
+
+```sh
+uv run python -m cases.guide_length     # uses most CPU cores for about a minute and a half
+```
+
+In a [crowd](#crowded-swimmers), guided swimmers line the whole exit wall. Would it be better if the wall held them only near the exit? Here swimmers push on a part of the
+exit wall, centred on the exit, and leave the rest of it at 45 degrees, like the other walls. The run length is 100.
+
+![How long the guiding wall must be](../results/guide_length.png)
+
+`v` times the mean escape time. The exit wall is 4 long:
+
+| Length of the guiding wall | Alone | 20% covered | 50% covered |
+| --- | --- | --- | --- |
+| 0.8 | 66.1 ± 2.3 | 62.0 ± 3.1 | 52.2 ± 5.3 |
+| 2 | 30.5 ± 1.1 | 30.0 ± 1.6 | 28.3 ± 0.7 |
+| 3 | 20.3 ± 0.6 | 20.4 ± 1.1 | 19.1 ± 1.0 |
+| 4, the whole wall | 8.9 ± 0.1 | 11.1 ± 0.3 | 13.3 ± 0.3 |
+| 2, with ridges at the ends | 14.6 ± 0.3 | 21.2 ± 0.9 | 23.0 ± 0.9 |
+| 3, with ridges at the ends | 10.7 ± 0.1 | 14.6 ± 0.4 | 14.1 ± 0.4 |
+| 4, with ridges 1.2 apart | 6.9 ± 0.1 | 9.4 ± 0.2 | 12.0 ± 0.2 |
+
+**No: a shorter guiding wall is slower,** alone and in a crowd.
+
+**The guiding wall has to reach the corners.** A swimmer that slides away from the exit meets the side wall in the corner, which turns it back along the exit wall. If the guiding wall ends earlier, the swimmer
+leaves it for the middle of the chamber. To test this, ridges at the ends of a short guiding wall turn swimmers back as the corner does. They bring back most of the speed for single swimmers.
+
+**One-way ridges improve the guided rule.** Two ridges on the full wall let swimmers pass towards the exit but not away from it. They shorten the escape time by 22% for single swimmers and by 15% at 20%
+covered. Any distance between them from 0.6 to 2 does nearly as well. At 50% covered the gain is 10%, but with half the step it was not clear.
+
+**What is left open.** In a crowd, swimmers that head straight for the exit still leave much sooner: 4.4 at 20% covered and 7.7 at 50%. This study does not find out what else holds guided ones back.
+
+**How exact this is.** With half the step and another seed, times changed by up to 11% alone. At 20% covered most changed by less than 10%, and some of the longer ones by up to 32%. At 50% they were up to 37% longer, or 40% shorter
+for the shortest guiding wall, where few swimmers leave. The ridges are ideal: no swimmer passes them the wrong way close to the wall.
+
 ## Stochastic resetting
 
 ```sh
@@ -787,6 +823,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Swimmers crowd at walls and can block an opening | Known: Yang and others (2014) for walls; Caprini and others (2020) for channels that swimmers clog by gathering on the walls; Brun-Cosme-Bruny and others (2019) for algae, in experiments |
 | The guided rule still wins in a crowd, by less | Not found in this search |
 | Single rules let swimmers out faster in a crowd, mainly because its pressure shoves them out. For push this explains only part of the change | Not found for swimmers. Agranov and Meerson (2018) treat interacting particles that diffuse through a small hole |
+| The guiding wall has to reach the corners, and one-way ridges on it speed up escape | Not found in a short search. One-way barriers are known: Galajda and others (2007) gathered bacteria with a wall of funnels |
 | Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
 | Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |
 | Resetting slows guided swimmers down | Not found in this search |
