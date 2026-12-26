@@ -85,16 +85,58 @@ up to five points of the scan, so the choice of points adds some uncertainty.
 and only rises for fast turning. So the optimum depends on how walls treat swimmers, not
 on swimming alone.
 
-A likely explanation is that turning has two effects. Fast turning makes swimming less
-effective, under either rule. Slow turning leaves swimmers stuck against walls for a time
-of order `1 / Dr`, but only under the push rule. At the best rate, pushing swimmers
-escape sooner than bouncing ones, perhaps because they slide along the wall to the gate.
-The study does not test these explanations directly.
+The [next study](#wall-sliding) looks at why.
 
 The default step is `sigma = 0.05`. A repeat with `--sigma 0.025`, 4,000 particles and
 another seed gave best rates within about 7% of these, and again no clear optimum for
 bounce. The escape times themselves were typically 6% shorter, and up to 10%, so expect
 the times above to be too long by about that much or slightly more.
+
+## Wall sliding
+
+```sh
+uv run python -m cases.wall_sliding     # uses most CPU cores for under a minute
+```
+
+Why is there a best turning rate only when walls don't turn swimmers? This study follows
+swimmers at `v = 0.08` in the right chamber. Besides push and bounce, it uses two mixed
+rules, in which only some walls turn swimmers away. The dividing wall is the one with
+the gate in it.
+
+![Wall sliding](../results/wall_sliding.png)
+
+Mean escape times:
+
+| Turning rate | Push | Bounce | Push on dividing wall only | Bounce on dividing wall only |
+| --- | --- | --- | --- | --- |
+| 0.001 | 4216 ± 54 | 851 ± 10 | 146 ± 1 | not run |
+| 0.02 | 659 ± 8 | 834 ± 9 | 197 ± 2 | 5762 ± 68 |
+| 0.05 | 604 ± 7 | 826 ± 9 | 295 ± 3 | 1915 ± 22 |
+| 0.5 | 1167 ± 13 | 1310 ± 15 | 1076 ± 12 | 1422 ± 16 |
+
+**The dividing wall guides swimmers to the gate.** If swimmers can push along this wall
+and the outer walls turn them back towards it, escape is 5 to 6 times faster than under
+bounce for slow turners. Swimmers also arrive differently. Within 0.6 of the gate, 41%
+of pushing swimmers come in along the dividing wall (within 0.1 of it) at a turning rate
+of 0.05, against 8% under bounce and 12% without swimming.
+
+**The outer walls trap swimmers.** Letting only the outer walls turn swimmers removes the
+long escape times of slow turners completely. Letting only the dividing wall turn them
+makes escape far slower, because swimmers go back to pushing against the outer walls.
+Rates below 0.02 were not run for that rule because escapes took too long.
+
+**So the best turning rate under push is a compromise.** Slow turning gives better guidance
+along the dividing wall, but longer trapping at the outer walls. With bounce, neither
+effect is present, and there is no best rate.
+
+The left panel shows the mean stay at a wall with the gate closed. A stay starts within
+0.1 of a wall and ends more than 0.3 from every wall. Stays get longer for slow turners
+under push, as expected, but by less than `1 / Dr`. The mean counts every stay equally, so
+many short stays may hide a few long ones; the study does not separate them.
+
+The same pattern appeared with `--sigma 0.025`, and at speeds of 0.04 and 0.16, using
+2,000 particles. The results are for one chamber shape, with the gate in the middle of
+a wall.
 
 ---
 
