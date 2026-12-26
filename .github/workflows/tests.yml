@@ -18,4 +18,6 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv run --locked pytest
+      - run: uv sync --locked
+      # Four test files at a time, largest first. This fails if any of them fails.
+      - run: ls -S tests/test_*.py | xargs -n1 -P4 uv run --locked pytest -q
