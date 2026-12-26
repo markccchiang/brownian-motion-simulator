@@ -43,7 +43,7 @@ uv run python -m cases.double_well      # run one study and save it in results/
 | [Active motion](docs/active-motion.md) | Self-propelled particles, best turning rate for escape, wall sliding, guided escape, chamber size, circular chamber, other wall rules, checks |
 | [Guided escape: summary](docs/guided-escape-summary.md) | Two-page research summary of the main result |
 | [References](docs/references.md) | Books and papers |
-| [Mathematics of each study](docs/sphinx/index.md) | Models, derivations and equations, as a [website to build](docs/development.md#mathematics-pages) |
+| [Mathematics of each study](https://markccchiang.github.io/brownian-motion-simulator/) | Website with the models, derivations and equations |
 | [Development](docs/development.md) | Code layout, tests, adding a study |
 
 ## License

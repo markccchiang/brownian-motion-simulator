@@ -38,7 +38,7 @@ uv run --group docs sphinx-build -W -b html docs/sphinx docs/sphinx/_build/html
 
 The equations are drawn by MathJax, which needs an internet connection.
 
-GitHub rebuilds and publishes the website after every push to `master`. The settings are in
+GitHub rebuilds and publishes the [website](https://markccchiang.github.io/brownian-motion-simulator/) after every push to `master`. The settings are in
 [`pages.yml`](../.github/workflows/pages.yml).
 
 ## Adding a study
