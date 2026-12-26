@@ -94,6 +94,29 @@ def uniform_right(particles, rng, box=BOX):
     return rng.uniform((WALL_X, y_min), (x_max, y_max), size=(particles, 2))
 
 
+def disk_step(positions, sigma, rng, opening, push=0.0):
+    """Return the positions in a disk of radius 1 after one step, who left, and who hit the wall.
+
+    The wall has an opening of this angle, centred on the positive x axis. Particles
+    that hit the wall elsewhere are mirrored back along the radius.
+    """
+    move = push + rng.normal(scale=sigma, size=positions.shape)
+    new = positions + move
+    radius = np.hypot(*new.T)
+    out = radius > 1
+    left = np.zeros(len(new), dtype=bool)
+    if out.any():
+        # Find where each path crosses the wall.
+        start, d, r = positions[out], move[out], radius[out, None]
+        along, length2 = (start * d).sum(axis=1), (d * d).sum(axis=1)
+        inside = np.maximum(1 - (start * start).sum(axis=1), 0)
+        part = (np.sqrt(along**2 + length2 * inside) - along) / length2
+        x, y = (start + part[:, None] * d).T
+        left[out] = np.abs(np.arctan2(y, x)) <= opening / 2
+        new[out] *= (2 - r) / r
+    return new, left, out & ~left
+
+
 def drift_step(z, velocity, dt, sigma, rng):
     """Return heights after one step of steady fall at a velocity, with a floor at 0."""
     return np.abs(z - velocity * dt + rng.normal(scale=sigma, size=z.shape))

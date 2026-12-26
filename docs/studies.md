@@ -2,8 +2,8 @@
 
 # Studies
 
-Each study compares the simulation with a textbook formula, except the last five, which
-explore questions without one.
+Each study compares the simulation with a textbook formula, except five of the last six,
+which explore questions without one.
 
 | Study | What it shows | Script |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ explore questions without one.
 | [Guided escape and gate width](active-motion.md#guided-escape-and-gate-width) | How much guiding walls speed up escape | `cases.guided_escape` |
 | [Chamber size and shape](active-motion.md#chamber-size-and-shape) | How escape time grows with the chamber | `cases.chamber_size` |
 | [Best run length](active-motion.md#best-run-length) | Why the best turning rate is not proportional to speed | `cases.run_length` |
+| [Circular chamber](active-motion.md#circular-chamber) | Swimmers in a circle, against published results, and a guiding arc | `cases.circular_chamber` |
 
 ## Running a study
 
@@ -31,8 +32,8 @@ uv run python -m cases.free_diffusion
 ```
 
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
-`cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size` and `cases.run_length` use
-several CPU cores and take up to about 80 seconds. The others take a few seconds.
+`cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length` and
+`cases.circular_chamber` use several CPU cores and take up to about 80 seconds. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
 `--help` to see the rest.

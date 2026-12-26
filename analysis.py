@@ -74,6 +74,31 @@ def bouncing_escape_time(width, area, speed):
     return np.pi * area / (speed * width)
 
 
+def disk_escape_time(opening, diffusion, start=None):
+    """Mean time to diffuse out of a disk of radius 1 through an opening of this angle.
+
+    For particles spread evenly over the disk, or that all start at the centre.
+    """
+    constant = 1 / 4 if start == "centre" else 1 / 8
+    return (constant - np.log(np.sin(opening / 4))) / diffusion
+
+
+def slow_disk_escape_time(opening, speed, turning, lag=True):
+    """Mean time to swim out of a disk of radius 1 from its centre, for slow turners that push.
+
+    The swimmer reaches the wall, then slides to where its heading points, until that
+    turns to the opening. Without lag this is equation 7 of Debnath and others (2021).
+
+    With lag, it allows for the time a swimmer takes to slide after its heading. The
+    sliding is then like the motion of a particle with inertia, which on average passes
+    an absorbing point by the Milne length, -zeta(1/2) = 1.4603 times its stopping length.
+    """
+    arc = 2 * np.pi - opening
+    extra = 1.4603 * np.sqrt(turning / speed) if lag else 0.0
+    at_wall = (arc**2 / 6 + extra * arc + extra**2) / (2 * turning)
+    return 1 / speed + arc / (2 * np.pi) * at_wall
+
+
 def box_density(x, t, x0, low, high, diffusion, terms=200):
     """Density at time t of particles from x0, between reflecting walls."""
     length = high - low

@@ -33,6 +33,10 @@ opened, so chapter and equation numbers are left out.
 - **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after
   Kramers", [*Reviews of Modern Physics* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251):
   [double well](forces.md#double-well)
+- **A. Singer, Z. Schuss and D. Holcman**, "Narrow Escape, Part II: The Circular Disk",
+  [*Journal of Statistical Physics* 122, 465 (2006)](https://doi.org/10.1007/s10955-005-8027-5),
+  [arXiv:math-ph/0412050](https://arxiv.org/abs/math-ph/0412050):
+  [circular chamber](active-motion.md#circular-chamber)
 - **D. Holcman and Z. Schuss**, "The Narrow Escape Problem",
   [*SIAM Review* 56, 213 (2014)](https://doi.org/10.1137/120898395):
   [gate width](walls-and-gates.md#gate-width)

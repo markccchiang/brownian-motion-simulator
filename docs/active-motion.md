@@ -277,6 +277,81 @@ half the step (`--sigma 0.025 --move 0.01`), 2,500 particles and another seed al
 off, at 2.2 to 2.6. The minimum is shallow, so single values shift by up to about 17%
 between the two runs.
 
+## Circular chamber
+
+```sh
+uv run python -m cases.circular_chamber     # uses most CPU cores for under a minute
+```
+
+Most published work on swimmers escaping uses a circular chamber. This study repeats
+that case, to check the simulation against other people's results, and then tries the
+guided rule in it. Lengths are in units of the radius and the speed is 1, so only the
+persistence length `v / Dr` matters. The opening is 0.05 radians wide, swimmers start at
+the centre, and ordinary diffusion is weak (`D = 0.0001`), as in Debnath and others (2021).
+
+![Circular chamber](../results/circular_chamber.png)
+
+### Against published results
+
+**The best persistence length agrees.** Under push, escape is fastest at 1.88 (68% range 1.83
+to 1.93). Debnath and others estimate the diameter, 2. With an opening of 0.2 it is 1.66 (1.57
+to 1.72), so here it does depend somewhat on the opening, while they find that it doesn't.
+
+**Slow turners come close to their formula, and closer with a correction.** A slow turner
+slides to where its heading points and stays there until that turns to the opening. The
+published time for this, about `pi^2 / (3 Dr)`, assumes that the swimmer follows its heading at
+once. In fact it lags behind, like a particle with inertia. Such particles overshoot an
+absorbing point by a known average distance, the Milne length, here `1.46 sqrt(Dr)`. Adding it
+was worked out for this project:
+
+| Persistence length | Simulation | Published formula | With lag |
+| --- | --- | --- | --- |
+| 100 | 365.7 ± 9.1 | 322.2 | 368.4 |
+| 30 | 121.8 ± 3.0 | 97.4 | 123.1 |
+| 10 | 47.9 ± 1.2 | 33.1 | 48.5 |
+| 4 | 26.5 ± 0.6 | 13.8 | 23.9 |
+
+**Bounce matches the simple estimate** `pi A / (v w)` from
+[above](#guided-escape-and-gate-width), 197, to within about 6% for persistence lengths of
+0.5 and longer.
+
+**One published formula appears to have a slip.** For fast turners, Debnath and others use the
+time to diffuse out of a disk, with `ln(4 pi / opening)` in it. It should be
+`ln(4 / opening)`. Their source, Singer and others (2006), derives the formula for an
+opening of angle `2 ε`, but its abstract describes `ε` as the opening's share of the whole wall.
+Simulations support the shorter time:
+
+| Check | Simulation | `ln(4 / opening)` | `ln(4 pi / opening)` |
+| --- | --- | --- | --- |
+| Diffusion only, opening 0.4, `D = 1`, even start | 2.44 ± 0.06 | 2.43 | 3.57 |
+| Swimmers, opening 1, persistence length 0.05 | 72.8 ± 1.7 | 65.6 | 103.9 |
+
+For swimmers it is only a limit, reached when the persistence length is far smaller than the
+opening. The scan in the figure does not go that far.
+
+### A guiding arc
+
+A circle has no separate dividing wall. Instead, swimmers here push along an arc centred
+on the opening, and bounce off the rest of the wall.
+
+**A guiding arc also speeds up escape in a circle, and there is a best size for it.**
+
+| Persistence length | Bounce | Push | Best arc tried | Gain over the faster plain rule |
+| --- | --- | --- | --- | --- |
+| 2 | 194.3 ± 4.3 | 21.3 ± 0.5 | 12.4 ± 0.2 at 172° | 1.7 times |
+| 10 | 197.5 ± 4.4 | 47.9 ± 1.2 | 13.5 ± 0.3 at 115° | 3.5 times |
+| 100 | 208.8 ± 4.6 | 365.7 ± 9.1 | 26.6 ± 0.5 at 57° | 7.9 times |
+
+- A small arc catches few swimmers. A large one holds slow turners in place, because on a
+  curved wall they stop where their heading points straight at it. On a flat wall there is no
+  such point, except for swimmers heading exactly at the wall.
+- So the slower the turning, the smaller the best arc.
+- If every rule may use its best persistence length, the gain is only 1.7 times.
+
+The best arcs are the best of eleven tried, and the minima are shallow. Repeats with half
+the time step and another seed, and with an opening of 0.2, gave the same pattern. With the
+wider opening the gains are smaller: 1.6, 3.9 and 2.6 times.
+
 ## Comparison with published work
 
 A literature search in December 2026 found that most of these effects are already known.
@@ -288,13 +363,14 @@ Full details are in the [references](references.md#self-propelled-particles).
 | The best rate depends on the wall rule, and disappears when walls don't hold swimmers | Known: Angelani (2024), for run-and-tumble swimmers on a line and in a circle |
 | Slow turners are held up at walls | Known: Angelani explains the best rate as time in the bulk against time at the walls |
 | Walls guide swimmers to an opening | Known: seen in experiments with algae by Souzy and others (2022), and in simulations of a maze by Khatami and others (2016) and of a wedge-shaped channel by Caprini and others (2019) |
-| Turning swimmers only at the outer walls gives a much faster escape than either plain rule | Not found in this search |
+| Guiding swimmers near the opening and turning them away elsewhere gives a much faster escape than either plain rule | Not found in this search |
 
 Some differences are worth noting:
 
 - **Best run length.** When inertia is negligible, Debnath and others estimate that escape is
   fastest when the persistence length equals the diameter of the chamber. The best `Dr` would
-  then be proportional to `v`. Here that holds only for fast swimmers, with a
+  then be proportional to `v`. The [circular chamber](#circular-chamber) here agrees.
+  In the box that holds only for fast swimmers, with a
   [best run length](#best-run-length) of about 2.4 in a chamber 3 deep and 4 high. For slower
   ones ordinary diffusion shortens it.
 - **Wall rules.** Angelani's rule without alignment is the same idea as push. In two
