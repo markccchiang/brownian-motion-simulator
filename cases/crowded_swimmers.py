@@ -67,7 +67,7 @@ def stop_at_ridges(before, positions, heading, ridge, radius, rule):
     return np.column_stack((positions[:, 0], y)), heading
 
 
-def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed, aimed=False, guide=np.inf, ridge=np.inf):
+def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmers, diffusion, seed, aimed=False, guide=np.inf, ridge=np.inf, watch=None):
     """Simulate chambers with a constant number of swimmers, and return the escapes and the last positions.
 
     A swimmer that leaves is put back at a random free place with a random heading. Several
@@ -76,6 +76,8 @@ def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmer
     within a length guide centred on the exit, and that of the other walls beyond it. Ridges across the exit wall,
     this far from each other and as high as a swimmer, turn back those that move away from the exit, by the rule of
     the other walls. Swimmers can pass them towards the exit.
+    After each step, watch is called with the positions before and after it, the headings, and the numbers of
+    those that left, before they are put back.
     Returns the number of swimmers per chamber, the escapes in each step, the share of
     swimmers that touch the exit wall, and the positions in the first chamber.
     """
@@ -102,10 +104,10 @@ def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmer
         else:
             move, heading = swim(heading, SPEED, SPEED / run_length, dt, rng)
         wanted = push_apart(positions + move + rng.normal(scale=sigma, size=positions.shape), pairs, radius)
-        before = positions[:, 1]
+        before = positions
         positions, exit_wall, others = disk_step(positions, wanted - positions, radius, (-WIDTH / 2, WIDTH / 2))
         if np.isfinite(ridge):
-            positions, heading = stop_at_ridges(before, positions, heading, ridge, radius, other_rule)
+            positions, heading = stop_at_ridges(before[:, 1], positions, heading, ridge, radius, other_rule)
         near = np.abs(positions[:, 1:]) <= guide / 2
         heading = turn_from(heading, exit_wall * near, exit_rule)
         heading = turn_from(heading, exit_wall * ~near, other_rule)
@@ -113,6 +115,8 @@ def crowded_escapes(rule, coverage, radius, run_length, distance, sigma, swimmer
             heading = turn_from(heading, others * axis, other_rule)
         left = np.flatnonzero(positions[:, 0] < WALL_X)
         escapes[k] = len(left)
+        if watch:
+            watch(before, positions, heading, left)
         for out in left:
             first = out // number * number
             rest = np.delete(positions[first:first + number], out - first, axis=0)

@@ -52,7 +52,7 @@ $vT$ for a guiding wall of length $g$, without ridges and with ridges at its end
 - **Ridges on the full wall are faster still.** With $h=1.2$, $vT$ falls from 8.9 ± 0.1 to 6.9 ± 0.1 alone, and from 11.1 ± 0.3 to 9.4 ± 0.2 at 20% covered. Any distance from 0.6 to 2 does nearly as well.
 - **In a dense crowd they help little, if at all.** At 50% it is 12.0 ± 0.2 instead of 13.3 ± 0.3, but with half the step there was no clear gain.
 
-**What is left open.** Swimmers that head straight for the exit take 4.4 at 20% and 7.7 at 50%. So most of the difference in a crowd has another cause, which this study does not find.
+**What is left open.** Swimmers that head straight for the exit take 4.4 at 20% and 7.7 at 50%. So most of the difference in a crowd has another cause. [](crowd_delays.md) finds it.
 
 **How exact this is.** With half the step and another seed, times changed by up to 11% alone. At 20% covered most changed by less than 10%, and some of the longer ones by up to 32%. At 50% they were up to 37% longer, or 40% shorter
 for the shortest guiding wall, where few swimmers leave. The ridges are ideal: no swimmer passes them the wrong way close to the wall.

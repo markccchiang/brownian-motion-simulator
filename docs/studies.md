@@ -2,7 +2,7 @@
 
 # Studies
 
-Each study compares the simulation with a textbook formula, except twelve of the last sixteen,
+Each study compares the simulation with a textbook formula, except thirteen of the last seventeen,
 which explore questions without one.
 
 | Study | What it shows | Script |
@@ -35,6 +35,7 @@ which explore questions without one.
 | [Crowded swimmers](active-motion.md#crowded-swimmers) | How much of the gain is left when swimmers block each other | `cases.crowded_swimmers` |
 | [Why crowds help](active-motion.md#why-crowds-help) | Why swimmers leave faster in a crowd, by switching off its effects one by one | `cases.crowd_causes` |
 | [How long the guiding wall must be](active-motion.md#how-long-the-guiding-wall-must-be) | Why the guiding wall has to reach the corners, and one-way ridges that make it better | `cases.guide_length` |
+| [What holds guided swimmers back](active-motion.md#what-holds-guided-swimmers-back) | Where guided swimmers lose time in a crowd, and which abilities would help | `cases.crowd_delays` |
 | [Stochastic resetting](active-motion.md#stochastic-resetting) | How starting over at random times shortens a search, on a line and for swimmers in the box | `cases.resetting` |
 
 ## Running a study
@@ -48,7 +49,7 @@ uv run python -m cases.free_diffusion
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
 `cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers`, `cases.guide_length`, `cases.resetting`, `cases.single_file`, `cases.washboard` and `cases.kramers_turnover` use several CPU cores and take up to about
-90 seconds. `cases.guided_checks` takes up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` up to five. `cases.jarzynski` takes about 40 seconds. The others take a few seconds.
+90 seconds. `cases.guided_checks` takes up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` up to five. `cases.crowd_delays` takes about two minutes and `cases.jarzynski` about 40 seconds. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
 `--help` to see the rest.

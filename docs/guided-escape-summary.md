@@ -121,6 +121,9 @@ of the floor. The exit is not the limit: swimmers that head straight for it woul
 **The guiding wall has to reach the corners,** which turn back swimmers that slide the wrong way. Two one-way ridges near the exit do the same
 and shorten the escape time by about 20% for single swimmers. [Details](active-motion.md#how-long-the-guiding-wall-must-be).
 
+**In a dense crowd, guided swimmers lose their time in a queue before the exit wall,** not at the exit. A better exit wall could save only
+10 to 14% there. [Details](active-motion.md#what-holds-guided-swimmers-back).
+
 ![Crowded swimmers](../results/crowded_swimmers.png)
 
 ## How far to trust it
@@ -189,9 +192,10 @@ uv run python -m cases.circling_swimmers
 uv run python -m cases.sorting_swimmers
 uv run python -m cases.crowded_swimmers
 uv run python -m cases.guide_length
+uv run python -m cases.crowd_delays
 ```
 
-Each takes up to about 90 seconds, except `guided_checks`, `box_to_circle` and `crowded_swimmers` (up to five minutes), and all use fixed random seeds. The data are in
+Each takes up to about 90 seconds, except `guided_checks`, `box_to_circle`, `crowded_swimmers` and `crowd_delays` (two to five minutes), and all use fixed random seeds. The data are in
 [`results/`](../results).
 
 ---

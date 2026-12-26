@@ -760,10 +760,52 @@ leaves it for the middle of the chamber. To test this, ridges at the ends of a s
 **One-way ridges improve the guided rule.** Two ridges on the full wall let swimmers pass towards the exit but not away from it. They shorten the escape time by 22% for single swimmers and by 15% at 20%
 covered. Any distance between them from 0.6 to 2 does nearly as well. At 50% covered the gain is 10%, but with half the step it was not clear.
 
-**What is left open.** In a crowd, swimmers that head straight for the exit still leave much sooner: 4.4 at 20% covered and 7.7 at 50%. This study does not find out what else holds guided ones back.
+**What is left open.** In a crowd, swimmers that head straight for the exit still leave much sooner: 4.4 at 20% covered and 7.7 at 50%. The [next study](#what-holds-guided-swimmers-back) finds out what else holds guided ones back.
 
 **How exact this is.** With half the step and another seed, times changed by up to 11% alone. At 20% covered most changed by less than 10%, and some of the longer ones by up to 32%. At 50% they were up to 37% longer, or 40% shorter
 for the shortest guiding wall, where few swimmers leave. The ridges are ideal: no swimmer passes them the wrong way close to the wall.
+
+## What holds guided swimmers back
+
+```sh
+uv run python -m cases.crowd_delays     # uses most CPU cores for about two minutes
+```
+
+In a [crowd](#crowded-swimmers), guided swimmers take much longer than swimmers that head straight for the exit. Here their escape time is split into parts. With a constant number of swimmers, the mean time spent
+in a place is the share of swimmers there times the mean escape time, so the parts add up exactly. Before they first reach the exit wall, the time is split again, into moving and being blocked by others.
+
+![What holds guided swimmers back](../results/crowd_delays.png)
+
+`v` times the mean time of guided swimmers with a run length of 100:
+
+| Share of the floor covered | Moving, before the wall | Blocked, before the wall | Away from the wall again | Along the wall | At the exit | Sum |
+| --- | --- | --- | --- | --- | --- | --- |
+| Alone | 3.7 | 0.0 | 1.7 | 2.7 | 0.7 | 8.8 |
+| 20% | 4.5 | 2.3 | 1.8 | 1.7 | 0.5 | 10.7 |
+| 35% | 4.4 | 4.9 | 1.0 | 1.3 | 0.4 | 12.0 |
+| 50% | 4.1 | 7.4 | 0.5 | 1.0 | 0.4 | 13.5 |
+
+**They lose the time in the queue before the wall.** They swim about as far to reach it as single swimmers do. But at 50% covered they are blocked for more than half of their escape time, behind those already at the wall. At the wall
+and the exit they spend less time than alone.
+
+What would help? Some swimmers get a skill that real ones do not have: knowing the way to the exit wall, or always sliding along it towards the exit.
+
+| | Alone | 20% covered | 50% covered |
+| --- | --- | --- | --- |
+| Guided | 8.81 ± 0.04 | 10.73 ± 0.25 | 13.46 ± 0.38 |
+| Slides the right way | 6.12 ± 0.03 | 8.47 ± 0.04 | 12.08 ± 0.06 |
+| Knows the way to the wall | 7.46 ± 0.04 | 7.02 ± 0.07 | 9.32 ± 0.05 |
+| Both | 6.05 ± 0.03 | 6.58 ± 0.02 | 9.11 ± 0.01 |
+| Heads straight for the exit | 2.22 ± 0.00 | 4.41 ± 0.01 | 7.66 ± 0.04 |
+
+**A better exit wall can do little in a dense crowd.** Sliding the right way is about the most that ridges could achieve. It saves 31% alone and 21% at 20% covered, but only 10 to 14% at 50%. There, knowing the way to the wall saves 31%, and sliding the right
+way as well adds almost nothing.
+
+**A queue remains in any case.** Even swimmers that head straight for the exit are blocked for more than half of the time at 50% covered.
+
+**How exact this is.** With half the step and another seed, times changed by up to 1% alone, 6% at 20% covered and 15% at 50%, where they were longer. The pattern is the same: at 50% guided swimmers took 14.85 (error 0.31),
+of which they were blocked for 8.7. Sliding the right way then saved 14% there instead of 10%, and knowing the way 30%. Swimmers that know the way
+also arrive heading straight into the wall, and then slide more slowly. The two effects are not separated.
 
 ## Stochastic resetting
 
@@ -824,6 +866,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | The guided rule still wins in a crowd, by less | Not found in this search |
 | Single rules let swimmers out faster in a crowd, mainly because its pressure shoves them out. For push this explains only part of the change | Not found for swimmers. Agranov and Meerson (2018) treat interacting particles that diffuse through a small hole |
 | The guiding wall has to reach the corners, and one-way ridges on it speed up escape | Not found in a short search. One-way barriers are known: Galajda and others (2007) gathered bacteria with a wall of funnels |
+| In a crowd, guided swimmers lose their time in the queue before the exit wall, not at the exit | Not found in a short search. That swimmers crowd at walls is known: Yang and others (2014) |
 | Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
 | Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |
 | Resetting slows guided swimmers down | Not found in this search |
