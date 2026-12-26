@@ -38,6 +38,10 @@ Background on the generalised arcsine law; not read for this project.
 **M. A. Burschka and U. M. Titulaer**, "The kinetic boundary layer for the Fokker-Planck equation with absorbing
 boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804).
 
+(ref-evans)=
+**M. R. Evans and S. N. Majumdar**, "Diffusion with Stochastic Resetting",
+[*Phys. Rev. Lett.* 106, 160601 (2011)](https://doi.org/10.1103/PhysRevLett.106.160601).
+
 (ref-hagan)=
 **P. S. Hagan, C. R. Doering and C. D. Levermore**, "Mean Exit Times for Particles Driven by Weakly Colored Noise",
 [*SIAM J. Appl. Math.* 49, 1480 (1989)](https://doi.org/10.1137/0149090). Only the abstract was read.
@@ -53,6 +57,14 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 (ref-marshall)=
 **T. W. Marshall and E. J. Watson**, "A drop of ink falls from my pen... it comes to earth, I know not when",
 [*J. Phys. A* 18, 3531 (1985)](https://doi.org/10.1088/0305-4470/18/18/016).
+
+(ref-pal)=
+**A. Pal and S. Reuveni**, "First Passage under Restart",
+[*Phys. Rev. Lett.* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603).
+
+(ref-reuveni)=
+**S. Reuveni**, "Optimal Stochastic Restart Renders Fluctuations in First Passage Times Universal",
+[*Phys. Rev. Lett.* 116, 170601 (2016)](https://doi.org/10.1103/PhysRevLett.116.170601).
 
 (ref-rupprecht)=
 **J.-F. Rupprecht, O. Bénichou, D. S. Grebenkov and R. Voituriez**, "Exit Time Distribution in Spherically Symmetric
@@ -144,3 +156,7 @@ patterned arrays", [*Phys. Rev. E* 88, 042306 (2013)](https://doi.org/10.1103/Ph
 (ref-yang)=
 **X. Yang, M. L. Manning and M. C. Marchetti**, "Aggregation and segregation of confined active particles",
 [*Soft Matter* 10, 6477 (2014)](https://doi.org/10.1039/C4SM00927D).
+
+(ref-zhang)=
+**Zhang, Li, Marchesoni, Misko and Ghosh**, "Narrow Pore Crossing of Active Particles under Stochastic Resetting",
+[*Entropy* 25, 271 (2023)](https://doi.org/10.3390/e25020271). Only the abstract was read.

@@ -697,6 +697,44 @@ rule, against 13.2 for single ones, and 64.9 against 96.3 with push. Real cells 
 escapes to count, and changed by up to 36%. Swimmers pressed against a wall can overlap for a moment. A stricter version without this changed the times checked by up to
 20%, about 2.5 standard errors.
 
+## Stochastic resetting
+
+```sh
+uv run python -m cases.resetting     # uses most CPU cores for about half a minute
+```
+
+If a search takes too long, it can be faster to go back and start again. Here particles are put back at their start at random moments, at a rate `r`.
+
+**On a line.** A particle that diffuses from `x0` to a target at 0 takes infinitely long on average. With resetting, the mean time is
+`(exp(x0 sqrt(r / D)) - 1) / r` (Evans and Majumdar, 2011). It is shortest at `r = 2.54 D / x0^2`. For `x0 = 1` and `D = 0.005` the simulation gives 307.1 ± 3.5 at
+that rate, and theory 308.8.
+
+**In the box.** Swimmers start in the middle of the chamber and return there, with a new random heading. The exit is 0.4 wide. The effect of resetting can be predicted from
+the escape times `t` without it, for any search: `T(r) = (1 - L) / (r L)`, where `L` is the mean of `exp(-r t)`. A little resetting helps if the standard deviation of
+the times is larger than their mean.
+
+![Stochastic resetting](../results/resetting.png)
+
+`v` times the mean escape time. The fastest rate is the best of the six tried:
+
+| Rule and run length | Without resetting | Standard deviation / mean | Fastest with resetting | Distance swum between resets |
+| --- | --- | --- | --- | --- |
+| Push, 100 | 418 ± 7 | 1.12 ± 0.02 | 56.3 ± 0.9 | 2 |
+| Push, 25 | 138 ± 2 | 1.07 ± 0.02 | 52.4 ± 0.8 | 2 |
+| Push, 4 | 53.4 ± 0.9 | 1.03 ± 0.02 | 44.4 ± 0.7 | 4 |
+| Guided, 45° elsewhere, 100 | 8.1 ± 0.1 | 0.51 ± 0.01 | 8.3 ± 0.1 | 100, the fewest resets tried |
+
+**Resetting frees swimmers stuck at a wall.** Swimmers with long runs that push gain most, up to a factor of 7. The simulation agrees with the prediction at all 24 points.
+
+**It slows guided swimmers down.** Their escape times are too regular: few tries take much longer than the rest, so breaking them off only loses time.
+
+**The guided rule stays far ahead.** Resetting undoes the harm of long runs, but hardly beats a well-chosen run length: push without it takes 47.1 ± 0.8 at a run length of 1.6.
+
+For bounce and swimmers that line up, the ratio is 1 within the errors, so it is not clear whether resetting would help them.
+
+**How exact this is.** With half the step and another seed, times in the box were up to 9% shorter for push and guided swimmers, and up to 14% for the other two rules. The pattern is the same.
+Resetting is free here. In reality the way back takes time, which would make it less useful.
+
 ## Comparison with published work
 
 A literature search in December 2026 found that most of these effects are already known.
@@ -716,6 +754,9 @@ Full details are in the [references](references.md#self-propelled-particles).
 | An exit off centre in a plain box sorts them, and the wall rule decides which kind leaves first | Not found in this search |
 | Swimmers crowd at walls and can block an opening | Known: Yang and others (2014) for walls; Caprini and others (2020) for channels that swimmers clog by gathering on the walls; Brun-Cosme-Bruny and others (2019) for algae, in experiments |
 | The guided rule still wins in a crowd, until the exit is packed full | Not found in this search |
+| Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
+| Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |
+| Resetting slows guided swimmers down | Not found in this search |
 | A curved wall leads lined-up swimmers to the exit | Known for points: Angelani (2024). For rods in a channel, Simma and others (2026) report the opposite: sliding along a circular wall keeps them from the exit. Rods have to turn to fit through, which may be the reason, but this was not tested here |
 
 Some differences are worth noting:

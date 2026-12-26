@@ -201,6 +201,23 @@ def full_exit_escape_time(coverage, area, width):
     return coverage * area / (np.pi / np.sqrt(12) * width)
 
 
+def resetting_passage_time(rate, distance, diffusion):
+    """Mean time to reach a point on a line for a particle sent back to its start at this rate (Evans and Majumdar, 2011)."""
+    return np.expm1(np.sqrt(rate / diffusion) * distance) / rate
+
+
+def resetting_density(x, rate, diffusion):
+    """Steady density of a free particle on a line that is sent back to x = 0 at this rate."""
+    scale = np.sqrt(rate / diffusion)
+    return scale / 2 * np.exp(-scale * np.abs(x))
+
+
+def predicted_resetting_time(times, rate):
+    """Return the mean time with resetting at this rate, and its standard error, from times without resetting."""
+    in_time, error = mean_and_error(np.exp(-rate * np.asarray(times)))
+    return (1 - in_time) / (rate * in_time), error / (rate * in_time**2)
+
+
 def double_well_potential(x, barrier, a):
     """Double-well potential in units of kT, zero at the minima -a and a."""
     return barrier * ((x / a) ** 2 - 1) ** 2

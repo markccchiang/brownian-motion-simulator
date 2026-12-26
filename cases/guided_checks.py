@@ -93,19 +93,29 @@ def turn_from(heading, normal, rule):
     return np.where(into < 0, np.arctan2(turned[:, 1], turned[:, 0]), heading)
 
 
-def escape_times(rule, run_length, speed, radius, centre, tumble, sigma, particles, diffusion, seed, circling=0.0, limit=np.inf):
+def escape_times(
+    rule, run_length, speed, radius, centre, tumble, sigma, particles, diffusion, seed,
+    circling=0.0, limit=np.inf, start=None, resetting=0.0,
+):
     """Return the time each swimmer takes to leave the right chamber.
 
     Headings diffuse, or with tumble jump to a random direction, at rate speed / run_length.
     They also turn steadily at the rate circling. Those still inside after the time limit get
-    an infinite time.
+    an infinite time. All start at the point start, if it is given, or else spread evenly. Each goes
+    back to a new start, with a random heading, at the rate resetting.
     """
     rng = np.random.default_rng(seed)
     dt = step_dt(diffusion, sigma)
     rate = speed / run_length
     gate = (centre - WIDTH / 2, centre + WIDTH / 2)
     exit_rule, other_rule = RULES[rule]
-    positions = rng.uniform((WALL_X + radius, Y_MIN + radius), (X_MAX - radius, Y_MAX - radius), size=(particles, 2))
+
+    def starts(number):
+        if start is None:
+            return rng.uniform((WALL_X + radius, Y_MIN + radius), (X_MAX - radius, Y_MAX - radius), size=(number, 2))
+        return np.tile(np.array(start, dtype=float), (number, 1))
+
+    positions = starts(particles)
     heading = random_headings(particles, rng)
     times = []
     i = 0
@@ -122,6 +132,9 @@ def escape_times(rule, run_length, speed, radius, centre, tumble, sigma, particl
         if not inside.all():
             times.extend([i * dt] * np.count_nonzero(~inside))
             positions, heading = positions[inside], heading[inside]
+        if resetting:
+            again = np.flatnonzero(rng.random(len(positions)) < -np.expm1(-resetting * dt))
+            positions[again], heading[again] = starts(len(again)), random_headings(len(again), rng)
     return np.array(times + [np.inf] * len(positions))
 
 

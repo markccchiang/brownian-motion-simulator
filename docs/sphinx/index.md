@@ -47,6 +47,7 @@ imperfect_walls
 circling_swimmers
 sorting_swimmers
 crowded_swimmers
+resetting
 :::
 
 :::{toctree}

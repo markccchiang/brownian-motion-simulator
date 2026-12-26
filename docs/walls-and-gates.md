@@ -20,6 +20,8 @@ the error.
 
 ![First passage](../results/first_passage.png)
 
+The mean time to reach `x = 0` is infinite. [Stochastic resetting](active-motion.md#stochastic-resetting) makes it finite.
+
 Reading: Redner, *A Guide to First-Passage Processes*; Risken, *The Fokker-Planck
 Equation*.
 

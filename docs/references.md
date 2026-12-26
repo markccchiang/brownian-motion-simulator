@@ -34,6 +34,10 @@ opened, so chapter and equation numbers are left out.
   [*Annals of Probability* 35, 2021 (2007)](https://doi.org/10.1214/009117906000001213),
   [arXiv:math/0601657](https://arxiv.org/abs/math/0601657):
   [from box to circle](active-motion.md#from-box-to-circle)
+- **M. R. Evans and S. N. Majumdar**, "Diffusion with Stochastic Resetting",
+  [*Physical Review Letters* 106, 160601 (2011)](https://doi.org/10.1103/PhysRevLett.106.160601),
+  [arXiv:1102.2704](https://arxiv.org/abs/1102.2704). Read in part:
+  [stochastic resetting](active-motion.md#stochastic-resetting)
 - **P. S. Hagan, C. R. Doering and C. D. Levermore**, "Mean Exit Times for Particles Driven by
   Weakly Colored Noise",
   [*SIAM Journal on Applied Mathematics* 49, 1480 (1989)](https://doi.org/10.1137/0149090). Only
@@ -41,6 +45,14 @@ opened, so chapter and equation numbers are left out.
 - **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after
   Kramers", [*Reviews of Modern Physics* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251):
   [double well](forces.md#double-well)
+- **A. Pal and S. Reuveni**, "First Passage under Restart",
+  [*Physical Review Letters* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603),
+  [arXiv:1607.06048](https://arxiv.org/abs/1607.06048). Read in part:
+  [stochastic resetting](active-motion.md#stochastic-resetting)
+- **S. Reuveni**, "Optimal Stochastic Restart Renders Fluctuations in First Passage Times Universal",
+  [*Physical Review Letters* 116, 170601 (2016)](https://doi.org/10.1103/PhysRevLett.116.170601),
+  [arXiv:1512.01600](https://arxiv.org/abs/1512.01600). Only a summary was read:
+  [stochastic resetting](active-motion.md#stochastic-resetting)
 - **J.-F. Rupprecht, O. Bénichou, D. S. Grebenkov and R. Voituriez**, "Exit Time Distribution
   in Spherically Symmetric Two-Dimensional Domains",
   [*Journal of Statistical Physics* 158, 192 (2015)](https://doi.org/10.1007/s10955-014-1116-6),
@@ -57,6 +69,10 @@ opened, so chapter and equation numbers are left out.
 - **Z. Schuss, A. Singer and D. Holcman**, "The narrow escape problem for diffusion in
   cellular microdomains", [*PNAS* 104, 16098 (2007)](https://doi.org/10.1073/pnas.0706599104):
   [gate width](walls-and-gates.md#gate-width)
+- **O. Tal-Friedman, A. Pal, A. Sekhon, S. Reuveni and Y. Roichman**, "Experimental Realization of Diffusion with
+  Stochastic Resetting", [*Journal of Physical Chemistry Letters* 11, 7350 (2020)](https://doi.org/10.1021/acs.jpclett.0c02122),
+  [arXiv:2003.03096](https://arxiv.org/abs/2003.03096). Only a summary was read:
+  [stochastic resetting](active-motion.md#stochastic-resetting)
 
 ## Self-propelled particles
 
@@ -139,6 +155,9 @@ says how these relate to the studies here:
   [*Soft Matter* 10, 6477 (2014)](https://doi.org/10.1039/C4SM00927D),
   [arXiv:1403.0697](https://arxiv.org/abs/1403.0697). Read in part:
   [crowded swimmers](active-motion.md#crowded-swimmers)
+- **Zhang, Li, Marchesoni, Misko and Ghosh**, "Narrow Pore Crossing of Active Particles under Stochastic Resetting",
+  [*Entropy* 25, 271 (2023)](https://doi.org/10.3390/e25020271). Only the abstract was read:
+  [stochastic resetting](active-motion.md#stochastic-resetting)
 
 ---
 
