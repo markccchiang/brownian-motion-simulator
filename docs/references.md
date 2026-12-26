@@ -66,10 +66,22 @@ opened, so chapter and equation numbers are left out.
 - **N. Leibovich and E. Barkai**, "Everlasting effect of initial conditions on single-file diffusion",
   [*Physical Review E* 88, 032107 (2013)](https://doi.org/10.1103/PhysRevE.88.032107). Not read:
   [single-file diffusion](free-motion.md#single-file-diffusion)
+- **S. Lee and D. G. Grier**, "Giant Colloidal Diffusivity on Corrugated Optical Vortices",
+  [*Physical Review Letters* 96, 190601 (2006)](https://doi.org/10.1103/PhysRevLett.96.190601),
+  [arXiv:cond-mat/0603558](https://arxiv.org/abs/cond-mat/0603558). Only a summary was read:
+  [tilted washboard](forces.md#tilted-washboard)
+- **S. Lifson and J. L. Jackson**, "On the Self-Diffusion of Ions in a Polyelectrolyte Solution",
+  [*Journal of Chemical Physics* 36, 2410 (1962)](https://doi.org/10.1063/1.1732899). Not read:
+  [tilted washboard](forces.md#tilted-washboard)
 - **A. Pal and S. Reuveni**, "First Passage under Restart",
   [*Physical Review Letters* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603),
   [arXiv:1607.06048](https://arxiv.org/abs/1607.06048). Read in part:
   [stochastic resetting](active-motion.md#stochastic-resetting)
+- **P. Reimann, C. Van den Broeck, H. Linke, P. Hänggi, J. M. Rubi and A. Pérez-Madrid**, "Giant Acceleration of Free Diffusion by
+  Use of Tilted Periodic Potentials", [*Physical Review Letters* 87, 010602 (2001)](https://doi.org/10.1103/PhysRevLett.87.010602), and "Diffusion in tilted periodic potentials:
+  Enhancement, universality, and scaling", [*Physical Review E* 65, 031104 (2002)](https://doi.org/10.1103/PhysRevE.65.031104). Only the abstracts were read. The formula
+  was checked in known limits and by simulation:
+  [tilted washboard](forces.md#tilted-washboard)
 - **S. Reuveni**, "Optimal Stochastic Restart Renders Fluctuations in First Passage Times Universal",
   [*Physical Review Letters* 116, 170601 (2016)](https://doi.org/10.1103/PhysRevLett.116.170601),
   [arXiv:1512.01600](https://arxiv.org/abs/1512.01600). Only a summary was read:

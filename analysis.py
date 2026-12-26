@@ -282,6 +282,24 @@ def free_energy_estimate(work):
     return lowest - np.log(mean), error / mean
 
 
+def washboard_motion(height, tilt, period, diffusion, points=2000):
+    """Drift speed and long-time diffusion constant in the potential height * cos(2 pi x / period) - tilt * x, in units of kT.
+
+    These are the exact formulas of Reimann and others (2001), for any tilt except 0.
+    """
+    potential = height * np.cos(2 * np.pi * np.arange(points) / points)
+    step = period / points
+    # Weights that integrate exp(-tilt y) without error if the rest is constant over a step. The sum runs over
+    # one period of y, whose two ends have the same potential.
+    weight = np.exp(-tilt * step * np.arange(points)) * -np.expm1(-tilt * step) / tilt
+    x, y = np.arange(points)[:, None], np.arange(points)
+    before, after = (potential[(x + sign * y) % points] + potential[(x + sign * (y + 1)) % points] for sign in (-1, 1))
+    plus = np.exp(potential[:, None] - before / 2) @ weight
+    minus = np.exp(after / 2 - potential[:, None]) @ weight
+    speed = -np.expm1(-tilt * period) * diffusion / plus.mean()
+    return speed, diffusion * (plus**2 * minus).mean() / plus.mean() ** 3
+
+
 def double_well_potential(x, barrier, a):
     """Double-well potential in units of kT, zero at the minima -a and a."""
     return barrier * ((x / a) ** 2 - 1) ** 2

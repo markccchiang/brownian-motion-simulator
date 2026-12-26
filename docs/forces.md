@@ -117,6 +117,33 @@ The equality has no error from finite steps here, because the particle moves by 
 Reading: Jarzynski (1997, 2006); Crooks (1999); Mazonka and Jarzynski (1999) on the dragged trap; Gore, Ritort and Bustamante (2003) on errors; Liphardt and others (2002), an experiment. See the
 [references](references.md#work-and-free-energy).
 
+## Tilted washboard
+
+```sh
+uv run python -m cases.washboard     # uses most CPU cores for about a minute
+```
+
+Particles slide down a slope with bumps, `U(x) / kT = A cos(2 pi x / L) - f x`. `A` is half the height from bottom to top. Above the critical tilt `f = 2 pi A / L`, the
+slope has no dips. Bumps always slow the drift down. But near the critical tilt they make particles spread *faster* than free diffusion.
+
+![Tilted washboard](../results/washboard.png)
+
+The effective diffusion constant over `D`, against the exact formula of Reimann and others (2001):
+
+| `A` | Tilt / critical tilt | Simulation | Theory |
+| --- | --- | --- | --- |
+| 5 | 0.5 | 0.377 ± 0.006 | 0.369 |
+| 5 | 1 | 2.63 ± 0.05 | 2.69 |
+| 20 | 1 | 6.25 ± 0.12 | 6.38 |
+| 20 | 2 | 1.47 ± 0.04 | 1.50 |
+| 40 | 1 | 9.96 ± 0.20 | 9.98 |
+
+**Why.** Near the critical tilt the slope has almost flat places. Some particles wait there until a random kick carries them on, while others slide ahead. For high bumps the gain at the critical tilt grows as `A^(2/3)`.
+
+All 31 combinations of tilt and height agree with theory within 2.5 standard errors, for the drift and for the spreading.
+
+Reading: Reimann and others (2001, 2002); Lee and Grier (2006), an experiment. See the [references](references.md#diffusion-and-barrier-crossing).
+
 ---
 
 [Home](../README.md) | Previous: [Walls and gates](walls-and-gates.md) | Next: [Active motion](active-motion.md)

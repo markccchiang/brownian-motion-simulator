@@ -79,6 +79,14 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 **N. Leibovich and E. Barkai**, "Everlasting effect of initial conditions on single-file diffusion",
 [*Phys. Rev. E* 88, 032107 (2013)](https://doi.org/10.1103/PhysRevE.88.032107). Not read for this project.
 
+(ref-lee)=
+**S. Lee and D. G. Grier**, "Giant Colloidal Diffusivity on Corrugated Optical Vortices",
+[*Phys. Rev. Lett.* 96, 190601 (2006)](https://doi.org/10.1103/PhysRevLett.96.190601).
+
+(ref-lifson)=
+**S. Lifson and J. L. Jackson**, "On the Self-Diffusion of Ions in a Polyelectrolyte Solution",
+[*J. Chem. Phys.* 36, 2410 (1962)](https://doi.org/10.1063/1.1732899). Not read for this project.
+
 (ref-marshall)=
 **T. W. Marshall and E. J. Watson**, "A drop of ink falls from my pen... it comes to earth, I know not when",
 [*J. Phys. A* 18, 3531 (1985)](https://doi.org/10.1088/0305-4470/18/18/016).
@@ -86,6 +94,11 @@ boundary", [*J. Stat. Phys.* 25, 569 (1981)](https://doi.org/10.1007/BF01010804)
 (ref-pal)=
 **A. Pal and S. Reuveni**, "First Passage under Restart",
 [*Phys. Rev. Lett.* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603).
+
+(ref-reimann)=
+**P. Reimann and others**, "Giant Acceleration of Free Diffusion by Use of Tilted Periodic Potentials",
+[*Phys. Rev. Lett.* 87, 010602 (2001)](https://doi.org/10.1103/PhysRevLett.87.010602), and "Diffusion in tilted periodic potentials: Enhancement,
+universality, and scaling", [*Phys. Rev. E* 65, 031104 (2002)](https://doi.org/10.1103/PhysRevE.65.031104). Only the abstracts were read.
 
 (ref-reuveni)=
 **S. Reuveni**, "Optimal Stochastic Restart Renders Fluctuations in First Passage Times Universal",

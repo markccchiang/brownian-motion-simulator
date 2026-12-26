@@ -29,6 +29,7 @@ constant_drift
 harmonic_trap
 double_well
 jarzynski
+washboard
 :::
 
 :::{toctree}

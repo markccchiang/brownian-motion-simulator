@@ -158,6 +158,21 @@ def double_well_step(x, barrier, a, diffusion, dt, rng):
     return x - diffusion * slope * dt + rng.normal(scale=step_sigma(diffusion, dt), size=x.shape)
 
 
+def washboard_step(x, height, tilt, period, diffusion, dt, rng):
+    """Return positions after one step in the potential height * cos(2 pi x / period) - tilt * x, in units of kT.
+
+    The force is averaged over the start and a first guess of the end of the step, so errors fall with dt^2.
+    """
+    wave = 2 * np.pi / period
+
+    def drift(x):
+        return diffusion * (tilt + height * wave * np.sin(wave * x)) * dt
+
+    kick = rng.normal(scale=step_sigma(diffusion, dt), size=x.shape)
+    first = drift(x)
+    return x + (first + drift(x + first + kick)) / 2 + kick
+
+
 def swim(heading, speed, turning, dt, rng, circling=0.0):
     """Return the displacement from swimming for one step, and the new headings.
 
