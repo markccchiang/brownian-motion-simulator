@@ -6,7 +6,7 @@ Simulates Brownian motion and checks it against textbook results. It has two par
 
 - A **video** of particles spreading through a box split into two chambers by a wall
   with a small gate.
-- Seventeen **studies**, from free diffusion to self-propelled particles. Eleven
+- Nineteen **studies**, from free diffusion to self-propelled particles. Eleven
   of them are compared with theory.
 
 ![Double well](results/double_well.png)
