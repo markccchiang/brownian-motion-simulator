@@ -142,6 +142,13 @@ def trap_step(x, rate, dt, sigma, rng):
     return x - rate * x * dt + rng.normal(scale=sigma, size=x.shape)
 
 
+def exact_trap_step(x, centre, rate, duration, diffusion, rng):
+    """Return positions after any time in a harmonic trap that stays the same, without error from finite steps."""
+    decay = np.exp(-rate * duration)
+    spread = np.sqrt(-np.expm1(-2 * rate * duration) * diffusion / rate)
+    return centre + (x - centre) * decay + rng.normal(scale=spread, size=x.shape)
+
+
 def double_well_step(x, barrier, a, diffusion, dt, rng):
     """Return positions after one step in a double well with minima at -a and a.
 

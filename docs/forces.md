@@ -79,6 +79,44 @@ errors of 1%. Lower the value for more accuracy.
 
 Reading: Risken; Hänggi, Talkner and Borkovec on reaction-rate theory.
 
+## Jarzynski equality
+
+```sh
+uv run python -m cases.jarzynski
+```
+
+Moving a trap with a particle in it costs work `W`, a different amount each time. The faster the pull, the more is wasted. Yet the average
+
+```
+<exp(-W / kT)> = exp(-dF / kT)
+```
+
+is exact at any speed (Jarzynski, 1997). `dF` is the free-energy difference, the work of an infinitely slow pull. Two pulls are tested:
+
+- **Dragging** the trap sideways by 3, where `dF = 0`. The work is normally distributed, with a variance of `2 kT` times its mean.
+- **Stiffening** the trap by a factor of 4, where `dF = kT ln(4) / 2 = 0.6931 kT`.
+
+![Jarzynski equality](../results/jarzynski.png)
+
+A million pulls for each duration, with energies in `kT` and durations in relaxation times `gamma / k`:
+
+| Duration | Dragging: mean work | Theory | Estimate of `dF` (exact: 0) | Stiffening: mean work | Theory | Estimate of `dF` (exact: 0.6931) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.1 | 8.714 ± 0.004 | 8.707 | 0.06 ± 0.17 | 1.367 ± 0.002 | 1.369 | 0.6927 ± 0.0007 |
+| 1 | 6.622 ± 0.004 | 6.622 | 0.16 ± 0.07 | 0.9376 ± 0.0009 | 0.9360 | 0.6940 ± 0.0005 |
+| 10 | 1.618 ± 0.002 | 1.620 | -0.010 ± 0.005 | 0.7263 ± 0.0003 | 0.7260 | 0.6934 ± 0.0002 |
+| 30 | 0.578 ± 0.001 | 0.580 | -0.001 ± 0.002 | 0.7047 ± 0.0002 | 0.7046 | 0.6931 ± 0.0001 |
+
+**Where it fails in practice.** The average depends on rare pulls that cost little work. If much work is wasted, even many pulls miss them, and the estimate is too high. Dragging within one relaxation time
+wastes 6.6 kT, and 1000 pulls still give 0.62 ± 0.03 instead of 0. The errors listed for the fastest pulls can be too small for the same reason.
+
+**Crooks' theorem** goes further: the chance of the work `W`, divided by the chance of `-W` when the trap is loosened again, is `exp((W - dF) / kT)`. The simulation agrees over the whole range tested, from 0 to 5 kT.
+
+The equality has no error from finite steps here, because the particle moves by the exact solution between small jumps of the trap.
+
+Reading: Jarzynski (1997, 2006); Crooks (1999); Mazonka and Jarzynski (1999) on the dragged trap; Gore, Ritort and Bustamante (2003) on errors; Liphardt and others (2002), an experiment. See the
+[references](references.md#work-and-free-energy).
+
 ---
 
 [Home](../README.md) | Previous: [Walls and gates](walls-and-gates.md) | Next: [Active motion](active-motion.md)

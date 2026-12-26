@@ -88,6 +88,32 @@ Two-Dimensional Domains", [*J. Stat. Phys.* 158, 192 (2015)](https://doi.org/10.
 **A. Singer, Z. Schuss and D. Holcman**, "Narrow Escape, Part II: The Circular Disk",
 [*J. Stat. Phys.* 122, 465 (2006)](https://doi.org/10.1007/s10955-005-8027-5).
 
+## Work and free energy
+
+(ref-crooks)=
+**G. E. Crooks**, "Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences",
+[*Phys. Rev. E* 60, 2721 (1999)](https://doi.org/10.1103/PhysRevE.60.2721).
+
+(ref-gore)=
+**J. Gore, F. Ritort and C. Bustamante**, "Bias and error in estimates of equilibrium free-energy differences from nonequilibrium
+measurements", [*PNAS* 100, 12564 (2003)](https://doi.org/10.1073/pnas.1635159100). Only a summary was read.
+
+(ref-jarzynski)=
+**C. Jarzynski**, "Nonequilibrium Equality for Free Energy Differences",
+[*Phys. Rev. Lett.* 78, 2690 (1997)](https://doi.org/10.1103/PhysRevLett.78.2690).
+
+(ref-jarzynski-rare)=
+**C. Jarzynski**, "Rare events and the convergence of exponentially averaged work values",
+[*Phys. Rev. E* 73, 046105 (2006)](https://doi.org/10.1103/PhysRevE.73.046105). Only a summary was read.
+
+(ref-liphardt)=
+**J. Liphardt and others**, "Equilibrium Information from Nonequilibrium Measurements in an Experimental Test of Jarzynski's
+Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152). Not read for this project.
+
+(ref-mazonka)=
+**O. Mazonka and C. Jarzynski**, "Exactly solvable model illustrating far-from-equilibrium predictions",
+[arXiv:cond-mat/9912121 (1999)](https://arxiv.org/abs/cond-mat/9912121).
+
 ## Self-propelled particles
 
 (ref-ai)=

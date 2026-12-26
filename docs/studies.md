@@ -15,6 +15,7 @@ which explore questions without one.
 | [Constant drift](forces.md#constant-drift) | Falling particles settle to an exponential | `cases.constant_drift` |
 | [Harmonic trap](forces.md#harmonic-trap) | Spread settles to `kT / k` | `cases.harmonic_trap` |
 | [Double well](forces.md#double-well) | Time to cross a barrier, and Kramers' formula | `cases.double_well` |
+| [Jarzynski equality](forces.md#jarzynski-equality) | The free-energy difference from the work of fast pulls | `cases.jarzynski` |
 | [Self-propelled particles](active-motion.md#self-propelled-particles) | How swimming changes spreading and escape | `cases.self_propelled` |
 | [Best turning rate](active-motion.md#best-turning-rate) | Which turning rate gives the fastest escape, for two wall rules | `cases.turning_rate` |
 | [Wall sliding](active-motion.md#wall-sliding) | How walls trap swimmers and guide them to the gate | `cases.wall_sliding` |
@@ -43,7 +44,7 @@ uv run python -m cases.free_diffusion
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
 `cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers` and `cases.resetting` use several CPU cores and take up to about
-90 seconds. `cases.guided_checks` takes up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` up to five. The others take a few seconds.
+90 seconds. `cases.guided_checks` takes up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` up to five. `cases.jarzynski` takes about 40 seconds. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
 `--help` to see the rest.

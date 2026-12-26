@@ -223,6 +223,41 @@ def predicted_resetting_time(times, rate):
     return (1 - in_time) / (rate * in_time), error / (rate * in_time**2)
 
 
+def dragging_work(distance, duration, rate, diffusion):
+    """Mean work, in units of kT, to drag a harmonic trap at a steady speed. The variance is twice this (Mazonka and Jarzynski, 1999)."""
+    t = rate * duration
+    lag = 0.5 - t / 6 if t < 1e-4 else (t + np.expm1(-t)) / t**2
+    return rate * distance**2 / diffusion * lag
+
+
+def stiffening_work(ratio, duration, rate, points=20001):
+    """Mean work, in units of kT, to raise the stiffness of a harmonic trap steadily by this ratio.
+
+    The variance V of the position, over its first value, follows dV/ds = 2 rate duration (1 - K V), with
+    the stiffness K over its first value, and s from 0 to 1. The work is the integral of V dK / 2.
+    """
+    s, step = np.linspace(0, 1, points, retstep=True)
+    stiffness = 1 + (ratio - 1) * s
+    # Between points the stiffness is nearly constant, and the solution is known.
+    middle = (stiffness[1:] + stiffness[:-1]) / 2
+    decay = np.exp(-2 * rate * duration * middle * step)
+    variance = np.ones(points)
+    for i in range(points - 1):
+        variance[i + 1] = 1 / middle[i] + (variance[i] - 1 / middle[i]) * decay[i]
+    return (ratio - 1) / 2 * np.trapezoid(variance, s)
+
+
+def free_energy_estimate(work):
+    """Return the free-energy difference from work values by Jarzynski's equality, and its standard error, in units of kT.
+
+    The error is too small if the few lowest values dominate the average.
+    """
+    work = np.asarray(work, dtype=float)
+    lowest = work.min()
+    mean, error = mean_and_error(np.exp(lowest - work))
+    return lowest - np.log(mean), error / mean
+
+
 def double_well_potential(x, barrier, a):
     """Double-well potential in units of kT, zero at the minima -a and a."""
     return barrier * ((x / a) ** 2 - 1) ** 2

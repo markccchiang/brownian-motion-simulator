@@ -81,6 +81,26 @@ opened, so chapter and equation numbers are left out.
   [arXiv:2003.03096](https://arxiv.org/abs/2003.03096). Only a summary was read:
   [stochastic resetting](active-motion.md#stochastic-resetting)
 
+## Work and free energy
+
+All for the [Jarzynski equality](forces.md#jarzynski-equality):
+
+- **G. E. Crooks**, "Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences",
+  [*Physical Review E* 60, 2721 (1999)](https://doi.org/10.1103/PhysRevE.60.2721),
+  [arXiv:cond-mat/9901352](https://arxiv.org/abs/cond-mat/9901352). Read in part
+- **J. Gore, F. Ritort and C. Bustamante**, "Bias and error in estimates of equilibrium free-energy differences from nonequilibrium
+  measurements", [*PNAS* 100, 12564 (2003)](https://doi.org/10.1073/pnas.1635159100). Only a summary was read
+- **C. Jarzynski**, "Nonequilibrium Equality for Free Energy Differences",
+  [*Physical Review Letters* 78, 2690 (1997)](https://doi.org/10.1103/PhysRevLett.78.2690),
+  [arXiv:cond-mat/9610209](https://arxiv.org/abs/cond-mat/9610209). Read in part
+- **C. Jarzynski**, "Rare events and the convergence of exponentially averaged work values",
+  [*Physical Review E* 73, 046105 (2006)](https://doi.org/10.1103/PhysRevE.73.046105),
+  [arXiv:cond-mat/0603185](https://arxiv.org/abs/cond-mat/0603185). Only a summary was read
+- **J. Liphardt, S. Dumont, S. B. Smith, I. Tinoco and C. Bustamante**, "Equilibrium Information from Nonequilibrium Measurements in an
+  Experimental Test of Jarzynski's Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152). Not read
+- **O. Mazonka and C. Jarzynski**, "Exactly solvable model illustrating far-from-equilibrium predictions",
+  [arXiv:cond-mat/9912121](https://arxiv.org/abs/cond-mat/9912121) (1999). Read in part
+
 ## Self-propelled particles
 
 Reviews:
