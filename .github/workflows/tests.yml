@@ -13,11 +13,12 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.12", "3.13"]
+        part: [0, 1]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv sync --locked
-      # Four test files at a time, largest first. This fails if any of them fails.
-      - run: ls -S tests/test_*.py | xargs -n1 -P4 uv run --locked pytest -q
+      # Each of the two parts runs every second test file, four at a time, largest first. This fails if any of them fails.
+      - run: ls -S tests/test_*.py | awk 'NR % 2 == ${{ matrix.part }}' | xargs -n1 -P4 uv run --locked pytest -q
