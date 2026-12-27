@@ -179,6 +179,19 @@ All for [entropy and information](forces.md#entropy-and-information):
   [*Nature Physics* 6, 988 (2010)](https://doi.org/10.1038/nphys1821),
   [arXiv:1009.5287](https://arxiv.org/abs/1009.5287). Only a summary was read
 
+All for [what sorting costs](active-motion.md#what-sorting-costs):
+
+- **S. Chattopadhyay, R. Moldovan, C. Yeung and X. L. Wu**, "Swimming efficiency of bacterium *Escherichia coli*",
+  [*PNAS* 103, 13712 (2006)](https://doi.org/10.1073/pnas.0602043103). Only the abstract was read
+- **C. Sandford, D. Seeto and A. Y. Grosberg**, "Active sorting of particles as an illustration of the Gibbs mixing paradox",
+  [arXiv:1705.05537](https://arxiv.org/abs/1705.05537) (2018). Read in part
+- **S. Shankar and M. C. Marchetti**, "Hidden entropy production and work fluctuations in an ideal active gas",
+  [*Physical Review E* 98, 020604 (2018)](https://doi.org/10.1103/PhysRevE.98.020604),
+  [arXiv:1804.03099](https://arxiv.org/abs/1804.03099). Read in part
+- **G. Szamel**, "Stochastic thermodynamics for self-propelled particles",
+  [*Physical Review E* 100, 050603 (2019)](https://doi.org/10.1103/PhysRevE.100.050603),
+  [arXiv:1909.11684](https://arxiv.org/abs/1909.11684). Read in part
+
 ## Self-propelled particles
 
 Reviews:

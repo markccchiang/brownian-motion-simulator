@@ -233,6 +233,10 @@ Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152)
 **M. Brun-Cosme-Bruny and others**, "Extreme congestion of microswimmers at a bottleneck constriction",
 [arXiv:1911.10681 (2019)](https://arxiv.org/abs/1911.10681).
 
+(ref-chattopadhyay)=
+**S. Chattopadhyay, R. Moldovan, C. Yeung and X. L. Wu**, "Swimming efficiency of bacterium *Escherichia coli*",
+[*PNAS* 103, 13712 (2006)](https://doi.org/10.1073/pnas.0602043103). Only the abstract was read.
+
 (ref-clogging)=
 **L. Caprini and others**, "Activity-controlled clogging and unclogging of microchannels",
 [*Phys. Rev. Research* 2, 043359 (2020)](https://doi.org/10.1103/PhysRevResearch.2.043359).
@@ -285,6 +289,15 @@ patterned arrays", [*Phys. Rev. E* 88, 042306 (2013)](https://doi.org/10.1103/Ph
 **P. Romanczuk and others**, "Active Brownian particles",
 [*Eur. Phys. J. Special Topics* 202, 1 (2012)](https://doi.org/10.1140/epjst/e2012-01529-y).
 
+(ref-sandford)=
+**C. Sandford, D. Seeto and A. Y. Grosberg**, "Active sorting of particles as an illustration of the Gibbs mixing paradox",
+[arXiv:1705.05537](https://arxiv.org/abs/1705.05537) (2018). Read in part.
+
+(ref-shankar)=
+**S. Shankar and M. C. Marchetti**, "Hidden entropy production and work fluctuations in an ideal active gas",
+[*Phys. Rev. E* 98, 020604 (2018)](https://doi.org/10.1103/PhysRevE.98.020604),
+[arXiv:1804.03099](https://arxiv.org/abs/1804.03099). Read in part.
+
 (ref-simma)=
 **B. Simma and others**, "Geometry-induced orientational trapping dictates escape of active rods in corrugated channels",
 [*APS Open Science* 1, 000252 (2026)](https://doi.org/10.1103/myz6-pmy4).
@@ -292,6 +305,11 @@ patterned arrays", [*Phys. Rev. E* 88, 042306 (2013)](https://doi.org/10.1103/Ph
 (ref-souzy)=
 **M. Souzy and others**, "Microbial narrow-escape is facilitated by wall interactions",
 [*Phys. Rev. Research* 4, L022029 (2022)](https://doi.org/10.1103/PhysRevResearch.4.L022029).
+
+(ref-szamel)=
+**G. Szamel**, "Stochastic thermodynamics for self-propelled particles",
+[*Phys. Rev. E* 100, 050603 (2019)](https://doi.org/10.1103/PhysRevE.100.050603),
+[arXiv:1909.11684](https://arxiv.org/abs/1909.11684). Read in part.
 
 (ref-teixeira)=
 **E. F. Teixeira and others**, "Collective self-sorting on a chip",

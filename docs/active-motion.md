@@ -967,6 +967,65 @@ Two boxes with two exits each. Swimmers are taken away once they are through, as
 **How exact this is.** With half the step and another seed, the purities with two boxes changed by up to 0.3 points, and times were up to 8% shorter. In the closed device the purity changed by up to 0.3 points with push, and by up to 3 with the guided rule. With run lengths of 10 and 100, two boxes with plain holes gave 96.6 to 99.7%, and the closed device with push 97.9% and 99.5%.
 Why push corrects mistakes is not worked out here, only measured. Whether plain holes also work in a [crowd](#sorting-in-a-crowd), which presses swimmers through them, was not tested.
 
+## What sorting costs
+
+```sh
+uv run python -m cases.sorting_cost     # uses most CPU cores for about two minutes
+```
+
+Sorting lowers an [entropy](forces.md#entropy-and-information), and that cannot be free. In an even mixture, the kind of a swimmer is one unknown bit. If a share `k` of each kind ends up in its own box and `o` in the box of the other kind, sorting has told us
+
+```
+bits per swimmer = (k + o) (1 - H),     H = -P log2(P) - (1 - P) log2(1 - P),     P = k / (k + o)
+```
+
+`P` is the purity. Swimmers that are taken out stay mixed and count as 0. The least work for this is `kT ln 2 = 0.69 kT` per bit.
+
+**What the swimmers spend.** The force that drives a swimmer through the fluid does the work `v / D` times the distance moved along its heading, in units of `kT`. That is 16 per unit of length here. Pushing against a wall without moving
+costs nothing. The torque that makes it swim in circles of radius `a` spends another `L / a^2` per unit of length, with the run length `L`.
+
+![What sorting costs](../results/sorting_cost.png)
+
+One-way doors, a run length of 25, and all work in `kT` per swimmer, also for those that are taken out:
+
+| Rule, height of the exits, radius of the circle | Boxes | Bits | Swimming | Turning | Work per bit | Times the least |
+| --- | --- | --- | --- | --- | --- | --- |
+| Guided, in the corners, 1 | 1 | 0.55 | 292 | 491 | 1420 ± 40 | 2100 |
+| | 2 | 0.86 | 477 | 805 | 1500 ± 20 | 2200 |
+| | 3 | 0.87 | 623 | 1056 | 1940 ± 20 | 2800 |
+| Guided, 1, 1 | 2 | 0.69 | 330 | 595 | 1340 ± 20 | 1900 |
+| Push, 1, 2.5 | 1 | 0.34 | 103 | 47 | 440 ± 20 | 630 |
+| | 2 | 0.60 | 264 | 116 | 640 ± 10 | 920 |
+| | 3 | 0.62 | 393 | 171 | 920 ± 10 | 1300 |
+
+- **Sorting costs hundreds to thousands of times the least possible.** Of 73 settings, the cheapest takes 470 times as much. Nearly all the work goes into swimming about, not into sorting.
+- **Push is the cheapest device here,** at less than half the work per bit of the guided rule. Its swimmers spend much of their time pressed against walls, which costs nothing, and their wider circles need less work.
+  But it sorts fewer of them.
+- **A third box hardly pays.** It adds 0.01 to 0.05 bits, and a third to a half more work.
+- **Plain holes cost more work.** With two boxes, the work per bit is 11 to 15% higher than with one-way doors.
+- **A medium run length is cheapest:** 5 to 10 with the guided rule, and 25 with push. With short runs, sorting is poor. With long runs, it takes a strong torque to turn steadily.
+- **Slow swimmers sort more cheaply, up to a point.** The work per bit is lowest at about 1/4 of the usual speed. Below that, diffusion blurs the sorting.
+- **Good sorting costs more per bit.** The cheapest of the 30 settings for each rule with two boxes, one-way doors, run lengths from 2.5 to 100 and speeds from 1/8 to 4 times the usual one:
+
+| At least | Guided, exits in the corners | Push |
+| --- | --- | --- |
+| 0.5 bits | 450 | 640 |
+| 0.7 bits | 670 | 1130 |
+| 0.8 bits | 1000 | 1660 |
+
+So with one-way doors, the guided rule is the cheaper one if good sorting is wanted and the run length and speed can be chosen. With plain holes, push does about as well: 0.73 bits for 710 per bit, at the usual speed. Other speeds were not tried with plain holes.
+
+**A closed device goes on paying.** With push and plain holes, the [device that sorts itself](#sorting-with-leaky-doors) holds 0.8 bits per swimmer after about 1000 kT. It then holds no more, but spends another 13 kT for each unit of length. It is
+like a refrigerator that has to keep running. Behind one-way doors, the sorted swimmers would stay sorted without any work.
+
+**How exact this is.** With half the step and another seed, the work per bit was up to 13% lower in the 18 settings tested, and the bits changed by up to 0.05. For push walls, the work agrees with an exact relation between the work and the places and headings of the swimmers.
+
+**What is counted.** How to define the entropy that swimmers make is debated. Here a heading stays the same if time runs backwards, as Shankar and Marchetti (2018) suggest for bacteria and active colloids. If headings are reversed as well, a
+free swimmer makes no entropy at all in this model. The work here is that of the force and the torque alone. Real swimmers need far more: for *E. coli*, only about 2% of the power of its motors drives it forward (Chattopadhyay and others, 2006). The walls that turn swimmers
+are assumed to do so for free.
+
+Not found in a short search: this cost for circling swimmers. Sandford, Seeto and Grosberg (2018) worked out the cost of sorting by devices that make mistakes.
+
 ## Stochastic resetting
 
 ```sh
@@ -1075,6 +1134,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Two boxes with exits in the corners still sort cleanly by turning direction in a crowd | Not found in a short search. Known are sorters for other kinds: Teixeira and others (2026) sort fast rollers from slow ones in curved channels, where the crowd itself does the sorting. Kant and others (2025) sort grains that turn left from those that turn right, even single ones |
 | Sorting by turning direction survives moderate differences in circle size, and wide circles spoil it most | Not found in a short search. Mijalkov and Volpe (2013) sort swimmers by how fast they turn |
 | Boxes joined by plain holes sort by turning direction as well as with one-way doors. With push walls, a closed device keeps itself sorted | Not found in a short search. One-way barriers that leak are known: Galajda and others (2007) |
+| Sorting by turning direction costs hundreds to thousands of times the least possible work | Not found in a short search. The least work, `kT ln 2` per bit, is textbook knowledge. Sandford and others (2018) studied the cost of sorting by devices that make mistakes |
 | In a crowd, guided swimmers lose their time in the queue before the exit wall, not at the exit | Not found in a short search. That swimmers crowd at walls is known: Yang and others (2014) |
 | Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
 | Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |

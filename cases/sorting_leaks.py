@@ -5,7 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from analysis import mean_and_error, write_csv
+from analysis import mean_and_error, swimming_work, write_csv
 from cases.common import AQUA, BLUE, INK, ORANGE, make_parser, plt, positive, save_figure
 from cases.guided_checks import RULES, WIDTH, disk_step, turn_from
 from cases.self_propelled import random_headings
@@ -23,7 +23,7 @@ CLOSED_PARTS = 2
 RECORDS = 40
 
 
-def leaky_rows(rule, centre, circle, leak, boxes, run_length, sigma, particles, diffusion, seed, closed=None):
+def leaky_rows(rule, centre, circle, leak, boxes, run_length, sigma, particles, diffusion, seed, closed=None, cost=False):
     """Follow clockwise swimmers through boxes with two exits, joined by doors that leak.
 
     Each exit of the first box, at the heights centre and -centre, leads to its own row of boxes. A swimmer comes out at the
@@ -33,7 +33,8 @@ def leaky_rows(rule, centre, circle, leak, boxes, run_length, sigma, particles, 
     Returns for each swimmer the row that it entered first and the row at whose end it came out (1 upper, -1 lower, 0 if it was
     taken out), and speed times the time. With closed, the last boxes have no exits, so that swimmers collect there and can only
     leak back. Then the run stops once each has swum this distance, and it returns the rows of those
-    in the last boxes, 0 for the others, at RECORDS equal intervals.
+    in the last boxes, 0 for the others, at RECORDS equal intervals. With cost, it also returns the work of each swimmer's
+    swimming force in units of kT: in all, or up to each of the intervals.
     """
     rng = np.random.default_rng(seed)
     dt = step_dt(diffusion, sigma)
@@ -44,12 +45,13 @@ def leaky_rows(rule, centre, circle, leak, boxes, run_length, sigma, particles, 
     positions = rng.uniform((WALL_X, Y_MIN), (X_MAX, Y_MAX), size=(particles, 2))
     heading = random_headings(particles, rng)
     steps = round(closed / (SPEED * dt)) if closed else np.inf
-    collected = []
+    collected, worked = [], []
+    work = np.zeros(particles)
     i = 0
     while len(left) and i < steps:
         i += 1
-        move, heading = swim(heading, SPEED, SPEED / run_length, dt, rng, -SPEED / circle)
-        move += rng.normal(scale=sigma, size=positions.shape)
+        swum, heading = swim(heading, SPEED, SPEED / run_length, dt, rng, -SPEED / circle)
+        move = swum + rng.normal(scale=sigma, size=positions.shape)
         over = positions[:, 0] + move[:, 0] - X_MAX
         # Height at which the path meets the right wall.
         height = positions[:, 1] + move[:, 1] * (1 - over / np.where(over > 0, move[:, 0], 1.0))
@@ -59,7 +61,11 @@ def leaky_rows(rule, centre, circle, leak, boxes, run_length, sigma, particles, 
         mirror[positions[:, 1] < 0, 1] = -1
         bottom = np.where(closed and stage == boxes - 1, np.inf, centre - WIDTH / 2)
         moved = disk_step(positions * mirror, move * mirror, 0.0, (bottom, centre + WIDTH / 2))
+        before = positions
         positions, exit_wall, others = (part * mirror for part in moved)
+        if cost:
+            # Those that go back through a door were not stopped by the wall.
+            work[left] += swimming_work(np.where((back & [[True], [False]]).T, move, positions - before), swum, dt, diffusion)
         others[back, 0] = 0
         positions[back, 0] = WALL_X + over[back]
         heading = turn_from(heading, exit_wall, exit_rule)
@@ -81,7 +87,10 @@ def leaky_rows(rule, centre, circle, leak, boxes, run_length, sigma, particles, 
             positions, heading, left, stage, row = (part[~done] for part in (positions, heading, left, stage, row))
         if closed and i * RECORDS // steps > (i - 1) * RECORDS // steps:
             collected.append(np.where(stage == boxes - 1, row, 0))
-    return np.array(collected) if closed else (first, end, times)
+            worked.append(work.copy())
+    if closed:
+        return (np.array(collected), np.array(worked)) if cost else np.array(collected)
+    return (first, end, times, work) if cost else (first, end, times)
 
 
 def own_side(rule):

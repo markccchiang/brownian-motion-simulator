@@ -353,6 +353,33 @@ def sampled_entropy(values, edges):
     return mean + (len(counts) - 1) / (2 * counts.sum()), error
 
 
+def swimming_work(displacement, swum, dt, diffusion):
+    """Work of the swimming force in one step, in units of kT, from the displacement and the part of it that swimming alone would give.
+
+    The force is the speed divided by D, along the heading. Pushing against a wall that does not give way costs no work.
+    """
+    return (displacement * swum).sum(axis=1) / (diffusion * dt)
+
+
+def turning_work(distance, run_length, circle):
+    """Mean work, in units of kT, of the torque that keeps a swimmer turning over this distance, for a speed / rotational diffusion of run_length."""
+    return distance * run_length / circle**2
+
+
+def sorted_bits(kept, other):
+    """Bits per swimmer learned about its kind, for an even mixture, from where it ends up.
+
+    kept and other are the shares of each kind in its own box and in the box of the other kind. The rest is mixed evenly.
+    """
+    kept, other = np.asarray(kept, dtype=float), np.asarray(other, dtype=float)
+    found = kept + other
+    bits = found
+    for share in (kept, other):
+        with np.errstate(divide="ignore", invalid="ignore"):
+            bits = bits + np.where(share > 0, share * np.log2(share / found), 0.0)
+    return bits
+
+
 def transport_cost(start, end, x):
     """Return the mean square distance of the shortest way to turn one density into another, both given at evenly spaced x.
 

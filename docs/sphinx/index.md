@@ -60,6 +60,7 @@ crowd_delays
 sorting_crowd
 sorting_sizes
 sorting_leaks
+sorting_cost
 resetting
 resetting_returns
 :::
