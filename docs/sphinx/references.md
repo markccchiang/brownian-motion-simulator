@@ -210,6 +210,10 @@ Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152)
 **P. Galajda, J. Keymer, P. Chaikin and R. Austin**, "A Wall of Funnels Concentrates Swimming Bacteria",
 [*J. Bacteriol.* 189, 8704 (2007)](https://doi.org/10.1128/JB.01033-07). Only a summary was read.
 
+(ref-hulme)=
+**S. E. Hulme and others**, "Using ratchets and sorters to fractionate motile cells of *Escherichia coli* by length",
+[*Lab Chip* 8, 1888 (2008)](https://doi.org/10.1039/B809892A). Only a summary was read.
+
 (ref-iyaniwura)=
 **S. A. Iyaniwura, M. Qiu and Z. Peng**, "Mean first passage time of chiral active Brownian particles",
 [*Soft Matter* 22, 4489 (2026)](https://doi.org/10.1039/D6SM00448B).

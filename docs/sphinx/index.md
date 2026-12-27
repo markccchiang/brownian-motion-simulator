@@ -51,6 +51,7 @@ box_to_circle
 imperfect_walls
 circling_swimmers
 sorting_swimmers
+sorting_chain
 crowded_swimmers
 crowd_causes
 guide_length

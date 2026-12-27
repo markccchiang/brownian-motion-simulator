@@ -2,7 +2,7 @@
 
 # Studies
 
-Each study compares the simulation with a textbook formula, except thirteen of the last eighteen,
+Each study compares the simulation with a textbook formula, except fourteen of the last nineteen,
 which explore questions without one.
 
 | Study | What it shows | Script |
@@ -32,6 +32,7 @@ which explore questions without one.
 | [Imperfect walls](active-motion.md#imperfect-walls) | How much of the gain survives when walls hold or turn away swimmers only some of the time | `cases.imperfect_walls` |
 | [Circling swimmers](active-motion.md#circling-swimmers) | How swimmers that turn steadily find the exit, against published results, and how much of the gain is left | `cases.circling_swimmers` |
 | [Sorting by turning direction](active-motion.md#sorting-by-turning-direction) | How an exit off centre separates swimmers that turn left from those that turn right | `cases.sorting_swimmers` |
+| [Better sorting](active-motion.md#better-sorting) | How cleanly several boxes in a row, or two exits, sort them | `cases.sorting_chain` |
 | [Crowded swimmers](active-motion.md#crowded-swimmers) | How much of the gain is left when swimmers block each other | `cases.crowded_swimmers` |
 | [Why crowds help](active-motion.md#why-crowds-help) | Why swimmers leave faster in a crowd, by switching off its effects one by one | `cases.crowd_causes` |
 | [How long the guiding wall must be](active-motion.md#how-long-the-guiding-wall-must-be) | Why the guiding wall has to reach the corners, and one-way ridges that make it better | `cases.guide_length` |
@@ -49,7 +50,7 @@ uv run python -m cases.free_diffusion
 
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
-`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers`, `cases.guide_length`, `cases.resetting`, `cases.resetting_returns`, `cases.single_file`, `cases.washboard` and `cases.kramers_turnover` use several CPU cores and take up to about
+`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers`, `cases.sorting_chain`, `cases.guide_length`, `cases.resetting`, `cases.resetting_returns`, `cases.single_file`, `cases.washboard` and `cases.kramers_turnover` use several CPU cores and take up to about
 90 seconds. `cases.guided_checks` takes up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` up to five. `cases.crowd_delays` takes about two minutes and `cases.jarzynski` about 40 seconds. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add

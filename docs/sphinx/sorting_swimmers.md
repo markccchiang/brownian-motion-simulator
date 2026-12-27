@@ -83,7 +83,7 @@ Exit at $c=1$, unless stated otherwise. The run length is 25 for all.
 - **A plain box can sort**, and its walls decide which kind leaves first.
 - **The guided rule sorts best for small circles**, and better the closer the exit is to the corner.
 - **Sorting is far from clean.** Mean times that differ sixfold give 78% outside, because slower swimmers that start near the exit leave early.
-  What stays inside gets purer with time.
+  What stays inside gets purer with time. [](sorting_chain.md) does much better.
 
 Half the step and another seed changed the times by up to 16%, the ratios by up to 14%, $P_\text{out}$ by up to 4 points and $P_\text{in}$ by up to 8. Run lengths of
 10 and 100 gave the same pattern.

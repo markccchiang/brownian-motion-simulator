@@ -654,7 +654,51 @@ Moving the exit into the corner gives a ratio of 18, and 88% outside.
 
 Half the step and another seed changed the times by up to 16%, the ratios by up to 14%, the shares outside by up to 4 points and
 those inside by up to 8. Run lengths of 10 and 100 gave the same pattern. A longer run length mostly
-sorts better. Swimmers don't affect each other here.
+sorts better. Swimmers don't affect each other here. The [next study](#better-sorting) sorts much more cleanly, with several boxes in a row or two exits.
+
+## Better sorting
+
+```sh
+uv run python -m cases.sorting_chain     # uses most CPU cores for about 25 seconds
+```
+
+One box sorts swimmers only roughly. Here are two ways to do better. In both, a swimmer that leaves goes on into another box of the same kind, through a door in the wall opposite the next exit, and cannot
+come back. The run length is 25, and the mixture starts with equal numbers.
+
+![Better sorting](../results/sorting_chain.png)
+
+**Several boxes in a row.** The share of the right kind among those through all boxes, once half of the faster kind is through:
+
+| Rule, height of the exit, radius of the circle | 1 box | 2 boxes | 3 boxes | 4 boxes |
+| --- | --- | --- | --- | --- |
+| Push, 1, 2.5 | 65.3% | 80.6% | 89.1% | 94.0% |
+| Guided, 1, 1 | 76.1% | 97.4% | 99.8% | above 99.9% |
+| Guided, in the corner, 1 | 88.5% | 99.7% | above 99.9% | above 99.9% |
+
+- **Two boxes turn rough sorting into clean sorting.** If one waits until 90% of the faster kind is through, two boxes still give 92.2% and 98.6% with the guided rule.
+- **It costs time, not swimmers.** With the exit at 1, the second box makes it take 1.5 to 1.8 times as long.
+- **Where swimmers enter helps.** In the first box, some of the slower kind start next to the exit and leave at once. In the next box, all start on the far side. If they were spread evenly again before
+  each box, two boxes would give 91.8% instead of 97.4%.
+- **It needs the right moment.** The slower kind gets out in the end too, so someone has to stop in time.
+
+**Two exits.** With the guided rule, the two kinds gather in opposite corners of the exit wall. So give each its own exit there. Each exit then leads to its own row of boxes. "Kept" is the share of a kind that always took its
+own exit:
+
+| Rule, height of the exits, radius of the circle | Pure, 1 box | Pure, 2 boxes | Pure, 3 boxes | Kept, 2 boxes |
+| --- | --- | --- | --- | --- |
+| Guided, in the corners, 1 | 90.2% | 99.4% | above 99.9% | 88% |
+| Guided, 1, 1 | 81.3% | 98.6% | 99.9% | 77% |
+| Push, 1, 2.5 | 82.5% | 97.2% | 99.7% | 72% |
+| Lines up, 1, 2.5 | 71.5% | 85.2% | 93.1% | 50% |
+| Bounce, in the corners, 1 | 55.5% | 68.3% | 79.7% | 38% |
+
+- **No timing is needed.** All swimmers leave, and the exit tells them apart. Such a sorter could run all the time.
+- **It works for many circles.** With the guided rule and exits in the corners, two boxes give above 98% for radii from 0.25 to 1.5. It gets worse for larger circles: 94% at 2 and 79% at 4, the height of the box.
+- **Most wrong turns happen in the first box,** where 10% take the wrong exit. In the second box, 2% of those that went right do so.
+
+**How exact this is.** With half the step and another seed, the purities with the guided rule changed by less than 2 points and the others by up to 3, and times were up to 9% shorter. A run length of 10 or 100 gives the same pattern: two boxes
+with two exits in the corners then give 99.1% and 99.7% for a radius of 1.
+Doors that let swimmers through only one way are assumed. Rows of funnels do something like it for bacteria (Galajda and others, 2007). Swimmers don't affect each other, and all circles have the same size.
 
 ## Crowded swimmers
 
@@ -907,6 +951,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Circling removes most of the guided rule's gain in a box | Not found in this search |
 | Circling swimmers can be sorted by the direction they turn | Known, with other means: a ring of tilted obstacles (Mijalkov and Volpe, 2013), rows of obstacles (Reichhardt and Olson Reichhardt, 2013; Ai and others, 2015) |
 | An exit off centre in a plain box sorts them, and the wall rule decides which kind leaves first | Not found in this search |
+| Several boxes in a row, or two exits in the corners, sort circling swimmers cleanly | Not found in a short search. Sorting in several steps is known: Hulme and others (2008) sorted bacteria by length at three junctions in a row, in experiments |
 | Swimmers crowd at walls and can block an opening | Known: Yang and others (2014) for walls; Caprini and others (2020) for channels that swimmers clog by gathering on the walls; Brun-Cosme-Bruny and others (2019) for algae, in experiments |
 | The guided rule still wins in a crowd, by less | Not found in this search |
 | Single rules let swimmers out faster in a crowd, mainly because its pressure shoves them out. For push this explains only part of the change | Not found for swimmers. Agranov and Meerson (2018) treat interacting particles that diffuse through a small hole |
