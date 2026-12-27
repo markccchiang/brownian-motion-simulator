@@ -200,6 +200,9 @@ says how these relate to the studies here:
   [*Soft Matter* 22, 4489 (2026)](https://doi.org/10.1039/D6SM00448B),
   [arXiv:2605.23095](https://arxiv.org/abs/2605.23095). Read in part:
   [circling swimmers](active-motion.md#circling-swimmers)
+- **R. Kant, A. Maitra, A. K. Sood and S. Ramaswamy**, "Edge states, pairing, and sorting of motile chiral particles",
+  [arXiv:2509.00729 (2025)](https://arxiv.org/abs/2509.00729). Only the abstract was read:
+  [sorting in a crowd](active-motion.md#sorting-in-a-crowd)
 - **M. Khatami and others**, "Active Brownian particles and run-and-tumble particles
   separate inside a maze", [*Scientific Reports* 6, 37670 (2016)](https://doi.org/10.1038/srep37670)
 - **E. Lauga and others**, "Swimming in Circles: Motion of Bacteria near Solid Boundaries",
@@ -228,6 +231,9 @@ says how these relate to the studies here:
 - **M. Souzy and others**, "Microbial narrow-escape is facilitated by wall interactions",
   [*Physical Review Research* 4, L022029 (2022)](https://doi.org/10.1103/PhysRevResearch.4.L022029),
   [arXiv:2110.00081](https://arxiv.org/abs/2110.00081)
+- **E. F. Teixeira and others**, "Collective self-sorting on a chip",
+  [arXiv:2608.22673 (2026)](https://arxiv.org/abs/2608.22673). Only the abstract was read:
+  [sorting in a crowd](active-motion.md#sorting-in-a-crowd)
 - **A. Upadhyaya and V. S. Akella**, "The narrow escape problem of a chiral active particle (CAP): an optimal
   scheme", [*Soft Matter* 20, 2280 (2024)](https://doi.org/10.1039/D4SM00045E),
   [arXiv:2311.17648](https://arxiv.org/abs/2311.17648):

@@ -80,6 +80,8 @@ Two exits:
 
 With half the step and another seed, the purities with the guided rule changed by less than 2 points and the others by up to 3. Run lengths of 10 and 100 gave the same pattern, with $P_2=99.1\%$ and $99.7\%$ for the first row of the second table.
 
+Swimmers do not meet here. [](sorting_crowd.md) lets them collide.
+
 Doors that work only one way are assumed. Rows of funnels do something like it for bacteria ([Galajda and others](#ref-galajda)). Sorting in several steps has been done in experiments: [Hulme and others](#ref-hulme) sorted bacteria by length at
 three junctions in a row. We have not found it for swimmers that circle in opposite directions, but the search was short.
 

@@ -698,7 +698,7 @@ own exit:
 
 **How exact this is.** With half the step and another seed, the purities with the guided rule changed by less than 2 points and the others by up to 3, and times were up to 9% shorter. A run length of 10 or 100 gives the same pattern: two boxes
 with two exits in the corners then give 99.1% and 99.7% for a radius of 1.
-Doors that let swimmers through only one way are assumed. Rows of funnels do something like it for bacteria (Galajda and others, 2007). Swimmers don't affect each other, and all circles have the same size.
+Doors that let swimmers through only one way are assumed. Rows of funnels do something like it for bacteria (Galajda and others, 2007). All circles have the same size. Swimmers don't affect each other here; [sorting in a crowd](#sorting-in-a-crowd) lets them collide.
 
 ## Crowded swimmers
 
@@ -851,6 +851,41 @@ way as well adds almost nothing.
 of which they were blocked for 8.7. Sliding the right way then saved 14% there instead of 10%, and knowing the way 30%. Swimmers that know the way
 also arrive heading straight into the wall, and then slide more slowly. The two effects are not separated.
 
+## Sorting in a crowd
+
+```sh
+uv run python -m cases.sorting_crowd     # uses most CPU cores for almost five minutes
+```
+
+In [better sorting](#better-sorting) swimmers never met. A real sorter would be crowded, and the guided rule brings many swimmers to the same corners. Does it still sort well?
+
+Here a sorter runs all the time. Swimmers are disks of radius 0.1 that block each other, as in [crowded swimmers](#crowded-swimmers). The first box has two exits and a constant crowd, half of each kind: a swimmer that leaves is replaced. Each exit leads to
+its own row of boxes with one-way doors between them. A swimmer that takes the wrong exit in a later box is taken out.
+
+![Sorting in a crowd](../results/sorting_crowd.png)
+
+With the guided rule, exits in the corners and circles of radius 1. "Kept" is the share of a kind that took its own exit in both boxes. "Delivered" is the number of swimmers sorted right by two boxes while one swims a distance of 1:
+
+| Floor of the first box covered | Pure, 1 box | Pure, 2 boxes | Kept, 2 boxes | Floor of a second box covered | Delivered |
+| --- | --- | --- | --- | --- | --- |
+| Swimmers that don't meet | 93.6% | 99.7% | 92% | | |
+| 10% | 92.1% | 99.6% | 90% | 3% | 1.5 |
+| 20% | 90.7% | 99.8% | 88% | 6% | 3.0 |
+| 30% | 89.7% | 99.5% | 89% | 9% | 4.3 |
+| 40% | 85.7% | 99.5% | 83% | 11% | 4.8 |
+| 50% | 77.1% | 98.8% | 75% | 14% | 5.1 |
+
+- **Two boxes still sort cleanly.** A crowd spoils the first box, but two boxes give about 99.5% up to 40% covered, and 98.8% at 50%. Three boxes give 99.9% or more.
+- **The second box is much emptier,** because each row gets only half of the swimmers, and they start on the far side from both exits. At 50% covered, 97% of those that went right in the first box do so again, almost as many as without
+  collisions (98%). So a crowd harms mostly the first box.
+- **About 30 to 40% covered is a good choice.** Up to 30%, a fuller box delivers more in proportion. From 40% to 50% it delivers only 6% more, and loses more swimmers to the wrong exit.
+- **Where the exits are matters more in a crowd.** At 50% covered, two boxes give 91.7% with exits at 1 instead of in the corners, and 87.8% with push. Push delivers a little more, 5.8.
+- **It is mainly the number of collisions that counts, not with whom.** If swimmers at 50% covered collide only with their own kind, one box gives 92.5%, and 93.5% if only with the other kind. That is close to the 91.3% of a box half as full, where they collide with all.
+- **Circles of 0.5 and 2** give 98.2% and 95.4% with two boxes at 50% covered.
+
+**How exact this is.** With half the step and another seed, two boxes with the guided rule and exits in the corners gave the same purity, 98.8% at 50% covered and 99.5% at 30%. One box did worse at 50%, with 73.1% instead of 77.1%. With exits at 1 and with push, two boxes gave 90.6% and 84.8%, 1 and 3 points less. Sorters kept up to 5 points less and delivered up to 10% less. A run length of 10 or 100 gives 98.0% and 99.3% for two boxes at 50% covered.
+Swimmers only push each other apart. They don't stick, turn each other or stir the fluid. Doors let swimmers through only one way, and a crowd behind a door does not hold up those that come in. The [one-exit design](#better-sorting), which needs timing, was not tested in a crowd.
+
 ## Stochastic resetting
 
 ```sh
@@ -956,6 +991,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | The guided rule still wins in a crowd, by less | Not found in this search |
 | Single rules let swimmers out faster in a crowd, mainly because its pressure shoves them out. For push this explains only part of the change | Not found for swimmers. Agranov and Meerson (2018) treat interacting particles that diffuse through a small hole |
 | The guiding wall has to reach the corners, and one-way ridges on it speed up escape | Not found in a short search. One-way barriers are known: Galajda and others (2007) gathered bacteria with a wall of funnels |
+| Two boxes with exits in the corners still sort cleanly by turning direction in a crowd | Not found in a short search. Known are sorters for other kinds: Teixeira and others (2026) sort fast rollers from slow ones in curved channels, where the crowd itself does the sorting. Kant and others (2025) sort grains that turn left from those that turn right, even single ones |
 | In a crowd, guided swimmers lose their time in the queue before the exit wall, not at the exit | Not found in a short search. That swimmers crowd at walls is known: Yang and others (2014) |
 | Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
 | Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |

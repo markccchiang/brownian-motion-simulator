@@ -218,6 +218,10 @@ Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152)
 **S. A. Iyaniwura, M. Qiu and Z. Peng**, "Mean first passage time of chiral active Brownian particles",
 [*Soft Matter* 22, 4489 (2026)](https://doi.org/10.1039/D6SM00448B).
 
+(ref-kant)=
+**R. Kant, A. Maitra, A. K. Sood and S. Ramaswamy**, "Edge states, pairing, and sorting of motile chiral particles",
+[arXiv:2509.00729 (2025)](https://arxiv.org/abs/2509.00729). Only the abstract was read.
+
 (ref-khatami)=
 **M. Khatami and others**, "Active Brownian particles and run-and-tumble particles separate inside a maze",
 [*Sci. Rep.* 6, 37670 (2016)](https://doi.org/10.1038/srep37670).
@@ -249,6 +253,10 @@ patterned arrays", [*Phys. Rev. E* 88, 042306 (2013)](https://doi.org/10.1103/Ph
 (ref-souzy)=
 **M. Souzy and others**, "Microbial narrow-escape is facilitated by wall interactions",
 [*Phys. Rev. Research* 4, L022029 (2022)](https://doi.org/10.1103/PhysRevResearch.4.L022029).
+
+(ref-teixeira)=
+**E. F. Teixeira and others**, "Collective self-sorting on a chip",
+[arXiv:2608.22673 (2026)](https://arxiv.org/abs/2608.22673). Only the abstract was read.
 
 (ref-upadhyaya)=
 **A. Upadhyaya and V. S. Akella**, "The narrow escape problem of a chiral active particle (CAP): an optimal scheme",
