@@ -317,6 +317,55 @@ def washboard_motion(height, tilt, period, diffusion, points=2000):
     return speed, diffusion * (plus**2 * minus).mean() / plus.mean() ** 3
 
 
+def washboard_density(height, tilt, period, points=2000):
+    """Steady density in one period of the potential height * cos(2 pi x / period) - tilt * x, in units of kT, at evenly spaced positions from 0."""
+    x = np.arange(points) * period / points
+    potential = height * np.cos(2 * np.pi * x / period)
+    # exp(-U(x)) times the integral of exp(U) over the period after x
+    ahead = np.arange(points)[:, None] + np.arange(points)
+    density = np.exp(-potential) * (np.exp(potential[ahead % points] - tilt * x)).sum(axis=1)
+    return x, density / (density.mean() * period)
+
+
+def spread_entropy(variance):
+    """Entropy, in natural units, of a normal distribution along one axis."""
+    return np.log(2 * np.pi * np.e * variance) / 2
+
+
+def density_entropy(density, width):
+    """Entropy, in natural units, of a density given at the middle of bins of this width."""
+    density = np.asarray(density)
+    filled = density[density > 0]
+    return -(filled * np.log(filled)).sum() * width
+
+
+def sampled_entropy(values, edges):
+    """Estimate the entropy of a density from samples, with equal bins, and return it with its standard error.
+
+    The entropy of a histogram is too small by about (filled bins - 1) / (2 samples), which is added.
+    """
+    counts = np.histogram(values, edges)[0]
+    counts = counts[counts > 0]
+    share = counts / counts.sum()
+    surprise = -np.log(share / (edges[1] - edges[0]))
+    mean = (share * surprise).sum()
+    error = np.sqrt((share * (surprise - mean) ** 2).sum() / counts.sum())
+    return mean + (len(counts) - 1) / (2 * counts.sum()), error
+
+
+def transport_cost(start, end, x):
+    """Return the mean square distance of the shortest way to turn one density into another, both given at evenly spaced x.
+
+    In one dimension the shortest way keeps the order of the particles.
+    """
+    chance = (np.arange(20000) + 0.5) / 20000
+    places = []
+    for density in (start, end):
+        total = np.concatenate(([0], np.cumsum((density[1:] + density[:-1]) / 2)))
+        places.append(np.interp(chance, total / total[-1], x))
+    return np.mean((places[1] - places[0]) ** 2)
+
+
 def double_well_potential(x, barrier, a):
     """Double-well potential in units of kT, zero at the minima -a and a."""
     return barrier * ((x / a) ** 2 - 1) ** 2

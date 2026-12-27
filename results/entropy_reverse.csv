@@ -1,0 +1,13 @@
+# particles: 200000
+# D: 0.005
+# seed: 1
+# entropy: natural units; divide by ln 2 for bits
+# height: 0
+# tilt: 3.0
+mean_entropy,share_negative,theory
+0.25,0.36152,0.361837
+0.5,0.30868,0.308538
+1,0.23873,0.23975
+2,0.159195,0.158655
+4,0.0783,0.0786496
+8,0.02309,0.0227501

@@ -180,6 +180,59 @@ All 31 combinations of tilt and height agree with theory within 2.5 standard err
 
 Reading: Reimann and others (2001, 2002); Lee and Grier (2006), an experiment. See the [references](references.md#diffusion-and-barrier-crossing).
 
+## Entropy and information
+
+```sh
+uv run python -m cases.entropy     # uses most CPU cores for about 40 seconds
+```
+
+Entropy measures how little is known about where a particle is: `S = -integral of p ln(p)`, for a density `p`. This is Shannon's formula from information theory. Here it is in natural units; dividing by `ln 2` gives bits.
+
+![Entropy and information](../results/entropy.png)
+
+**1. Spreading.** A free particle has `S = ln(4 pi e D t) / 2` along each axis, so each time it spreads twice as far, one bit of knowledge about its place is lost. In a closed box `S` stops growing at `ln(length)`, when the
+density is even. All 26 values are within 0.003 of theory, and within 2.7 standard errors.
+
+**2. A trap can lower a particle's entropy, but not the total.** A cloud that starts twice as wide as in equilibrium is pulled together. The particle's entropy falls by `ln 2 = 0.693`, or one bit. The heat it gives off
+raises the entropy of the surroundings by 1.5, so the sum grows by 0.807.
+
+**3. A single path can lose entropy.** For particles that drift down a [washboard](#tilted-washboard), the entropy `s` made along each path differs from path to path. Seifert (2005) showed that
+
+```
+P(s) / P(-s) = exp(s)     and     <exp(-s)> = 1
+```
+
+Paths that lose entropy exist, but become rare as time goes on. Times are in units of `L^2 / D`, with the period `L`:
+
+| Time | Mean `s` | Theory: tilt x drift speed x time | `<exp(-s)>` (exact: 1) | Paths with `s < 0` |
+| --- | --- | --- | --- | --- |
+| 0.1 | 0.385 ± 0.002 | 0.380 | 0.995 ± 0.003 | 39.9% |
+| 0.3 | 1.143 ± 0.004 | 1.141 | 0.995 ± 0.010 | 30.6% |
+| 1 | 3.810 ± 0.007 | 3.804 | 0.90 ± 0.05 | 12.6% |
+
+The last average depends on a few rare paths, as in the [Jarzynski equality](#jarzynski-equality), so its error is larger than listed.
+
+**4. Erasing one bit costs at least `kT ln 2` of work** (Landauer, 1961). A particle in a double well stores a bit: left or right. The bit is erased by lowering the barrier, tilting the potential to the right, raising the barrier and
+removing the tilt. The particle then sits on the right, wherever it started. Durations are in units of `a^2 / D`, with the wells at `-a` and `a`:
+
+| Duration | Mean work / kT | Least possible | Ends on the right | `-ln <exp(-W)>`, paths ending on the right (exact: 0.693) |
+| --- | --- | --- | --- | --- |
+| 1 | 4.89 ± 0.01 | 2.44 | 96.2% | 0.71 ± 0.08 |
+| 5 | 1.604 ± 0.005 | 1.04 | 99.5% | 0.695 ± 0.009 |
+| 20 | 0.922 ± 0.003 | 0.78 | 99.9% | 0.692 ± 0.003 |
+| 100 | 0.736 ± 0.001 | 0.71 | 99.8% | 0.695 ± 0.001 |
+
+- **Haste costs extra.** The work above `ln 2` is about 4.5 divided by the duration. That is 2.6 times the least possible, `1.75 / duration`, for a cycle that brings every particle to equilibrium on the right (Aurell and others, 2012; Proesmans and others, 2020).
+- **Fast cycles still give `ln 2` exactly**, from the average of `exp(-W)` over the paths that end on the right.
+- **Very slow cycles forget again.** Some particles hop back over the barrier of 10 kT while the tilt is removed. With 14 kT, 99.9% or more end on the right at a duration of 100.
+
+**Link to sorting.** An even mixture of two kinds holds one bit per particle: which kind is it? At 99% purity only 0.08 bits are left. So the [sorting studies](active-motion.md) also lower an entropy. They do not
+measure what that costs.
+
+**How exact this is.** Half the step size and a new seed change the work by at most 0.013 kT. For the washboard, 4 million paths at a time of 0.2 give `<exp(-s)>` = 0.999 ± 0.002. The trap and the free paths have no error from finite steps.
+
+Reading: Seifert (2005) on entropy along a path; Bérut and others (2012), an experiment that erased a bit; Toyabe and others (2010), an experiment that turned information into energy. See the [references](references.md#entropy-and-information).
+
 ---
 
 [Home](../README.md) | Previous: [Walls and gates](walls-and-gates.md) | Next: [Active motion](active-motion.md)

@@ -176,6 +176,45 @@ Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152)
 **O. Mazonka and C. Jarzynski**, "Exactly solvable model illustrating far-from-equilibrium predictions",
 [arXiv:cond-mat/9912121 (1999)](https://arxiv.org/abs/cond-mat/9912121).
 
+## Entropy and information
+
+(ref-aurell)=
+**E. Aurell, K. Gawędzki, C. Mejía-Monasterio, R. Mohayaee and P. Muratore-Ginanneschi**, "Refined Second Law of Thermodynamics for Fast Random Processes",
+[*J. Stat. Phys.* 147, 487 (2012)](https://doi.org/10.1007/s10955-012-0478-x),
+[arXiv:1201.3207](https://arxiv.org/abs/1201.3207). Read in part.
+
+(ref-berut)=
+**A. Bérut and others**, "Experimental verification of Landauer's principle linking information and thermodynamics",
+[*Nature* 483, 187 (2012)](https://doi.org/10.1038/nature10872),
+[arXiv:1503.06537](https://arxiv.org/abs/1503.06537). Only the longer report on arXiv was read, in part.
+
+(ref-landauer)=
+**R. Landauer**, "Irreversibility and Heat Generation in the Computing Process",
+[*IBM J. Res. Dev.* 5, 183 (1961)](https://doi.org/10.1147/rd.53.0183). Not read.
+
+(ref-proesmans)=
+**K. Proesmans, J. Ehrich and J. Bechhoefer**, "Finite-Time Landauer Principle",
+[*Phys. Rev. Lett.* 125, 100602 (2020)](https://doi.org/10.1103/PhysRevLett.125.100602),
+[arXiv:2006.03242](https://arxiv.org/abs/2006.03242). Read in part.
+
+(ref-seifert)=
+**U. Seifert**, "Entropy Production along a Stochastic Trajectory and an Integral Fluctuation Theorem",
+[*Phys. Rev. Lett.* 95, 040602 (2005)](https://doi.org/10.1103/PhysRevLett.95.040602),
+[arXiv:cond-mat/0503686](https://arxiv.org/abs/cond-mat/0503686). Read in part.
+
+(ref-shannon)=
+**C. E. Shannon**, "A Mathematical Theory of Communication",
+[*Bell Syst. Tech. J.* 27, 379 (1948)](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x). Not read.
+
+(ref-stam)=
+**A. J. Stam**, "Some inequalities satisfied by the quantities of information of Fisher and Shannon",
+[*Inf. Control* 2, 101 (1959)](https://doi.org/10.1016/S0019-9958%2859%2990348-1). Not read.
+
+(ref-toyabe)=
+**S. Toyabe and others**, "Experimental demonstration of information-to-energy conversion and validation of the generalized Jarzynski equality",
+[*Nat. Phys.* 6, 988 (2010)](https://doi.org/10.1038/nphys1821),
+[arXiv:1009.5287](https://arxiv.org/abs/1009.5287). Only a summary was read.
+
 ## Self-propelled particles
 
 (ref-ai)=

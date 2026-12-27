@@ -32,6 +32,7 @@ double_well
 kramers_turnover
 jarzynski
 washboard
+entropy
 :::
 
 :::{toctree}
