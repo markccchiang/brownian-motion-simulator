@@ -698,7 +698,7 @@ own exit:
 
 **How exact this is.** With half the step and another seed, the purities with the guided rule changed by less than 2 points and the others by up to 3, and times were up to 9% shorter. A run length of 10 or 100 gives the same pattern: two boxes
 with two exits in the corners then give 99.1% and 99.7% for a radius of 1.
-Doors that let swimmers through only one way are assumed. Rows of funnels do something like it for bacteria (Galajda and others, 2007). All circles have the same size; [mixed sizes](#sorting-circles-of-mixed-sizes) are treated later. Swimmers don't affect each other here; [sorting in a crowd](#sorting-in-a-crowd) lets them collide.
+Doors that let swimmers through only one way are assumed. Rows of funnels do something like it for bacteria (Galajda and others, 2007), and [leaky doors](#sorting-with-leaky-doors) turn out to work as well. All circles have the same size; [mixed sizes](#sorting-circles-of-mixed-sizes) are treated later. Swimmers don't affect each other here; [sorting in a crowd](#sorting-in-a-crowd) lets them collide.
 
 ## Crowded swimmers
 
@@ -928,6 +928,45 @@ In a [crowd](#sorting-in-a-crowd), two boxes, median 1:
 **How exact this is.** With half the step and another seed, the purity of mixtures after two boxes changed by 0.9 points for a spread of 1.5, by up to 0.2 for smaller spreads, and by up to 0.4 in a crowd. One box did up to 4 points worse at 50% covered. The smallest circles, of 0.0625, came out up to 4 points purer, and swimmers left the first box up to 16% sooner. The single sizes still predicted the mixtures within 0.8 points. Runs twice as long in a crowd gave the same purities within 0.4 points for two boxes and a spread of 1.
 Here a swimmer keeps its radius for life, and all swim at the same speed. In a crowd they also have the same body size, although for bacteria longer cells swim in wider circles.
 
+## Sorting with leaky doors
+
+```sh
+uv run python -m cases.sorting_leaks     # uses most CPU cores for almost three minutes
+```
+
+The sorters so far join their boxes by doors that let nobody back. Real doors leak. Here a door works like a funnel: it is as wide as the exit (0.4) on the way in, and a narrower hole on the way back. The leak is the ratio of the two widths, so 0 is a one-way door and 1 a plain hole. As a rough
+guide, Galajda and others (2007) found three times as many bacteria behind a wall of funnels as in front of it. For swimmers that are spread evenly on each side, that would be a leak of about 1/3. Swimmers don't meet.
+
+![Sorting with leaky doors](../results/sorting_leaks.png)
+
+Two boxes with two exits each. Swimmers are taken away once they are through, as in [better sorting](#better-sorting):
+
+| Rule, height of the exits, radius of the circle | Pure, one-way doors | Pure, leak 0.25 | Pure, plain holes | Time, one-way doors | Time, plain holes |
+| --- | --- | --- | --- | --- | --- |
+| Guided, in the corners, 1 | 99.6% | 99.6% | 99.6% | 31.4 | 36.4 |
+| Guided, 1, 1 | 98.3% | 98.2% | 98.4% | 23.5 | 25.9 |
+| Push, 1, 2.5 | 97.3% | 98.0% | 99.0% | 30.9 | 40.8 |
+
+- **One-way doors are not needed.** Even with plain holes, the purity is as good or better. Leaks only cost time: 10 to 16% with the guided rule, and 32% with push.
+- **Push gets better with leaks.** They give swimmers a second chance: with plain holes, 68% of those that first took the wrong exit come out at the right end after all, against 10% with the guided rule and exits in the corners.
+
+**What if nothing takes the sorted swimmers away?** In a closed device, a box behind each exit collects them, and they can leak back from there for ever. The purity of the collected swimmers after each has swum 100 and 1000:
+
+| Rule, height of the exits | One-way doors | Leak 0.25 | Plain holes |
+| --- | --- | --- | --- |
+| Guided, in the corners | 90%, 90% | 90%, 87% | 89%, 77% |
+| Guided, 1 | 83%, 83% | 80%, 62% | 73%, 42% |
+| Push, 1 | 83%, 83% | 98%, 99% | **99%, 99%** |
+
+- **Push walls sort by themselves.** Three boxes with plain holes, without doors or timing, reach 99% and stay there. About 85% of the swimmers are then in the collecting boxes, and the rest in the middle.
+- **Leaks correct mistakes with push, but undo the sorting with the guided rule.** With push and plain holes, swimmers switch from the wrong box to the right one about 100 times as often as the other way. With the guided rule and exits at 1 they switch to the wrong box more often, so in the end more than half are wrong. So a
+  guided device has to be emptied in time.
+- **It works for a range of circles.** With push and plain holes, the purity is 98 to 99% for radii from 1.5 to 8, but 96% for 1 and 75% for 0.5.
+- **It needs walls that swimmers slide along.** If all walls just bounce and there is no diffusion, swimmers stay spread evenly, and plain holes cannot sort them. The tests check this.
+
+**How exact this is.** With half the step and another seed, the purities with two boxes changed by up to 0.3 points, and times were up to 8% shorter. In the closed device the purity changed by up to 0.3 points with push, and by up to 3 with the guided rule. With run lengths of 10 and 100, two boxes with plain holes gave 96.6 to 99.7%, and the closed device with push 97.9% and 99.5%.
+Why push corrects mistakes is not worked out here, only measured. Whether plain holes also work in a [crowd](#sorting-in-a-crowd), which presses swimmers through them, was not tested.
+
 ## Stochastic resetting
 
 ```sh
@@ -1035,6 +1074,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | The guiding wall has to reach the corners, and one-way ridges on it speed up escape | Not found in a short search. One-way barriers are known: Galajda and others (2007) gathered bacteria with a wall of funnels |
 | Two boxes with exits in the corners still sort cleanly by turning direction in a crowd | Not found in a short search. Known are sorters for other kinds: Teixeira and others (2026) sort fast rollers from slow ones in curved channels, where the crowd itself does the sorting. Kant and others (2025) sort grains that turn left from those that turn right, even single ones |
 | Sorting by turning direction survives moderate differences in circle size, and wide circles spoil it most | Not found in a short search. Mijalkov and Volpe (2013) sort swimmers by how fast they turn |
+| Boxes joined by plain holes sort by turning direction as well as with one-way doors. With push walls, a closed device keeps itself sorted | Not found in a short search. One-way barriers that leak are known: Galajda and others (2007) |
 | In a crowd, guided swimmers lose their time in the queue before the exit wall, not at the exit | Not found in a short search. That swimmers crowd at walls is known: Yang and others (2014) |
 | Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
 | Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |

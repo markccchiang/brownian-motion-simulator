@@ -82,7 +82,7 @@ With half the step and another seed, the purities with the guided rule changed b
 
 Swimmers do not meet here. [](sorting_crowd.md) lets them collide.
 
-Doors that work only one way are assumed. Rows of funnels do something like it for bacteria ([Galajda and others](#ref-galajda)). Sorting in several steps has been done in experiments: [Hulme and others](#ref-hulme) sorted bacteria by length at
+Doors that work only one way are assumed. [](sorting_leaks.md) finds that plain holes work as well. Rows of funnels do something like it for bacteria ([Galajda and others](#ref-galajda)). Sorting in several steps has been done in experiments: [Hulme and others](#ref-hulme) sorted bacteria by length at
 three junctions in a row. We have not found it for swimmers that circle in opposite directions, but the search was short.
 
 ## Run it

@@ -192,7 +192,7 @@ says how these relate to the studies here:
   [arXiv:1402.5583](https://arxiv.org/abs/1402.5583)
 - **P. Galajda, J. Keymer, P. Chaikin and R. Austin**, "A Wall of Funnels Concentrates Swimming Bacteria",
   [*Journal of Bacteriology* 189, 8704 (2007)](https://doi.org/10.1128/JB.01033-07). Only a summary was read:
-  [length of the guiding wall](active-motion.md#how-long-the-guiding-wall-must-be)
+  [length of the guiding wall](active-motion.md#how-long-the-guiding-wall-must-be), [leaky doors](active-motion.md#sorting-with-leaky-doors)
 - **S. E. Hulme and others**, "Using ratchets and sorters to fractionate motile cells of *Escherichia coli* by length",
   [*Lab on a Chip* 8, 1888 (2008)](https://doi.org/10.1039/B809892A). Only a summary was read:
   [better sorting](active-motion.md#better-sorting)
