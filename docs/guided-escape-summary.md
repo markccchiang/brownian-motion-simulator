@@ -59,6 +59,7 @@ those tried.
 | Case | Gain, others mirror | Gain, others at 45° |
 | --- | --- | --- |
 | [Standard box](active-motion.md#checks-on-the-guided-rule) | 3.8 | 5.6 |
+| The same, [without the step size error](active-motion.md#without-the-step-size-error) | 3.5 | 5.4 |
 | Swimmers with a size, 8 times faster, or with sudden tumbles | 4.0 to 4.5 | 6.4 to 6.9 |
 | Exit halfway to the corner | 2.8 | 4.0 |
 | Exit in the corner | 1.2 | 2.0 |
@@ -76,7 +77,8 @@ those tried.
 
 - **Agreement with theory and published work.** The simulation reproduces formulas for escape by plain diffusion. In a circle, push is fastest at a
   persistence length of 1.88 radii, close to the published estimate of 2, and swimmers that line up take 4.12 ± 0.05, against 4.09 from Angelani (2024).
-- **Step size.** Smaller steps change escape times in the box by up to about 20%, and in crowds by up to 36%. The gains checked changed by up to 23%, and the pattern stayed the same.
+- **Step size.** Smaller steps change escape times in the box by up to about 20%, and in crowds by up to 36%. The gains checked changed by up to 23%, and the pattern stayed the same. For the standard box, steps were
+  [continued to 0](active-motion.md#without-the-step-size-error), which lowers the gains by about 10%. The other rows of the table were not corrected.
 - **Idealised walls.** Algae tend to leave walls at 30° to 50°, and many bacteria line up with them, so they would gain little. The guided rule also needs
   two kinds of wall in one chamber, which we have not tried to design.
 - **Left out.** Fluid flow, friction and sticking between swimmers, shapes other than disks, and three dimensions.

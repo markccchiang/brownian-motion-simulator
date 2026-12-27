@@ -49,6 +49,7 @@ run_length
 circular_chamber
 wall_angles
 guided_checks
+zero_step
 box_to_circle
 imperfect_walls
 circling_swimmers

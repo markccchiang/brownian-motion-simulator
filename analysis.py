@@ -65,6 +65,16 @@ def escape_time(width, length, height, diffusion):
     return length * height / diffusion * (length / (3 * height) + mouth)
 
 
+def zero_step(sizes, values, errors, shape=lambda size: size):
+    """Return the value at step size 0, its error, the slope and chi squared, from a weighted fit of value + slope * shape(size)."""
+    sizes, values, errors = (np.asarray(a, dtype=float) for a in (sizes, values, errors))
+    design = np.column_stack((np.ones(len(sizes)), shape(sizes))) / errors[:, None]
+    covariance = np.linalg.inv(design.T @ design)
+    value, slope = covariance @ design.T @ (values / errors)
+    misfit = (values - value - slope * shape(sizes)) / errors
+    return value, np.sqrt(covariance[0, 0]), slope, (misfit**2).sum()
+
+
 def bouncing_escape_time(width, area, speed):
     """Mean time for swimmers that bounce off the walls to reach a gate, without diffusion.
 

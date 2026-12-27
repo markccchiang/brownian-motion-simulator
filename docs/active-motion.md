@@ -448,6 +448,8 @@ are for other walls that bounce swimmers, and for ones they leave at 45 degrees:
   swimmers towards the exit.
 - **The way of turning makes little difference.**
 
+With steps continued to 0, the gains for the standard box are 3.5 and 5.4, see [below](#without-the-step-size-error).
+
 Statistical errors are 3 to 7% per time, or up to about 10% in a gain. Halving the steps for
 four of the cases changed the gains by no more than about 17%: 3.7 and 5.7 for the standard case, 3.4 and
 6.7 for a radius of 0.1, 2.5 and 3.7 off centre, and 1.4 and 2.1 in the corner. The guided rules often did
@@ -456,6 +458,60 @@ best at the longest runs tried, so their gains may be slightly underestimated.
 The corner values come from a larger run than the figure, which has 300 swimmers per point and
 gives 1.5 and 2.2. With 2,000 swimmers (`-n 2000 --seed 101`) the gains are 1.25 ± 0.04 and
 1.97 ± 0.05. With 1,000 swimmers and half the step they are 1.16 ± 0.05 and 1.94 ± 0.06.
+
+## Without the step size error
+
+```sh
+uv run python -m cases.zero_step     # uses most CPU cores for about two minutes
+```
+
+The simulation moves particles in small jumps, and notices an exit only at the end of a jump. So most escape times on these pages are too long. How long would they be with infinitely small steps? Each case is run at four step sizes, from 0.05 down to 0.0175, and a straight
+line through the results is continued to 0.
+
+![Escape times without the step size error](../results/zero_step.png)
+
+*The open markers at 0 are the results. The errors at 0 in the two plots on the right are those of the values that all times are divided by.*
+
+**The method works where the answer is known.** For particles that only diffuse, the line meets [theory](walls-and-gates.md#gate-width) within 0.5 standard errors:
+
+| Exit width | Step 0.05 | Continued to 0 | Theory |
+| --- | --- | --- | --- |
+| 0.2 | 3101 ± 29 | 2525 ± 41 | 2544 |
+| 0.4 | 2293 ± 21 | 2007 ± 31 | 2017 |
+| 0.8 | 1627 ± 16 | 1501 ± 23 | 1497 |
+| 4, fully open | 622 ± 7 | 597 ± 10 | 600 |
+
+A formula with an extra logarithm, which one might expect from the edges of the exit, misses theory by 5.1 and 2.6 standard errors at the two narrowest exits.
+
+**Swimmers.** `v` times the mean escape time, for each rule at the run length that was fastest in the [checks above](#checks-on-the-guided-rule):
+
+| Rule, run length | Step 0.05 | Continued to 0 | Too long at 0.05 by |
+| --- | --- | --- | --- |
+| *Exit in the middle* | | | |
+| Push, 1.6 | 47.6 ± 0.4 | 42.9 ± 0.7 | 11% |
+| Bounce, 10 | 66.7 ± 0.6 | 57.9 ± 0.9 | 15% |
+| Lines up, 4 | 46.4 ± 0.4 | 38.7 ± 0.6 | 20% |
+| Guided, bounce elsewhere, 160 | 12.0 ± 0.1 | 11.0 ± 0.2 | 9% |
+| Guided, 45° elsewhere, 160 | 7.72 ± 0.04 | 7.17 ± 0.06 | 8% |
+| *Exit in the corner* | | | |
+| Lines up, 160 | 21.1 ± 0.2 | 20.8 ± 0.3 | 1% |
+| Guided, bounce elsewhere, 64 | 15.9 ± 0.1 | 15.8 ± 0.2 | 1% |
+| Guided, 45° elsewhere, 400 | 10.42 ± 0.05 | 10.12 ± 0.08 | 3% |
+
+**The guided rules stay well ahead, but by a little less.** The gain compares them with the best rule for all walls:
+
+| Exit, other walls | Gain at step 0.05 | Gain at step 0 |
+| --- | --- | --- |
+| Middle, bounce | 3.86 ± 0.05 | 3.52 ± 0.07 |
+| Middle, 45° | 6.01 ± 0.06 | 5.39 ± 0.09 |
+| Corner, bounce | 1.33 ± 0.02 | 1.32 ± 0.02 |
+| Corner, 45° | 2.03 ± 0.02 | 2.06 ± 0.03 |
+
+- **The single rules gain most from smaller steps,** most of all lining up. That is why the lead shrinks by about 10% for an exit in the middle.
+- **An exit in the corner hardly suffers.**
+
+**How sure this is.** New runs at a step of 0.0125, which the lines had not seen, agree with all eight within 1.6 standard errors. The errors cover chance only, not a possible bend of the line below the smallest step. The run lengths were chosen at a step of 0.05 and
+might differ a little for smaller ones. Crowds, sorting and resetting were not continued to 0.
 
 ## From box to circle
 

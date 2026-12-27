@@ -94,7 +94,7 @@ $$
 | 0.05 | $2278\pm36$ | 2017 | 13% |
 | 0.025 | $2138\pm35$ | 2017 | 6% |
 
-The error shrinks roughly in proportion to $\sigma$.
+The error shrinks roughly in proportion to $\sigma$. [](zero_step.md) continues it to 0 and meets {eq}`eq-gate`.
 
 ## Run it
 

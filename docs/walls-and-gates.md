@@ -89,7 +89,7 @@ gate is small, with the same `T`.
 **Step size matters.** The video's step of 0.1 is coarse next to its 0.4 gate:
 it makes the escape time about 28% too long. The error shrinks roughly in
 proportion to the step, to about 6% at 0.025, so use small steps or extrapolate
-to zero when measuring rates.
+to zero when measuring rates. A [later study](active-motion.md#without-the-step-size-error) does this and meets theory.
 
 Reading: Rupprecht and others; Holcman and Schuss; Schuss, Singer and Holcman, all on
 escape through small openings.

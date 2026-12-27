@@ -129,6 +129,14 @@ universality, and scaling", [*Phys. Rev. E* 65, 031104 (2002)](https://doi.org/1
 **L. Rondin and others**, "Direct measurement of Kramers turnover with a levitated nanoparticle",
 [*Nat. Nanotechnol.* 12, 1130 (2017)](https://doi.org/10.1038/nnano.2017.198).
 
+(ref-siegmund)=
+**D. Siegmund**, "Corrected diffusion approximations in certain random walk problems",
+[*Adv. Appl. Probab.* 11, 701 (1979)](https://doi.org/10.2307/1426855). Not read.
+
+(ref-broadie)=
+**M. Broadie, P. Glasserman and S. Kou**, "A Continuity Correction for Discrete Barrier Options",
+[*Math. Finance* 7, 325 (1997)](https://doi.org/10.1111/1467-9965.00035). Not read.
+
 (ref-rupprecht)=
 **J.-F. Rupprecht, O. Bénichou, D. S. Grebenkov and R. Voituriez**, "Exit Time Distribution in Spherically Symmetric
 Two-Dimensional Domains", [*J. Stat. Phys.* 158, 192 (2015)](https://doi.org/10.1007/s10955-014-1116-6),

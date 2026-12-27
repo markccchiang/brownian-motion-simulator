@@ -38,6 +38,9 @@ opened, so chapter and equation numbers are left out.
   [*Annals of Probability* 35, 2021 (2007)](https://doi.org/10.1214/009117906000001213),
   [arXiv:math/0601657](https://arxiv.org/abs/math/0601657):
   [from box to circle](active-motion.md#from-box-to-circle)
+- **M. Broadie, P. Glasserman and S. Kou**, "A Continuity Correction for Discrete Barrier Options",
+  [*Mathematical Finance* 7, 325 (1997)](https://doi.org/10.1111/1467-9965.00035). Not read:
+  [step size error](active-motion.md#without-the-step-size-error)
 - **J. Cividini and A. Kundu**, "Tagged particle in single-file diffusion with arbitrary initial conditions",
   [*Journal of Statistical Mechanics* 2017, 083203](https://doi.org/10.1088/1742-5468/aa75de),
   [arXiv:1704.04017](https://arxiv.org/abs/1704.04017). Only a summary was read:
@@ -106,6 +109,9 @@ opened, so chapter and equation numbers are left out.
   [*Nature Nanotechnology* 12, 1130 (2017)](https://doi.org/10.1038/nnano.2017.198),
   [arXiv:1703.07699](https://arxiv.org/abs/1703.07699). Only a summary was read:
   [barrier crossing with inertia](forces.md#barrier-crossing-with-inertia)
+- **D. Siegmund**, "Corrected diffusion approximations in certain random walk problems",
+  [*Advances in Applied Probability* 11, 701 (1979)](https://doi.org/10.2307/1426855). Not read:
+  [step size error](active-motion.md#without-the-step-size-error)
 - **J.-F. Rupprecht, O. Bénichou, D. S. Grebenkov and R. Voituriez**, "Exit Time Distribution
   in Spherically Symmetric Two-Dimensional Domains",
   [*Journal of Statistical Physics* 158, 192 (2015)](https://doi.org/10.1007/s10955-014-1116-6),

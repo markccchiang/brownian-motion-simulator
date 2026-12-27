@@ -7,7 +7,7 @@ questions that have none. It has two parts:
 
 - A **video** of particles spreading through a box split into two chambers by a wall
   with a small gate.
-- Thirty-nine **studies**, from free diffusion to self-propelled particles. Twenty-one
+- Forty **studies**, from free diffusion to self-propelled particles. Twenty-two
   of them are compared with theory. The [summary](docs/summary.md) gives the main finding of each.
 
 ![Double well](results/double_well.png)

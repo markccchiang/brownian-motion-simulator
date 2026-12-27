@@ -2,13 +2,13 @@
 
 # What the studies found
 
-One finding for each of the 39 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
+One finding for each of the 40 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
 smaller steps and other random numbers, and on tests against special cases. None of this has been reviewed by others.
 
 ## In short
 
 - **The simulation can be trusted for simple cases.** It agrees with the formulas for diffusion, traps, barriers, work and entropy.
-- **Walls decide how fast swimmers find an exit.** They guide swimmers and trap them. If only the wall with the exit holds swimmers, they get out about 4 to 6 times faster than with the best rule for all walls, for an exit in the middle of a flat wall. With one curved wall, one rule for all of it can be better.
+- **Walls decide how fast swimmers find an exit.** They guide swimmers and trap them. If only the wall with the exit holds swimmers, they get out about 3.5 to 5.5 times faster than with the best rule for all walls, for an exit in the middle of a flat wall. With one curved wall, one rule for all of it can be better.
 - **The gain is smaller for real conditions:** about 3 times in a dense crowd, less if the other walls sometimes trap swimmers, and little for swimmers that circle strongly.
 - **Boxes can sort swimmers by the way they turn.** Two boxes with exits in the corners give 99% purity or better, if the circles are alike and not too wide. The swimmers spend hundreds to thousands of times the least work for it.
 
@@ -44,6 +44,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 | [Circular chamber](active-motion.md#circular-chamber) | The best run is about the diameter long, as published. A guiding arc helps, if it is not too long | Formula and published results |
 | [Walls between push and bounce](active-motion.md#walls-between-push-and-bounce) | The large gain in a box needs an exit wall that swimmers push on | Simulation |
 | [Checks on the guided rule](active-motion.md#checks-on-the-guided-rule) | The gain survives swimmer size, speed and tumbling, but shrinks if the exit is near a corner | Simulation |
+| [Without the step size error](active-motion.md#without-the-step-size-error) | With infinitely small steps, the guided rules are 3.5 and 5.4 times faster than the best single rule | Formula for diffusing particles; simulation for swimmers |
 | [From box to circle](active-motion.md#from-box-to-circle) | With little diffusion, the flat wall around the exit makes the difference, not the corners | Simulation; a formula explains part of it |
 | [Imperfect walls](active-motion.md#imperfect-walls) | The exit wall may fail often, but the other walls must hardly ever trap swimmers | Simulation |
 | [Circling swimmers](active-motion.md#circling-swimmers) | Swimmers that circle widely find the exit by sliding along the walls, almost without guiding | Formula for free motion and for the disk without noise |
@@ -78,7 +79,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 
 ## How far to trust it
 
-- **Step size.** With finite steps, most escape times come out somewhat too long: typically 5 to 15% in the box. In dense crowds, times changed by up to about 40% between runs with different steps. Comparisons between rules changed less, and their order mostly stayed the same. Each study says how much.
+- **Step size.** With finite steps, most escape times come out somewhat too long: typically 5 to 15% in the box. In dense crowds, times changed by up to about 40% between runs with different steps. Comparisons between rules changed less, and their order mostly stayed the same. Each study says how much. For the main cases, steps were [continued to 0](active-motion.md#without-the-step-size-error).
 - **Ideal walls and swimmers.** Swimmers are points or disks in two dimensions. They don't stick, stir the fluid or turn each other. Walls follow simple rules, and real ones mix them.
 - **New or not.** Many effects are known. The [comparison with published work](active-motion.md#comparison-with-published-work) says which ones we did not find elsewhere, after a short search.
 
@@ -87,7 +88,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 - Why do push walls correct sorting mistakes, while guided walls do not?
 - Do leaky doors still work in a crowd?
 - What explains the rest of the faster escape of pushing swimmers in a crowd?
-- What would escape times be for infinitely small steps?
+- What would escape times in crowds be for infinitely small steps?
 
 ---
 
