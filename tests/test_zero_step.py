@@ -38,7 +38,8 @@ def test_diffusing_particles_reach_theory():
     assert slope > 0
 
 
-def test_swimmers_match_the_earlier_study():
-    # Guided swimmers with a run length of 160: 7.61 +/- 0.22 in cases.guided_checks
-    mean, error = mean_and_error(swimming_times(*SWIMMERS[4], 0.05, 1000, 0.005, seed=6))
-    assert mean == pytest.approx(7.61, abs=4 * np.hypot(error, 0.22))
+@pytest.mark.parametrize("option, expected, its_error", [(4, 7.61, 0.22), (10, 8.74, 0.32)])
+def test_swimmers_match_the_earlier_study(option, expected, its_error):
+    # Guided swimmers in cases.guided_checks, with the exit in the middle and off centre
+    mean, error = mean_and_error(swimming_times(*SWIMMERS[option], 0.05, 1000, 0.005, seed=6))
+    assert mean == pytest.approx(expected, abs=4 * np.hypot(error, its_error))

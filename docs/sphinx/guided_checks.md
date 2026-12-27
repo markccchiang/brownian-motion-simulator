@@ -65,7 +65,7 @@ Gain $G$ for two guided rules. Both push on the exit wall. On the other walls, s
 | 8 times faster | 4.3 | 6.8 |
 | Tumbling | 4.0 | 6.7 |
 
-With steps continued to 0, the standard gains are 3.5 and 5.4, see [](zero_step.md).
+With steps continued to 0, the gains are 3.5 and 5.4 for the standard case and about 2.2 and 3.3 off centre, see [](zero_step.md).
 
 - **Size, speed and the way of turning** leave the gain at about 4 to 7.
 - **The exit's position matters.** Swimmers that line up with the walls are led into a corner, so a single rule

@@ -4,7 +4,7 @@
 
 ## Model
 
-The box and the wall rules are those of [](guided_checks.md), with an exit 0.4 wide in the middle of the exit wall or in its corner. As a test, particles that only diffuse leave through the gates of [](gate_width.md), for which theory is known.
+The box and the wall rules are those of [](guided_checks.md), with an exit 0.4 wide in the middle of the exit wall, halfway to its corner (off centre) or in the corner. As a test, particles that only diffuse leave through the gates of [](gate_width.md), for which theory is known.
 
 ## Theory
 
@@ -39,7 +39,7 @@ as small as possible. With four steps and two unknowns, $\chi^2$ should be about
 
 - **Diffusing particles meet theory.** At four gate widths, $T_0$ is within 0.5 standard errors of the formula in [](gate_width.md). With $\sigma\ln(w/\sigma)$ in place of $\sigma$, it is 5.1 and 2.6 standard errors too small for the two narrowest gates, so the line is the better choice at these steps.
 - **The open side follows** {eq}`eq-open-side-step`. A separate test at $\sigma=0.1$ agrees with it.
-- **Swimmers.** Straight lines fit all eight cases, with $\chi^2$ between 0.3 and 3.9. $vT$ at two steps:
+- **Swimmers.** Straight lines fit all eleven cases, with $\chi^2$ between 0.3 and 3.9. $vT$ at two steps:
 
 | Rule, run length | $\sigma=0.05$ | $\sigma\to0$ |
 | --- | --- | --- |
@@ -50,9 +50,10 @@ as small as possible. With four steps and two unknowns, $\chi^2$ should be about
 | Guided, 45° elsewhere, 160 | 7.72 ± 0.04 | 7.17 ± 0.06 |
 
 - **The gain** over the best single rule falls from 3.86 to 3.52 ± 0.07 if the other walls bounce swimmers, and from 6.01 to 5.39 ± 0.09 if they leave at 45°.
+- **With the exit off centre** lining up is 36% too slow at $\sigma=0.05$, the most of all cases. The gains fall from 2.81 to 2.23 ± 0.05 and from 4.38 to 3.32 ± 0.06.
 - **With the exit in the corner** the error is at most 3% here, and the gains are 1.25 ± 0.02 and 1.95 ± 0.03. Swimmers that line up have a run length of 1000 there. At small steps this is better than the 160 of an earlier version, which gave gains of 1.32 and 2.06.
 
-**A check with new numbers.** Runs at $\sigma=0.0125$, which the lines had not seen, agree with seven of the eight within 1.6 standard errors. Lining up with an exit in the corner came out 2.7 lower. A larger repeat of that case gave 19.1 ± 0.2 at $\sigma\to0$, against 19.7 ± 0.3 here, so the gains in the corner may be nearer to 1.21 and 1.88. The errors cover chance only, not a possible bend of the line below the smallest step.
+**A check with new numbers.** Runs at $\sigma=0.0125$, which the lines had not seen, agree with all but one within 1.6 standard errors. Lining up with an exit in the corner came out 2.7 lower. A larger repeat of that case gave 19.1 ± 0.2 at $\sigma\to0$, against 19.7 ± 0.3 here, so the gains in the corner may be nearer to 1.21 and 1.88. At $\sigma=0.00625$, lining up and both guided rules agree with their lines within 1.2 standard errors for the exit in the middle. Lining up off centre is 2.5 above, so that line may bend. A line through all six steps gives gains of 2.3 and 3.4. The errors cover chance only, not a possible bend of the line below the smallest step.
 
 ## Run it
 

@@ -1,7 +1,7 @@
 # particles: 12000 at 0.05, 12000 at 0.035, 12000 at 0.025, 8000 at 0.0175
 # D: 0.005
 # seed: 1
-# cases: 0 = Push; 1.6, 1 = Bounce; 10, 2 = Lines up; 4, 3 = Guided; bounce elsewhere; 160, 4 = Guided; 45° elsewhere; 160, 5 = Lines up; 1000; corner, 6 = Guided; bounce elsewhere; 64; corner, 7 = Guided; 45° elsewhere; 400; corner
+# cases: 0 = Push; 1.6, 1 = Bounce; 10, 2 = Lines up; 4, 3 = Guided; bounce elsewhere; 160, 4 = Guided; 45° elsewhere; 160, 5 = Lines up; 1000; corner, 6 = Guided; bounce elsewhere; 64; corner, 7 = Guided; 45° elsewhere; 400; corner, 8 = Lines up; 1000; off centre, 9 = Guided; bounce elsewhere; 64; off centre, 10 = Guided; 45° elsewhere; 400; off centre
 case,speed_x_time,error,slope,chi_squared,time_if_edges_matter,excess_at_0.05
 0,42.9107,0.64907,2.20699,0.260466,40.95,0.108662
 1,57.9363,0.895271,3.05399,0.290687,54.2686,0.150579
@@ -11,3 +11,6 @@ case,speed_x_time,error,slope,chi_squared,time_if_edges_matter,excess_at_0.05
 5,19.722,0.266581,0.194376,1.98842,19.5852,0.00507938
 6,15.8116,0.180881,0.233874,3.9111,15.6809,0.00575568
 7,10.1246,0.0795727,0.6385,2.07199,9.97389,0.0289783
+8,26.9559,0.447483,7.09989,1.70531,23.1089,0.357833
+9,12.1141,0.152255,1.40427,1.7354,11.7962,0.0747886
+10,8.1078,0.064052,0.604569,1.14904,8.0099,0.0316059

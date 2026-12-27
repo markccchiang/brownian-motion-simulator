@@ -14,11 +14,14 @@ SIGMAS = (0.05, 0.035, 0.025, 0.0175)
 PARTS = (3, 3, 3, 2)  # groups of particles at each step size
 WIDTHS = (0.2, 0.4, 0.8, 4.0)
 PUSH, BOUNCE, LINES_UP, GUIDED_BOUNCE, GUIDED = RULES
-CORNER = 1.8  # height of an exit in the corner
+CORNER, OFF_CENTRE = 1.8, 1.0  # heights of an exit in the corner, and halfway to it
 SWIMMERS = (  # rule, the run length at which it was fastest in cases.guided_checks, and height of the exit
     (PUSH, 1.6, 0.0), (BOUNCE, 10.0, 0.0), (LINES_UP, 4.0, 0.0), (GUIDED_BOUNCE, 160.0, 0.0), (GUIDED, 160.0, 0.0),
-    (LINES_UP, 1000.0, CORNER), (GUIDED_BOUNCE, 64.0, CORNER), (GUIDED, 400.0, CORNER),  # small steps favour longer runs for lining up
+    # Away from the middle, longer runs than in cases.guided_checks do better at small steps for some rules.
+    (LINES_UP, 1000.0, CORNER), (GUIDED_BOUNCE, 64.0, CORNER), (GUIDED, 400.0, CORNER),
+    (LINES_UP, 1000.0, OFF_CENTRE), (GUIDED_BOUNCE, 64.0, OFF_CENTRE), (GUIDED, 400.0, OFF_CENTRE),
 )
+PLACES = {0.0: "", CORNER: ", corner", OFF_CENTRE: ", off centre"}
 OVERSHOOT = 0.5826  # -zeta(1/2) / sqrt(2 pi)
 
 
@@ -35,7 +38,7 @@ def with_edges(width):
 
 def short(option):
     rule, length, centre = option
-    return f"{rule.replace(' (leave others at 45 degrees)', ', 45° elsewhere').replace(' (bounce elsewhere)', ', bounce elsewhere')}, {length:g}{', corner' if centre else ''}"
+    return f"{rule.replace(' (leave others at 45 degrees)', ', 45° elsewhere').replace(' (bounce elsewhere)', ', bounce elsewhere')}, {length:g}{PLACES[centre]}"
 
 
 def main():
@@ -81,7 +84,7 @@ def main():
               + f"  -> {value:6.2f} +/- {error:.2f}  slope {slope / value:.2f}  chi2 {misfit:.1f}  with edges {limits[-1][5]:.2f}  at 0.05 too long by {limits[-1][6]:.1%}")
     print("Gain over the best rule for all walls, at step 0.05 and at 0")
     gains = []
-    for centre, name in ((0.0, "middle"), (CORNER, "corner")):
+    for centre, name in ((0.0, "in the middle"), (CORNER, "in the corner"), (OFF_CENTRE, "off centre")):
         same = [i for i, k in enumerate(SWIMMERS) if k[2] == centre]
         single = [i for i in same if SWIMMERS[i][0] not in (GUIDED_BOUNCE, GUIDED)]
         for i in same:
@@ -95,7 +98,7 @@ def main():
                 gain = times[best][0] / times[i][0]
                 row += [gain, gain * np.hypot(times[best][1] / times[best][0], times[i][1] / times[i][0])]
             gains.append(row)
-            print(f"  exit in the {name}, {short(SWIMMERS[i])}: {row[1]:.2f} +/- {row[2]:.2f}, {row[3]:.2f} +/- {row[4]:.2f}")
+            print(f"  exit {name}, {short(SWIMMERS[i])}: {row[1]:.2f} +/- {row[2]:.2f}, {row[3]:.2f} +/- {row[4]:.2f}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     names = [f"gate {w:g} without swimming" for w in WIDTHS] + [short(k).replace(",", ";") for k in SWIMMERS]
@@ -109,12 +112,14 @@ def main():
     write_csv(args.output_dir / "zero_step_gains.csv", shared | {"cases": "as in zero_step_swimmers.csv"},
               dict(zip(("case", "gain_at_0.05", "its_error", "gain_at_0", "error"), np.array(gains).T)))
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5), layout="constrained")
+    fig, axes = plt.subplots(2, 2, figsize=(11, 9), layout="constrained")
+    axes = axes.ravel()
     fine = np.linspace(0, 0.053, 100)
     parts = (
         (axes[0], WIDTHS, [f"Gate {w:g}" for w in WIDTHS], (INK, BLUE, ORANGE, AQUA), "Dos^", "Diffusion only", "Mean escape time / theory"),
         (axes[1], SWIMMERS[:5], None, (INK, BLUE, ORANGE, AQUA, MUTED), "Dos^v", "Swimmers, exit in the middle", "Mean escape time / its value at step 0"),
-        (axes[2], SWIMMERS[5:], None, (ORANGE, AQUA, MUTED), "s^v", "Swimmers, exit in the corner", "Mean escape time / its value at step 0"),
+        (axes[2], SWIMMERS[8:], None, (ORANGE, AQUA, MUTED), "s^v", "Swimmers, exit off centre", "Mean escape time / its value at step 0"),
+        (axes[3], SWIMMERS[5:8], None, (ORANGE, AQUA, MUTED), "s^v", "Swimmers, exit in the corner", "Mean escape time / its value at step 0"),
     )
     for ax, options, labels, colors, markers, title, ylabel in parts:
         for k, color, marker, label in zip(options, colors, markers, labels or [short(k) for k in options]):
