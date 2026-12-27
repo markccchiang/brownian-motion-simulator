@@ -2,7 +2,7 @@
 
 # What the studies found
 
-One finding for each of the 38 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
+One finding for each of the 39 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
 smaller steps and other random numbers, and on tests against special cases. None of this has been reviewed by others.
 
 ## In short
@@ -74,6 +74,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 | --- | --- | --- |
 | [Stochastic resetting](resetting.md#stochastic-resetting) | Starting over frees swimmers that are stuck at walls, up to 7 times faster. It slows guided ones | Formula |
 | [Resetting with a real trip back](resetting.md#resetting-with-a-real-trip-back) | It still helps badly stuck swimmers if they have to swim back | Formula |
+| [What resetting costs](resetting.md#what-resetting-costs) | On a line, 10 to 30 kT buy nearly all of the gain. For trapped swimmers, starting over saves energy only if they burn as much at walls as elsewhere | Formula on the line and in a trap; simulation for swimmers |
 
 ## How far to trust it
 

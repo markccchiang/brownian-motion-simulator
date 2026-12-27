@@ -237,8 +237,48 @@ def resetting_passage_time(rate, distance, diffusion):
 
 def returning_passage_time(rate, distance, diffusion, return_speed):
     """The same if the way back takes time, at a steady speed (Pal, Kusmierz and Reuveni, 2020)."""
+    return resetting_passage_time(rate, distance, diffusion) + returning_distance(rate, distance, diffusion) / return_speed
+
+
+def returning_distance(rate, distance, diffusion):
+    """Mean total length of the ways back in this search."""
     z = np.sqrt(rate / diffusion) * distance
-    return resetting_passage_time(rate, distance, diffusion) + distance / return_speed * (2 * np.sinh(z) / z - 1)
+    return distance * (2 * np.sinh(z) / z - 1)
+
+
+def fastest_resetting(work):
+    """Return the shortest mean search time for this much work, in units of distance^2 / D and kT, and the rate for it, times distance^2 / D.
+
+    A steady force drags the particle back (Pal, Pal, Park and Lee, 2023).
+    """
+    z = np.linspace(0.02, 1.6, 20001)  # the best rate never exceeds that for free resets
+    time = np.expm1(z) / z**2 + returning_distance(z**2, 1.0, 1.0) ** 2 / work
+    return time.min(), z[time.argmin()] ** 2
+
+
+def least_reset_work(spread, known=False):
+    """Least work, in units of kT, to bring a particle back into a normal density, after spreading freely for a random time.
+
+    The spread of this density is in units of sqrt(D / rate). If known, the time since the last reset can be used.
+    """
+    if known:
+        t = (np.arange(200000) + 0.5) / 200000
+        return np.mean(np.log1p(-2 * np.log(t) / spread**2)) / 2
+    # Before the reset, the density is the exponential one of resetting, blurred by the spread.
+    step = min(spread / 20, 0.01)
+    reach = np.ceil(20 / step) * step
+    x = np.arange(-reach, reach + step / 2, step)
+    near = np.arange(-np.ceil(8 * spread / step), np.ceil(8 * spread / step) + 1) * step
+    blur = np.exp(-(near**2) / (2 * spread**2))
+    density = np.convolve(resetting_density(x, 1.0, 1.0), blur / blur.sum(), mode="same")
+    return density_entropy(density / (density.sum() * step), step) - spread_entropy(spread**2)
+
+
+def timed_reset_work(spread, duration):
+    """Least mean work, in units of kT, for such a reset within a duration x rate, if the time since the last reset is known."""
+    t = (np.arange(200000) + 0.5) / 200000
+    width = np.sqrt(spread**2 - 2 * np.log(t))
+    return least_reset_work(spread, known=True) + np.mean((width - spread) ** 2) / duration
 
 
 def resetting_density(x, rate, diffusion):

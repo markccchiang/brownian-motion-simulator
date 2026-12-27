@@ -82,6 +82,7 @@ sorting_cost
 
 resetting
 resetting_returns
+resetting_cost
 :::
 
 :::{toctree}

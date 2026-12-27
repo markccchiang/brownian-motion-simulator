@@ -193,9 +193,29 @@ Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152)
 [*Nature* 483, 187 (2012)](https://doi.org/10.1038/nature10872),
 [arXiv:1503.06537](https://arxiv.org/abs/1503.06537). Only the longer report on arXiv was read, in part.
 
+(ref-fuchs)=
+**J. Fuchs, S. Goldt and U. Seifert**, "Stochastic thermodynamics of resetting",
+[*Europhys. Lett.* 113, 60009 (2016)](https://doi.org/10.1209/0295-5075/113/60009),
+[arXiv:1603.01141](https://arxiv.org/abs/1603.01141). Read in part.
+
+(ref-goerlich)=
+**R. Goerlich, M. Li, L. B. Pires, P.-A. Hervieux, G. Manfredi and C. Genet**, "Taming a Maxwell's demon for experimental stochastic resetting",
+[*Phys. Rev. E* 112, 064116 (2025)](https://doi.org/10.1103/jcvp-6yw2),
+[arXiv:2306.09503](https://arxiv.org/abs/2306.09503). Only the abstract was read.
+
 (ref-landauer)=
 **R. Landauer**, "Irreversibility and Heat Generation in the Computing Process",
 [*IBM J. Res. Dev.* 5, 183 (1961)](https://doi.org/10.1147/rd.53.0183). Not read.
+
+(ref-olsen)=
+**K. S. Olsen, D. Gupta, F. Mori and S. Krishnamurthy**, "Thermodynamic cost of finite-time stochastic resetting",
+[*Phys. Rev. Research* 6, 033343 (2024)](https://doi.org/10.1103/PhysRevResearch.6.033343),
+[arXiv:2310.11267](https://arxiv.org/abs/2310.11267). Read in part.
+
+(ref-pal-cost)=
+**P. S. Pal, A. Pal, H. Park and J. S. Lee**, "Thermodynamic trade-off relation for first passage time in resetting processes",
+[*Phys. Rev. E* 108, 044117 (2023)](https://doi.org/10.1103/PhysRevE.108.044117),
+[arXiv:2305.04562](https://arxiv.org/abs/2305.04562). Read in part.
 
 (ref-paneru)=
 **G. Paneru, D. Y. Lee, T. Tlusty and H. K. Pak**, "Lossless Brownian Information Engine",

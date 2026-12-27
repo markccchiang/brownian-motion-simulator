@@ -5,7 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from analysis import mean_and_error, write_csv
+from analysis import mean_and_error, swimming_work, write_csv
 from cases.common import AQUA, BLUE, INK, ORANGE, make_parser, plt, positive, save_figure
 from cases.run_length import step_size
 from cases.self_propelled import random_headings
@@ -96,6 +96,7 @@ def turn_from(heading, normal, rule):
 def escape_times(
     rule, run_length, speed, radius, centre, tumble, sigma, particles, diffusion, seed,
     circling=0.0, limit=np.inf, start=None, resetting=0.0, return_speed=np.inf, watch=None,
+    cost=False,
 ):
     """Return the time each swimmer takes to leave the right chamber.
 
@@ -104,7 +105,9 @@ def escape_times(
     an infinite time. All start at the point start, if it is given, or else spread evenly. Each goes
     back to a new start, with a random heading, at the rate resetting. The way back is straight, and takes
     no time unless a return_speed is given. After each step, watch is called with the time, the positions
-    and which swimmers are still inside; the others are then removed.
+    and which swimmers are still inside; the others are then removed. With cost, also return the work of
+    swimming, in units of kT, without the way back, and the total length of the ways back, for each swimmer.
+    All must leave in this case.
     """
     rng = np.random.default_rng(seed)
     dt = step_dt(diffusion, sigma)
@@ -120,29 +123,38 @@ def escape_times(
     positions = starts(particles)
     heading = random_headings(particles, rng)
     returning = np.zeros(particles)  # time spent on the way back
-    times = []
+    work, way = np.zeros((2, particles))
+    times, works, ways = [], [], []
     i = 0
     while len(positions) and i * dt < limit:
         i += 1
         if tumble:
             heading = np.where(rng.random(len(heading)) < -np.expm1(-rate * dt), random_headings(len(heading), rng), heading)
         move, heading = swim(heading, speed, 0.0 if tumble else rate, dt, rng, circling)
+        before = positions
         positions, exit_wall, others = disk_step(positions, move + rng.normal(scale=sigma, size=positions.shape), radius, gate)
         heading = turn_from(heading, exit_wall, exit_rule)
         for axis in np.eye(2):
             heading = turn_from(heading, others * axis, other_rule)
+        if cost:
+            work += swimming_work(positions - before, move, dt, diffusion)
         inside = positions[:, 0] >= WALL_X
         if watch:
             watch(i * dt, positions, inside)
         if not inside.all():
             times.extend(i * dt + returning[~inside])
-            positions, heading, returning = positions[inside], heading[inside], returning[inside]
+            works.extend(work[~inside])
+            ways.extend(way[~inside])
+            positions, heading, returning, work, way = (a[inside] for a in (positions, heading, returning, work, way))
         if resetting:
             again = np.flatnonzero(rng.random(len(positions)) < -np.expm1(-resetting * dt))
             new = starts(len(again))
-            returning[again] += np.linalg.norm(positions[again] - new, axis=1) / return_speed
+            back = np.linalg.norm(positions[again] - new, axis=1)
+            returning[again] += back / return_speed
+            way[again] += back
             positions[again], heading[again] = new, random_headings(len(again), rng)
-    return np.array(times + [np.inf] * len(positions))
+    times = np.array(times + [np.inf] * len(positions))
+    return (times, np.array(works), np.array(ways)) if cost else times
 
 
 def run(case, rule, run_length, sigma, particles, diffusion, seed):

@@ -25,14 +25,16 @@ BOX_RATES = (0.01, 0.03, 0.1, 0.25, 0.5, 1.0)  # resets per distance swum
 SCAN = np.geomspace(0.005, 2, 60)
 
 
-def line_times(rate, dt, particles, diffusion, seed, return_speed=np.inf):
+def line_times(rate, dt, particles, diffusion, seed, return_speed=np.inf, cost=False):
     """Return the times at which particles on a line first reach the target, if they are sent back to their start at this rate.
 
     Touches within a step are included, as in the first-passage study. The way back takes no time unless a
-    return_speed is given.
+    return_speed is given. With cost, a steady force drags them back at this mean speed, so that the time of each way
+    back is random, and the distances that each was dragged in all are returned as well.
     """
     rng = np.random.default_rng(seed)
     sigma = step_sigma(diffusion, dt)
+    dragged, distances = np.zeros(particles), []
     x = np.full(particles, DISTANCE)
     returning = np.zeros(particles)  # time spent on the way back
     times = []
@@ -42,11 +44,15 @@ def line_times(rate, dt, particles, diffusion, seed, return_speed=np.inf):
         new = x + rng.normal(scale=sigma, size=len(x))
         reached = (new <= 0) | (rng.random(len(x)) < np.exp(-np.maximum(x * new, 0) / (diffusion * dt)))
         times.extend(i * dt + returning[reached])
-        x, returning = new[~reached], returning[~reached]
+        distances.extend(dragged[reached])
+        x, returning, dragged = new[~reached], returning[~reached], dragged[~reached]
         again = rng.random(len(x)) < -np.expm1(-rate * dt)
-        returning[again] += np.abs(x[again] - DISTANCE) / return_speed
+        way = np.abs(x[again] - DISTANCE)
+        # The first time at which a dragged particle is back has an inverse Gaussian (Wald) distribution.
+        returning[again] += rng.wald(way / return_speed, way**2 / (2 * diffusion)) if cost else way / return_speed
+        dragged[again] += way
         x[again] = DISTANCE
-    return np.array(times)
+    return (np.array(times), np.array(distances)) if cost else np.array(times)
 
 
 def free_positions(rate, dt, particles, diffusion, seed):

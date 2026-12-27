@@ -85,6 +85,64 @@ So the slower the way back, the fewer resets are best.
 Two of the 40 points then missed the prediction by 3.1 and 3.2 standard errors, but both agreed when repeated with new seeds.
 Real swimmers would also have to know the way back and be able to steer, which is assumed here.
 
+## What resetting costs
+
+```sh
+uv run python -m cases.resetting_cost     # uses most CPU cores for about 20 seconds
+```
+
+Starting over is not free: something has to bring the particle back. This study counts the work, in units of `kT`.
+
+![What resetting costs](../results/resetting_cost.png)
+
+**On a line, a faster search costs more work.** A steady force drags the particle back to its start at `x0`, at a mean speed `u`. Each way back over a distance `d` takes `u d / D` of work. For a given amount of work there is a shortest search time (Pal and others, 2023):
+
+| Work of all resets / kT | Shortest mean time, times `D / x0^2` | Longer than with free resets | Best rate, times `x0^2 / D` |
+| --- | --- | --- | --- |
+| 1 | 3.40 | 120% | 0.62 |
+| 3 | 2.33 | 51% | 1.03 |
+| 10 | 1.84 | 19% | 1.58 |
+| 30 | 1.66 | 7% | 2.03 |
+| 100 | 1.58 | 2% | 2.34 |
+
+The table is theory. The simulation agrees with the formulas behind it at 16 combinations of rate and speed, within 2.7 standard errors. So 10 to 30 kT buy nearly all of the gain, and an instant return would take infinite work.
+
+**A sudden trap wastes most of its work.** In experiments, a light trap pulls the particle back. If it is switched on suddenly, each reset costs `D / (r s^2)`, where `s` is the spread of the places from which the next try starts (Olsen and others, 2024). Resetting ten
+times more exactly costs a hundred times more. A slow, clever trap would need far less. Here `s` is in units of `sqrt(D / r)`:
+
+| Spread `s` | Sudden trap | Least possible (theory) | Least, if the time since the last reset is known |
+| --- | --- | --- | --- |
+| 0.05 | 395 ± 2 (theory 400) | 3.3 | 3.1 |
+| 0.1 | 100.0 ± 0.6 (100) | 2.6 | 2.4 |
+| 0.4 | 6.21 ± 0.04 (6.25) | 1.3 | 1.1 |
+
+The least work follows from the [entropy](forces.md#entropy-and-information) that a reset removes. Knowing how long the particle was free is [information](forces.md#information-engine), and saves up to 0.2 kT. We simulated the best trap for this case: with `s = 0.1`, a reset costs 2.55 ± 0.01 kT if it takes
+`10 / r`, 4.15 ± 0.04 within `1 / r` and 20.0 ± 0.3 within `0.1 / r`. All agree with theory.
+
+**For swimmers, it depends on what is counted.** They swim back to the middle at their own speed `v`. A swimmer needs `v / D` = 16 kT per unit of length to push itself through the fluid, but a swimmer held by a wall moves nothing and does no such work. A real one keeps
+its motor running. So there are two ways to count: only the work on the fluid, or full power all the time.
+
+| Rule and run length | Resets per distance swum | `v` times the mean escape time | Work on the fluid / kT | At full power / kT |
+| --- | --- | --- | --- | --- |
+| Push, 100 | none | 416 ± 7 | 158 ± 2 | 6660 ± 120 |
+| | 0.03 | 216 ± 4 | 487 ± 8 | 3460 ± 60 |
+| | 0.5 | 91 ± 2 | 1137 ± 18 | 1460 ± 20 |
+| Push, 25 | none | 139 ± 2 | 186 ± 3 | 2230 ± 40 |
+| | 0.25 | 82 ± 1 | 793 ± 13 | 1310 ± 20 |
+| Push, 4 | none | 54 ± 1 | 304 ± 5 | 860 ± 10 |
+| Guided, 45° elsewhere, 100 | none | 7.9 ± 0.1 | 96 ± 1 | 127 ± 1 |
+
+- **Counted as work on the fluid, resetting never pays.** For push with a run length of 100, escape becomes 4.6 times faster but takes 7 times more work. About half of it goes into the ways back, and the rest into swimming about in between.
+- **At full power, resetting saves energy whenever it saves time,** here up to 4.6 times. Then the cost is simply `v / D` times the distance that would be swum in this time.
+- **The guided rule is the cheapest either way,** and the fastest. Resetting only makes it dearer.
+
+Which count is right depends on the swimmer. For *E. coli*, only about 2% of the power of its motors drives it forward (Chattopadhyay and others, 2006), so full power is closer to what it burns, and the numbers would be about 50 times larger.
+
+**How exact this is.** With half the step and another seed, times and work in the box changed by at most 4% in the six settings tested. Half or twice the number of small jumps of the trap changes nothing beyond the errors. Swimmers are assumed to find
+the way back in a straight line, and steering is not counted.
+
+A short search found no other study of this cost for swimmers that leave a chamber. The results for the line and the sudden trap are known.
+
 ---
 
 [Home](../README.md) | Previous: [Sorting](sorting.md) | Next: [References](references.md)

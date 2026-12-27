@@ -209,6 +209,21 @@ All for [what sorting costs](sorting.md#what-sorting-costs):
   [*Physical Review E* 100, 050603 (2019)](https://doi.org/10.1103/PhysRevE.100.050603),
   [arXiv:1909.11684](https://arxiv.org/abs/1909.11684). Read in part
 
+All for [what resetting costs](resetting.md#what-resetting-costs), which also uses Chattopadhyay and others (2006):
+
+- **J. Fuchs, S. Goldt and U. Seifert**, "Stochastic thermodynamics of resetting",
+  [*Europhysics Letters* 113, 60009 (2016)](https://doi.org/10.1209/0295-5075/113/60009),
+  [arXiv:1603.01141](https://arxiv.org/abs/1603.01141). Read in part
+- **R. Goerlich, M. Li, L. B. Pires, P.-A. Hervieux, G. Manfredi and C. Genet**, "Taming a Maxwell's demon for experimental stochastic resetting",
+  [*Physical Review E* 112, 064116 (2025)](https://doi.org/10.1103/jcvp-6yw2),
+  [arXiv:2306.09503](https://arxiv.org/abs/2306.09503). Only the abstract was read
+- **K. S. Olsen, D. Gupta, F. Mori and S. Krishnamurthy**, "Thermodynamic cost of finite-time stochastic resetting",
+  [*Physical Review Research* 6, 033343 (2024)](https://doi.org/10.1103/PhysRevResearch.6.033343),
+  [arXiv:2310.11267](https://arxiv.org/abs/2310.11267). Read in part
+- **P. S. Pal, A. Pal, H. Park and J. S. Lee**, "Thermodynamic trade-off relation for first passage time in resetting processes",
+  [*Physical Review E* 108, 044117 (2023)](https://doi.org/10.1103/PhysRevE.108.044117),
+  [arXiv:2305.04562](https://arxiv.org/abs/2305.04562). Read in part
+
 ## Self-propelled particles
 
 Reviews:
