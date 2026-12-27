@@ -2,7 +2,7 @@
 
 # What the studies found
 
-One finding for each of the 37 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
+One finding for each of the 38 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
 smaller steps and other random numbers, and on tests against special cases. None of this has been reviewed by others.
 
 ## In short
@@ -29,6 +29,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 | [Jarzynski equality](forces.md#jarzynski-equality) | Fast pulls give the exact free energy, unless they waste too much work | Formula |
 | [Tilted washboard](forces.md#tilted-washboard) | Near the critical tilt, bumps make particles spread up to 10 times faster at the heights tried | Formula, within 2.5 standard errors |
 | [Entropy and information](forces.md#entropy-and-information) | A single path can lose entropy, but rarely. Erasing a bit needs `kT ln 2` of work, and more if done fast | Formula |
+| [Information engine](forces.md#information-engine) | Knowing where a particle is can pay for work, up to `kT` times the information, but only if it is used slowly | Formula, within 2.5 standard errors |
 
 ## Swimmers leaving a chamber
 

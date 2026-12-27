@@ -130,6 +130,7 @@ and the listed error is too small: at $L^2/D$, two runs gave 0.90 ± 0.05 and 0.
 ## Information as a resource
 
 The principle also works the other way round. Knowing on which side a particle is allows one to gain up to $k_BT\ln2$ of work. [Toyabe and others](#ref-toyabe) turned information into energy in this way, with a small particle on a staircase of potentials.
+[](information_engine.md) simulates two engines of this kind.
 
 An even mixture of two kinds of particles holds one bit per particle. At 99% purity 0.08 bits are left, so [sorting](sorting_swimmers.md) also lowers an entropy. [](sorting_cost.md) compares this with the work of the swimmers.
 

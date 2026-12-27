@@ -179,6 +179,23 @@ All for [entropy and information](forces.md#entropy-and-information):
   [*Nature Physics* 6, 988 (2010)](https://doi.org/10.1038/nphys1821),
   [arXiv:1009.5287](https://arxiv.org/abs/1009.5287). Only a summary was read
 
+All for the [information engine](forces.md#information-engine), which also uses Toyabe and others (2010):
+
+- **D. Abreu and U. Seifert**, "Extracting work from a single heat bath through feedback",
+  [*Europhysics Letters* 94, 10001 (2011)](https://doi.org/10.1209/0295-5075/94/10001),
+  [arXiv:1102.3826](https://arxiv.org/abs/1102.3826)
+- **G. Paneru, D. Y. Lee, T. Tlusty and H. K. Pak**, "Lossless Brownian Information Engine",
+  [*Physical Review Letters* 120, 020601 (2018)](https://doi.org/10.1103/PhysRevLett.120.020601),
+  [arXiv:1802.01868](https://arxiv.org/abs/1802.01868). Read in part
+- **T. Sagawa and M. Ueda**, "Second Law of Thermodynamics with Discrete Quantum Feedback Control",
+  [*Physical Review Letters* 100, 080403 (2008)](https://doi.org/10.1103/PhysRevLett.100.080403). Not read
+- **T. Sagawa and M. Ueda**, "Minimal Energy Cost for Thermodynamic Information Processing: Measurement and Information Erasure",
+  [*Physical Review Letters* 102, 250602 (2009)](https://doi.org/10.1103/PhysRevLett.102.250602),
+  [arXiv:0809.4098](https://arxiv.org/abs/0809.4098). Read in part
+- **T. Sagawa and M. Ueda**, "Generalized Jarzynski Equality under Nonequilibrium Feedback Control",
+  [*Physical Review Letters* 104, 090602 (2010)](https://doi.org/10.1103/PhysRevLett.104.090602),
+  [arXiv:0907.4914](https://arxiv.org/abs/0907.4914). Read in part
+
 All for [what sorting costs](sorting.md#what-sorting-costs):
 
 - **S. Chattopadhyay, R. Moldovan, C. Yeung and X. L. Wu**, "Swimming efficiency of bacterium *Escherichia coli*",

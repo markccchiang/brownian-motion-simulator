@@ -237,6 +237,61 @@ removing the tilt. The particle then sits on the right, wherever it started. Dur
 
 Reading: Seifert (2005) on entropy along a path; Bérut and others (2012), an experiment that erased a bit; Toyabe and others (2010), an experiment that turned information into energy. See the [references](references.md#entropy-and-information).
 
+## Information engine
+
+```sh
+uv run python -m cases.information_engine     # uses most CPU cores for about 25 seconds
+```
+
+[Erasing a bit](#entropy-and-information) costs work. Here is the other side: knowing where a particle is can *pay* for work. Without that knowledge, no engine can gain work from surroundings at a single temperature.
+Sagawa and Ueda (2008, 2010) showed how much a measurement is worth at most:
+
+```
+work gained  <=  kT x information          <exp(-W/kT - I)> = 1
+```
+
+`W` is the work done on a particle and `I` the information from its measurement, in natural units. The equality is [Jarzynski's](#jarzynski-equality), extended by `I`. It holds if the potential ends as it began, as it does here, apart from its place.
+
+![Information engine](../results/information_engine.png)
+
+**1. An engine in a trap.** A particle sits in a harmonic trap. Its position is measured, with some error. Then the trap jumps to where the particle most likely is, becomes stiffer, and slowly loosens again. The particle pushes outwards as it
+spreads, and that gives work. Abreu and Seifert (2011) found the best way to do this. Errors are in units of the spread in the trap, and durations in relaxation times:
+
+| Measurement error | Information | Gained by only moving the trap | Gained within 1 | Gained within 100 |
+| --- | --- | --- | --- | --- |
+| 0.2 | 1.629 | 0.479 ± 0.002 | 1.286 ± 0.004 | 1.625 ± 0.003 |
+| 0.5 | 0.805 | 0.400 ± 0.002 | 0.647 ± 0.003 | 0.805 ± 0.003 |
+| 1 | 0.347 | 0.248 ± 0.002 | 0.303 ± 0.002 | 0.345 ± 0.002 |
+| 3 | 0.053 | 0.051 ± 0.001 | 0.051 ± 0.001 | 0.053 ± 0.001 |
+
+- **Slow feedback turns almost all of the information into work.** All 49 values are within 0.010 kT of theory, and within 2.5 standard errors.
+- **Only moving the trap gains at most 0.5 kT**, however good the measurement is.
+
+**2. Haste wastes information.** To run again at once, the engine must end each cycle in equilibrium. With an error of 0.5, such a cycle gains nothing if it is shorter than 0.38 relaxation times. It gives the most power, 0.53 kT per relaxation time,
+with cycles of 0.76. Then exactly half of the information becomes work, and this holds for any error. It follows in one line from the results of Abreu and Seifert, who only estimated the power. We have not searched for it elsewhere.
+
+**3. Jarzynski's equality needs the information.** For slow feedback the average of `exp(-W/kT - I)` is 1 within 0.2% at every error. Without `I` it is far from 1, for example 1 + 1/error² if the trap is only moved. For small errors and fast feedback,
+simulated averages come out too low, such as 0.55 instead of 1. That is no failure of the theory: a few very rare particles make up the rest. If the trap is only moved, the listed errors mean little for errors up to 1 with `I`, and up to 2 without.
+
+**4. An engine that knows one bit.** Now the question is only whether a particle in a double well is on the left or on the right, and some answers are wrong. The erasing cycle is run backwards, with a smaller tilt if answers are less reliable. Durations are in units of `a^2 / D`:
+
+| Wrong answers | Information | Gained within 5 | Gained within 50 |
+| --- | --- | --- | --- |
+| 0.1% | 0.685 | -0.28 ± 0.01 | 0.571 ± 0.004 |
+| 5% | 0.495 | -0.53 ± 0.01 | 0.358 ± 0.005 |
+| 20% | 0.193 | -0.76 ± 0.01 | 0.082 ± 0.004 |
+| 40% | 0.020 | -0.87 ± 0.01 | -0.075 ± 0.003 |
+
+A slow engine with good answers gains most of what a bit is worth, `ln 2 = 0.693`. A fast one, or one with poor answers, costs work. This cycle is not the best possible.
+
+**Why this does not break the second law.** The answer has to be stored, and the memory cleared before the next cycle. In our own numbers, erasing a bit within 50 costs 0.788 kT and using it within 50 gains at most 0.571. Together they lose 0.22 kT per cycle.
+Even at best, a sure answer gains `ln 2`, and erasing it costs `ln 2` in a memory with two equal wells like ours. Other memories can be cheaper to erase, but then writing the answer costs more: together, measuring and erasing cost at least
+`kT` times the information (Sagawa and Ueda, 2009). So Maxwell's demon, who gains work by looking at molecules, cannot beat the second law.
+
+**How exact this is.** The trap changes in 500 small jumps, which lowers the gain by up to about 0.005 kT. Half the time step in the double well, with the same and another seed, changes the gain by less than 2 standard errors. The cost of measuring is not simulated.
+
+Reading: Toyabe and others (2010) and Paneru and others (2018), experiments with small particles. See the [references](references.md#entropy-and-information).
+
 ---
 
 [Home](../README.md) | Previous: [Walls and gates](walls-and-gates.md) | Next: [Active motion](active-motion.md)

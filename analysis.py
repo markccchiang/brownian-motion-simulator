@@ -380,6 +380,50 @@ def sorted_bits(kept, other):
     return bits
 
 
+def measured_width(error):
+    """Standard deviation of a position that is known from one measurement, in units of its spread in the trap, as is the error."""
+    return error / np.sqrt(1 + error**2)
+
+
+def measured_information(error):
+    """Mean information, in natural units, from measuring a position in a harmonic trap with this normally distributed error."""
+    return -np.log(measured_width(error))
+
+
+def best_final_width(error, duration):
+    """Width at the end of the feedback that gains most within this duration, in relaxation times, from the results of Abreu and Seifert (2011)."""
+    width = measured_width(error)
+    return (width + np.sqrt(width**2 + duration * (duration + 2))) / (duration + 2)
+
+
+def feedback_gain(error, duration, final=None):
+    """Mean work gained, in units of kT, by the best feedback after a measurement in a harmonic trap, whose centre may stay where it ends.
+
+    The best feedback holds the mean still and changes the width at a steady rate, up to the best final width or the one given.
+    """
+    width = measured_width(error)
+    final = best_final_width(error, duration) if final is None else final
+    waste = np.where(np.asarray(duration) > 0, (final - width) ** 2 / np.maximum(duration, 1e-300), 0.0)
+    return (1 - final**2) / 2 + np.log(final / width) - waste
+
+
+def best_cycle(error):
+    """Return the duration of the most powerful cycle that ends in equilibrium, in relaxation times, and its power, in kT per relaxation time.
+
+    It turns half of the information into work, and cycles of half this duration gain nothing.
+    """
+    duration = 2 * (1 - measured_width(error)) ** 2 / measured_information(error)
+    return duration, measured_information(error) / 2 / duration
+
+
+def bit_information(error):
+    """Information, in natural units, from asking in which of two equal wells a particle is, if the answer is wrong with this chance."""
+    error = np.asarray(error, dtype=float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        left = np.where(error > 0, error * np.log(error), 0.0) + np.where(error < 1, (1 - error) * np.log(1 - error), 0.0)
+    return np.log(2) + left
+
+
 def transport_cost(start, end, x):
     """Return the mean square distance of the shortest way to turn one density into another, both given at evenly spaced x.
 

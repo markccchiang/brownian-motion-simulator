@@ -64,6 +64,23 @@ def protocol(part):
     return np.interp(part, (0, 0.25, 0.5, 0.75, 1), (1, 0, 0, 1, 1)), np.interp(part, (0, 0.25, 0.5, 0.75, 1), (0, 0, 1, 1, 0))
 
 
+def bit_step(x, barrier, tilt, dt, rng):
+    """Return positions after one step in the potential BARRIER (x^4 - 2 barrier x^2) - tilt x, in units of kT, with D = 1."""
+    def drift(x):
+        return (-4 * BARRIER * (x**2 - barrier) * x + tilt) * dt
+
+    kick = rng.normal(scale=np.sqrt(2 * dt), size=x.shape)
+    first = drift(x)
+    return x + (first + drift(x + first + kick)) / 2 + kick
+
+
+def bit_start(particles, rng):
+    """Return positions in equilibrium in the double well that stores the bit."""
+    grid = np.linspace(-2, 2, 8001)
+    density = np.exp(-double_well_potential(grid, BARRIER, 1.0))
+    return np.interp(rng.random(particles), np.cumsum(density) / density.sum(), grid)
+
+
 def erase(duration, dt, particles, seed):
     """Erase a bit, stored in a double well with wells at -1 and 1 and D = 1. Return the work in units of kT, and which particles end on the right.
 
@@ -71,21 +88,13 @@ def erase(duration, dt, particles, seed):
     where b and f follow the protocol in small jumps. The jumps cost the work, and the particles move in between.
     """
     rng = np.random.default_rng(seed)
-    grid = np.linspace(-2, 2, 8001)
-    density = np.exp(-double_well_potential(grid, BARRIER, 1.0))
-    x = np.interp(rng.random(particles), np.cumsum(density) / density.sum(), grid)
+    x = bit_start(particles, rng)
     steps = round(duration / dt)
     barrier, tilt = protocol(np.arange(steps + 1) / steps)
     work = np.zeros(particles)
     for b0, b, f0, f in zip(barrier[:-1], barrier[1:], tilt[:-1], tilt[1:]):
         work += -2 * BARRIER * (b - b0) * x**2 - FORCE * (f - f0) * x
-
-        def drift(x):
-            return (-4 * BARRIER * (x**2 - b) * x + FORCE * f) * dt
-
-        kick = rng.normal(scale=np.sqrt(2 * dt), size=particles)
-        first = drift(x)
-        x = x + (first + drift(x + first + kick)) / 2 + kick
+        x = bit_step(x, b, FORCE * f, dt, rng)
     return work, x > 0
 
 

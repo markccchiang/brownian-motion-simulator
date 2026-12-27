@@ -33,6 +33,7 @@ kramers_turnover
 jarzynski
 washboard
 entropy
+information_engine
 :::
 
 :::{toctree}
