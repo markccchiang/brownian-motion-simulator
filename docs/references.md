@@ -208,7 +208,7 @@ says how these relate to the studies here:
 - **E. Lauga and others**, "Swimming in Circles: Motion of Bacteria near Solid Boundaries",
   [*Biophysical Journal* 90, 400 (2006)](https://doi.org/10.1529/biophysj.105.069401),
   [arXiv:cond-mat/0506675](https://arxiv.org/abs/cond-mat/0506675). Read in part:
-  [circling swimmers](active-motion.md#circling-swimmers)
+  [circling swimmers](active-motion.md#circling-swimmers), [circles of mixed sizes](active-motion.md#sorting-circles-of-mixed-sizes)
 - **M. Mijalkov and G. Volpe**, "Sorting of chiral microswimmers",
   [*Soft Matter* 9, 6376 (2013)](https://doi.org/10.1039/C3SM27923E),
   [arXiv:1212.6504](https://arxiv.org/abs/1212.6504). Read in part:

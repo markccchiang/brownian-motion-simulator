@@ -69,7 +69,7 @@ The standard errors of $P_2$ are 0.05 to 0.23 points. All options at $\phi=0.5$:
 
 **How exact this is.** With half the step and another seed, two boxes with the guided rule and exits in the corners gave the same purity, 98.8% at $\phi=0.5$ and 99.5% at $\phi=0.3$. One box did worse at $\phi=0.5$, with 73.1% instead of 77.1%. With exits at 1 and with push, two boxes gave 90.6% and 84.8%, 1 and 3 points less. Sorters kept up to 5 points less and delivered up to 10% less. A run length of 10 or 100 gives 98.0% and 99.3% for two boxes at $\phi=0.5$.
 
-**What is left out.** Swimmers do not stick, turn each other or stir the fluid. A crowd behind a door does not block it. The design with one exit, which needs timing, was not tested in a crowd.
+**What is left out.** All circles have the same size; [](sorting_sizes.md) mixes them. Swimmers do not stick, turn each other or stir the fluid. A crowd behind a door does not block it. The design with one exit, which needs timing, was not tested in a crowd.
 
 We have not found this question answered elsewhere, but the search was short. Related sorters exist. [Teixeira and others](#ref-teixeira) sort fast rollers from slow ones in a row of curved channels, where the crowd itself does the sorting. [Kant and others](#ref-kant) sort grains that turn left from those that turn right,
 even single ones, by how they move along walls.

@@ -698,7 +698,7 @@ own exit:
 
 **How exact this is.** With half the step and another seed, the purities with the guided rule changed by less than 2 points and the others by up to 3, and times were up to 9% shorter. A run length of 10 or 100 gives the same pattern: two boxes
 with two exits in the corners then give 99.1% and 99.7% for a radius of 1.
-Doors that let swimmers through only one way are assumed. Rows of funnels do something like it for bacteria (Galajda and others, 2007). All circles have the same size. Swimmers don't affect each other here; [sorting in a crowd](#sorting-in-a-crowd) lets them collide.
+Doors that let swimmers through only one way are assumed. Rows of funnels do something like it for bacteria (Galajda and others, 2007). All circles have the same size; [mixed sizes](#sorting-circles-of-mixed-sizes) are treated later. Swimmers don't affect each other here; [sorting in a crowd](#sorting-in-a-crowd) lets them collide.
 
 ## Crowded swimmers
 
@@ -886,6 +886,48 @@ With the guided rule, exits in the corners and circles of radius 1. "Kept" is th
 **How exact this is.** With half the step and another seed, two boxes with the guided rule and exits in the corners gave the same purity, 98.8% at 50% covered and 99.5% at 30%. One box did worse at 50%, with 73.1% instead of 77.1%. With exits at 1 and with push, two boxes gave 90.6% and 84.8%, 1 and 3 points less. Sorters kept up to 5 points less and delivered up to 10% less. A run length of 10 or 100 gives 98.0% and 99.3% for two boxes at 50% covered.
 Swimmers only push each other apart. They don't stick, turn each other or stir the fluid. Doors let swimmers through only one way, and a crowd behind a door does not hold up those that come in. The [one-exit design](#better-sorting), which needs timing, was not tested in a crowd.
 
+## Sorting circles of mixed sizes
+
+```sh
+uv run python -m cases.sorting_sizes     # uses most CPU cores for almost three minutes
+```
+
+In the sorting studies so far, all swimmers swim in circles of the same size. Real ones differ. Here the radii are spread around a median, equally for both kinds. The spread is the standard deviation of the logarithm of the radius: with a spread of 0.5, two thirds of the radii lie
+between 0.6 and 1.65 times the median, and with 1 between 0.37 and 2.7 times. For *E. coli*, Lauga and others (2006) quote radii of 10 to 50 µm from earlier work. If that covers most cells, the spread is about 0.4, but this is only a rough guess.
+
+The walls are guided, with two exits in the corners, as in [better sorting](#better-sorting).
+
+![Sorting circles of mixed sizes](../results/sorting_sizes.png)
+
+The purity for a median radius of 1 and swimmers that don't meet:
+
+| Spread | 1 box | 2 boxes | 3 boxes | Kept, 2 boxes |
+| --- | --- | --- | --- | --- |
+| 0, all the same | 89.9% | 99.7% | above 99.9% | 88% |
+| 0.25 | 89.4% | 99.3% | above 99.9% | 87% |
+| 0.5 | 87.3% | 98.5% | 99.7% | 84% |
+| 1 | 83.4% | 96.0% | 98.6% | 77% |
+| 1.5 | 79.7% | 92.9% | 97.4% | 71% |
+
+- **Moderate differences do little harm.** Up to a spread of 0.5, two boxes give 98.5% or more. With large differences a third box helps.
+- **Wide circles spoil it.** With a spread of 1, a quarter of the swimmers have circles wider than 2, half the height of the box. They make up 80% of the wrong ones after two boxes. Their path is too straight for the walls to tell which way they turn.
+- **One curve predicts all mixtures.** Swimmers that don't meet are sorted one by one, so a mixture is the average over its sizes. With shares measured for 17 single sizes, this predicts the purities of all ten mixtures within 0.7 points.
+- **A larger box helps.** Circles that are too small do less harm than those that are too wide, so it is better to make the box about 8 times as high as the median radius, which here means a median of 0.5. Two boxes then give 99.3% instead of 98.5% with a spread of 0.5, and 97.8% instead of 96.0% with 1.
+- **If one kind has wider circles,** the exits differ. With circles of 0.5 for one kind and 2 for the other, two boxes give 95.2% behind the exits of the small circles, where the wide ones stray, and 99.4% behind the others. This follows from the single sizes.
+
+In a [crowd](#sorting-in-a-crowd), two boxes, median 1:
+
+| Spread | Swimmers that don't meet | 30% covered | 50% covered |
+| --- | --- | --- | --- |
+| 0 | 99.7% | 99.6% | 98.6% |
+| 0.5 | 98.5% | 99.0% | 97.8% |
+| 1 | 96.0% | 96.5% | 95.0% |
+
+**A crowd adds little to the harm.** Three boxes give 98.4% or more in all these cases.
+
+**How exact this is.** With half the step and another seed, the purity of mixtures after two boxes changed by 0.9 points for a spread of 1.5, by up to 0.2 for smaller spreads, and by up to 0.4 in a crowd. One box did up to 4 points worse at 50% covered. The smallest circles, of 0.0625, came out up to 4 points purer, and swimmers left the first box up to 16% sooner. The single sizes still predicted the mixtures within 0.8 points. Runs twice as long in a crowd gave the same purities within 0.4 points for two boxes and a spread of 1.
+Here a swimmer keeps its radius for life, and all swim at the same speed. In a crowd they also have the same body size, although for bacteria longer cells swim in wider circles.
+
 ## Stochastic resetting
 
 ```sh
@@ -992,6 +1034,7 @@ Full details are in the [references](references.md#self-propelled-particles).
 | Single rules let swimmers out faster in a crowd, mainly because its pressure shoves them out. For push this explains only part of the change | Not found for swimmers. Agranov and Meerson (2018) treat interacting particles that diffuse through a small hole |
 | The guiding wall has to reach the corners, and one-way ridges on it speed up escape | Not found in a short search. One-way barriers are known: Galajda and others (2007) gathered bacteria with a wall of funnels |
 | Two boxes with exits in the corners still sort cleanly by turning direction in a crowd | Not found in a short search. Known are sorters for other kinds: Teixeira and others (2026) sort fast rollers from slow ones in curved channels, where the crowd itself does the sorting. Kant and others (2025) sort grains that turn left from those that turn right, even single ones |
+| Sorting by turning direction survives moderate differences in circle size, and wide circles spoil it most | Not found in a short search. Mijalkov and Volpe (2013) sort swimmers by how fast they turn |
 | In a crowd, guided swimmers lose their time in the queue before the exit wall, not at the exit | Not found in a short search. That swimmers crowd at walls is known: Yang and others (2014) |
 | Resetting makes a search on a line finite, with a best rate, and its effect follows from the times without it | Known: Evans and Majumdar (2011), Reuveni (2016), Pal and Reuveni (2017). Tested in experiments with small beads by Tal-Friedman and others (2020) |
 | Resetting helps swimmers with long runs that get stuck at walls | Known for a circular cavity: Zhang and others (2023) |

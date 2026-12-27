@@ -48,11 +48,12 @@ def close_pairs(positions, room, reach):
     return order[np.concatenate(first)], order[np.concatenate(second)]
 
 
-def sorter(rule, centre, circle, coverage, meet, boxes, run_length, distance, sigma, swimmers, diffusion, seed, radius=RADIUS):
+def sorter(rule, centre, circle, coverage, meet, boxes, run_length, distance, sigma, swimmers, diffusion, seed, radius=RADIUS, spread=0.0):
     """Run sorters with two exits per box, and count which swimmers leave where.
 
     The first box of each sorter holds a constant even mixture that covers this share of its floor: a swimmer that leaves is
-    replaced by one of the same kind at a random free place. Each exit of the first box leads to its own row of boxes. A swimmer
+    replaced by one of the same kind at a random free place. The radii of the circles have the median circle, and their
+    logarithms the standard deviation spread. Each exit of the first box leads to its own row of boxes. A swimmer
     goes on along the row as long as it takes the same exit again, and is taken out if it takes the other one.
     Several sorters, with at least this many swimmers in all in their first boxes, run for the time in which each swims this distance.
 
@@ -71,6 +72,9 @@ def sorter(rule, centre, circle, coverage, meet, boxes, run_length, distance, si
 
     positions = rng.uniform(low, high, size=(number * sorters, 2))
     turn = np.tile((1, -1), len(positions) // 2)
+    circles = circle * np.ones(len(positions))
+    if spread:
+        circles *= np.exp(rng.normal(scale=spread, size=len(positions)))
     unit = np.repeat(np.arange(sorters), number)
     stage = np.zeros(len(positions), dtype=int)
     row = np.zeros(len(positions), dtype=int)  # 1 and -1 behind the upper and the lower exit of the first box
@@ -92,7 +96,7 @@ def sorter(rule, centre, circle, coverage, meet, boxes, run_length, distance, si
     counts = np.zeros((BLOCKS, boxes, 2, 2), dtype=int)
     inside = np.zeros(boxes)
     for k in range(steps):
-        move, heading = swim(heading, SPEED, SPEED / run_length, dt, rng, turn * SPEED / circle)
+        move, heading = swim(heading, SPEED, SPEED / run_length, dt, rng, turn * SPEED / circles)
         wanted = apart(positions + move + rng.normal(scale=sigma, size=positions.shape))
         # The lower half of the box is the mirror image of the upper one, so one exit is enough.
         mirror = np.ones_like(positions)
@@ -114,7 +118,7 @@ def sorter(rule, centre, circle, coverage, meet, boxes, run_length, distance, si
         on = out[(side == along) & (stage[out] < boxes - 1)]
         onward = positions[on] + (DEPTH, 0)
         onward[:, 0] = np.minimum(onward[:, 0], high[0])
-        new = (onward, heading[on], turn[on], unit[on], stage[on] + 1, along[(side == along) & (stage[out] < boxes - 1)])
+        new = (onward, heading[on], turn[on], circles[on], unit[on], stage[on] + 1, along[(side == along) & (stage[out] < boxes - 1)])
         for i in out[stage[out] == 0]:
             mates = positions[(unit == unit[i]) & (stage == 0) & (positions[:, 0] >= WALL_X)]
             places = rng.uniform(low, high, size=(200, 2))
@@ -122,9 +126,11 @@ def sorter(rule, centre, circle, coverage, meet, boxes, run_length, distance, si
             free = np.flatnonzero(room > 4 * radius**2)
             positions[i] = places[free[0] if len(free) else room.argmax()]
             heading[i] = random_headings(1, rng)[0]
+            if spread:
+                circles[i] = circle * np.exp(rng.normal(scale=spread))
         stay = np.ones(len(positions), dtype=bool)
         stay[out[stage[out] > 0]] = False
-        positions, heading, turn, unit, stage, row = (np.concatenate((old[stay], more)) for old, more in zip((positions, heading, turn, unit, stage, row), new))
+        positions, heading, turn, circles, unit, stage, row = (np.concatenate((old[stay], more)) for old, more in zip((positions, heading, turn, circles, unit, stage, row), new))
     inside /= (steps - settle) * sorters * np.array([1] + [2] * (boxes - 1))
     return counts, inside, (steps - settle) * dt * sorters
 
