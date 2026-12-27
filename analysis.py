@@ -377,6 +377,19 @@ def washboard_density(height, tilt, period, points=2000):
     return x, density / (density.mean() * period)
 
 
+def hopping_cost(energy):
+    """Cost of precision of a particle that hops between places at random times, over its least value.
+
+    The energy, in kT, is what each hop forwards releases. Hops back are exp(energy) times rarer.
+    """
+    return energy / 2 / np.tanh(energy / 2)
+
+
+def coasting_cost(t, friction):
+    """Cost of precision after a time t for a particle with inertia that is pulled steadily, over the least value without inertia."""
+    return 1 + np.expm1(-friction * t) / (friction * t)
+
+
 def spread_entropy(variance):
     """Entropy, in natural units, of a normal distribution along one axis."""
     return np.log(2 * np.pi * np.e * variance) / 2

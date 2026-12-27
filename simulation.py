@@ -185,6 +185,20 @@ def washboard_step(x, height, tilt, period, diffusion, dt, rng):
     return x + (first + drift(x + first + kick)) / 2 + kick
 
 
+def inertial_washboard_step(x, v, height, tilt, period, friction, thermal_speed, dt, rng):
+    """Return positions and velocities after one step of a particle with inertia on the tilted washboard.
+
+    Half a push by the force, then a step of Langevin motion without force, then the other half of the push.
+    """
+    wave = 2 * np.pi / period
+
+    def push(x):
+        return (tilt + height * wave * np.sin(wave * x)) * thermal_speed**2 * dt / 2
+
+    x, v = langevin_step(x, v + push(x), friction, thermal_speed, dt, rng)
+    return x, v + push(x)
+
+
 def swim(heading, speed, turning, dt, rng, circling=0.0):
     """Return the displacement from swimming for one step, and the new headings.
 

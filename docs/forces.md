@@ -3,7 +3,7 @@
 # Forces and potentials
 
 Particles that feel a steady force or sit in a potential. Inertia is ignored, except in
-[one study](#barrier-crossing-with-inertia).
+[barrier crossing](#barrier-crossing-with-inertia) and a part of [the price of precision](#the-price-of-precision).
 
 ## Constant drift
 
@@ -291,6 +291,58 @@ Even at best, a sure answer gains `ln 2`, and erasing it costs `ln 2` in a memor
 **How exact this is.** The trap changes in 500 small jumps, which lowers the gain by up to about 0.005 kT. Half the time step in the double well, with the same and another seed, changes the gain by less than 2 standard errors. The cost of measuring is not simulated.
 
 Reading: Toyabe and others (2010) and Paneru and others (2018), experiments with small particles. See the [references](references.md#entropy-and-information).
+
+## The price of precision
+
+```sh
+uv run python -m cases.precision     # uses most CPU cores for a little over a minute
+```
+
+A particle that slides down a slope covers about the same distance in every hour, but not exactly. How much energy does it take to make such a motion regular? Without inertia there is a limit, the thermodynamic uncertainty relation of Barato and
+Seifert (2015). For a steady motion with a relative error `e` of the distance covered:
+
+```
+energy spent  >=  2 kT / e^2
+```
+
+An error of 1% costs at least 20,000 kT, however slowly one goes. The *cost* below is the energy spent over this least value, so 1 is the best possible. The slope is the [tilted washboard](#tilted-washboard), and the energy spent is the tilt times the distance.
+
+![The price of precision](../results/precision.png)
+
+**1. A smooth slope is as good as possible, and bumps are expensive.** Without bumps the cost is 1 at any tilt. With bumps it follows from the speed and the spreading, for which exact formulas are known. After a long time:
+
+| Bumps | Tilt / critical tilt | Simulation | Theory |
+| --- | --- | --- | --- |
+| 1 kT | 1 | 1.45 ± 0.03 | 1.47 |
+| 2 kT | 0.15 | 1.27 ± 0.02 | 1.23 |
+| 2 kT | 0.75 | 2.68 ± 0.05 | 2.71 |
+| 2 kT | 3 | 1.24 ± 0.02 | 1.24 |
+| 5 kT | 0.75 | 8.28 ± 0.14 | 8.26 |
+| 5 kT | 2 | 1.69 ± 0.03 | 1.69 |
+
+- **The cost is highest at medium tilts,** at 1.1, 0.75 and 0.67 times the critical tilt for bumps of 1, 2 and 5 kT. It comes back to 1 for weak and for steep tilts. Hyeon and Hwang (2017) showed this.
+- **High bumps leave only rare hops.** If each hop releases an energy `E`, the cost is `(E / 2kT) / tanh(E / 2kT)`. So big hops are wasteful: many small ones give more precision for the same energy.
+
+**2. The limit also holds for short times,** as Horowitz and Gingrich (2017) proved. At first the cost is the speed without bumps over the speed with them, here 3.9 and 1.6. It settles at 1.76 and 2.54.
+
+**3. With inertia, short trips are cheaper than the limit.** A heavy particle keeps its speed for a while, so at first it moves regularly for free. Without bumps the cost after a time `t` is
+
+```
+1 - (1 - exp(-g t)) / (g t)
+```
+
+with the friction rate `g`. That is only 0.015 at the shortest time tried. It is known that inertia breaks the limit at short times, and that some two-part devices, like a pendulum clock, break it for all times (Pietzonka, 2022).
+
+**4. Can bumps make it cheaper still?** Fischer and others (2020) conjectured that in one dimension nothing beats a free particle with the same friction, and found no exception among 500 random slopes. We repeated this with 48 combinations of bumps of 0.5 to 4 kT, tilts of 0.1 to 2 times the critical one
+and frictions of 3 to 30 `D / L^2`, each at 15 times. **No clear exception was found.** The lowest of the 720 values was 2.5 standard errors below the free particle, and with 32 times as many particles that case came out level with it or up to 1% above. Steep slopes with little friction come very close to the
+free particle, because fast particles hardly notice the bumps.
+
+After a long time, inertia can also make precision dearer. For bumps of 2 kT at the critical tilt the cost is 2.54 without inertia, 4.30 ± 0.03 at a friction of 50, and 1.60 ± 0.01 at 10.
+
+**How exact this is.** Without inertia, long-time values agree with theory within 2.9 standard errors. The largest difference, at a tilt of 0.3 with bumps of 2 kT, was chance: 16 more runs gave 1.764 ± 0.005, against 1.763. Half the time step and another seed
+changed the values by up to 3.5 standard errors. That largest change, for a free particle with inertia, was chance too: 8 more runs agree with the formula. The scan of 48 combinations and the repeats are not part of the script.
+
+Reading: Barato and Seifert (2015); Gingrich and others (2016), a proof; Hyeon and Hwang (2017) on the washboard. See the [references](references.md#entropy-and-information).
 
 ---
 

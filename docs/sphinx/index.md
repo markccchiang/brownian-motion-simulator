@@ -34,6 +34,7 @@ jarzynski
 washboard
 entropy
 information_engine
+precision
 :::
 
 :::{toctree}

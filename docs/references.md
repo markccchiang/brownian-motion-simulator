@@ -230,6 +230,22 @@ All for [what resetting costs](resetting.md#what-resetting-costs), which also us
   [*Physical Review E* 108, 044117 (2023)](https://doi.org/10.1103/PhysRevE.108.044117),
   [arXiv:2305.04562](https://arxiv.org/abs/2305.04562). Read in part
 
+All for the [price of precision](forces.md#the-price-of-precision). Only abstracts and parts of the texts were read:
+
+- **A. C. Barato and U. Seifert**, "Thermodynamic Uncertainty Relation for Biomolecular Processes",
+  [*Physical Review Letters* 114, 158101 (2015)](https://doi.org/10.1103/PhysRevLett.114.158101): the limit
+- **T. R. Gingrich, J. M. Horowitz, N. Perunov and J. L. England**, "Dissipation Bounds All Steady-State Current Fluctuations",
+  [*Physical Review Letters* 116, 120601 (2016)](https://doi.org/10.1103/PhysRevLett.116.120601): a proof for long times
+- **J. M. Horowitz and T. R. Gingrich**, "Proof of the Finite-Time Thermodynamic Uncertainty Relation for Steady-State Currents",
+  [*Physical Review E* 96, 020103 (2017)](https://doi.org/10.1103/PhysRevE.96.020103): a proof for all times
+- **C. Hyeon and W. Hwang**, "Physical Insight into the Thermodynamic Uncertainty Relation Using Brownian Motion in Tilted Periodic Potentials",
+  [*Physical Review E* 96, 012156 (2017)](https://doi.org/10.1103/PhysRevE.96.012156): the washboard without inertia
+- **L. P. Fischer, H.-M. Chun and U. Seifert**, "Free Diffusion Bounds the Precision of Currents in Underdamped Dynamics",
+  [*Physical Review E* 102, 012120 (2020)](https://doi.org/10.1103/PhysRevE.102.012120),
+  [arXiv:1912.01469](https://arxiv.org/abs/1912.01469): the conjecture for motion with inertia
+- **P. Pietzonka**, "Classical Pendulum Clocks Break the Thermodynamic Uncertainty Relation",
+  [*Physical Review Letters* 128, 130606 (2022)](https://doi.org/10.1103/PhysRevLett.128.130606): a device with inertia that beats the limit
+
 ## Self-propelled particles
 
 Reviews:
