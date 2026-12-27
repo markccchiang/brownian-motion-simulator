@@ -210,7 +210,7 @@ Paths that lose entropy exist, but become rare as time goes on. Times are in uni
 
 | Time | Mean `s` | Theory: tilt x drift speed x time | `<exp(-s)>` (exact: 1) | Paths with `s < 0` |
 | --- | --- | --- | --- | --- |
-| 0.1 | 0.385 ± 0.002 | 0.380 | 0.995 ± 0.003 | 39.9% |
+| 0.1 | 0.384 ± 0.002 | 0.380 | 0.995 ± 0.003 | 39.9% |
 | 0.3 | 1.143 ± 0.004 | 1.141 | 0.995 ± 0.010 | 30.6% |
 | 1 | 3.810 ± 0.007 | 3.804 | 0.90 ± 0.05 | 12.6% |
 
@@ -259,7 +259,7 @@ spreads, and that gives work. Abreu and Seifert (2011) found the best way to do 
 
 | Measurement error | Information | Gained by only moving the trap | Gained within 1 | Gained within 100 |
 | --- | --- | --- | --- | --- |
-| 0.2 | 1.629 | 0.479 ± 0.002 | 1.286 ± 0.004 | 1.625 ± 0.003 |
+| 0.2 | 1.629 | 0.479 ± 0.002 | 1.286 ± 0.004 | 1.624 ± 0.003 |
 | 0.5 | 0.805 | 0.400 ± 0.002 | 0.647 ± 0.003 | 0.805 ± 0.003 |
 | 1 | 0.347 | 0.248 ± 0.002 | 0.303 ± 0.002 | 0.345 ± 0.002 |
 | 3 | 0.053 | 0.051 ± 0.001 | 0.051 ± 0.001 | 0.053 ± 0.001 |

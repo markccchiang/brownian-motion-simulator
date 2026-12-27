@@ -50,9 +50,9 @@ as small as possible. With four steps and two unknowns, $\chi^2$ should be about
 | Guided, 45° elsewhere, 160 | 7.72 ± 0.04 | 7.17 ± 0.06 |
 
 - **The gain** over the best single rule falls from 3.86 to 3.52 ± 0.07 if the other walls bounce swimmers, and from 6.01 to 5.39 ± 0.09 if they leave at 45°.
-- **With the exit in the corner** the error is at most 3%, and the gains stay at 1.32 ± 0.02 and 2.06 ± 0.03.
+- **With the exit in the corner** the error is at most 3% here, and the gains are 1.25 ± 0.02 and 1.95 ± 0.03. Swimmers that line up have a run length of 1000 there. At small steps this is better than the 160 of an earlier version, which gave gains of 1.32 and 2.06.
 
-**A check with new numbers.** Runs at $\sigma=0.0125$, which the lines had not seen, agree with all eight within 1.6 standard errors. The errors cover chance only, not a possible bend of the line below the smallest step.
+**A check with new numbers.** Runs at $\sigma=0.0125$, which the lines had not seen, agree with seven of the eight within 1.6 standard errors. Lining up with an exit in the corner came out 2.7 lower. A larger repeat of that case gave 19.1 ± 0.2 at $\sigma\to0$, against 19.7 ± 0.3 here, so the gains in the corner may be nearer to 1.21 and 1.88. The errors cover chance only, not a possible bend of the line below the smallest step.
 
 ## Run it
 

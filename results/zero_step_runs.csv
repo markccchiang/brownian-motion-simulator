@@ -1,7 +1,7 @@
 # particles: 12000 at 0.05, 12000 at 0.035, 12000 at 0.025, 8000 at 0.0175
 # D: 0.005
 # seed: 1
-# cases: 0 = gate 0.2 without swimming, 1 = gate 0.4 without swimming, 2 = gate 0.8 without swimming, 3 = gate 4 without swimming, 4 = Push; 1.6, 5 = Bounce; 10, 6 = Lines up; 4, 7 = Guided; bounce elsewhere; 160, 8 = Guided; 45° elsewhere; 160, 9 = Lines up; 160; corner, 10 = Guided; bounce elsewhere; 64; corner, 11 = Guided; 45° elsewhere; 400; corner
+# cases: 0 = gate 0.2 without swimming, 1 = gate 0.4 without swimming, 2 = gate 0.8 without swimming, 3 = gate 4 without swimming, 4 = Push; 1.6, 5 = Bounce; 10, 6 = Lines up; 4, 7 = Guided; bounce elsewhere; 160, 8 = Guided; 45° elsewhere; 160, 9 = Lines up; 1000; corner, 10 = Guided; bounce elsewhere; 64; corner, 11 = Guided; 45° elsewhere; 400; corner
 # times: mean escape time without swimming, else speed x mean escape time
 case,sigma,time,error
 0,0.05,3101.35,28.4641
@@ -40,10 +40,10 @@ case,sigma,time,error
 8,0.035,7.51084,0.0362728
 8,0.025,7.4614,0.0361813
 8,0.0175,7.35158,0.0433017
-9,0.05,21.1265,0.18513
-9,0.035,21.3359,0.183445
-9,0.025,21.1747,0.184281
-9,0.0175,20.7008,0.226989
+9,0.05,19.8222,0.170686
+9,0.035,19.9935,0.172451
+9,0.025,19.9027,0.173027
+9,0.0175,19.5974,0.210866
 10,0.05,15.9026,0.116442
 10,0.035,16.1015,0.118841
 10,0.025,15.9533,0.118549

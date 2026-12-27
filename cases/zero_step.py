@@ -17,7 +17,7 @@ PUSH, BOUNCE, LINES_UP, GUIDED_BOUNCE, GUIDED = RULES
 CORNER = 1.8  # height of an exit in the corner
 SWIMMERS = (  # rule, the run length at which it was fastest in cases.guided_checks, and height of the exit
     (PUSH, 1.6, 0.0), (BOUNCE, 10.0, 0.0), (LINES_UP, 4.0, 0.0), (GUIDED_BOUNCE, 160.0, 0.0), (GUIDED, 160.0, 0.0),
-    (LINES_UP, 160.0, CORNER), (GUIDED_BOUNCE, 64.0, CORNER), (GUIDED, 400.0, CORNER),
+    (LINES_UP, 1000.0, CORNER), (GUIDED_BOUNCE, 64.0, CORNER), (GUIDED, 400.0, CORNER),  # small steps favour longer runs for lining up
 )
 OVERSHOOT = 0.5826  # -zeta(1/2) / sqrt(2 pi)
 

@@ -18,7 +18,7 @@ What a wall does to a swimmer that hits it matters more than almost anything els
 | **Guided, bounce elsewhere** | Push | Bounce |
 | **Guided, 45° elsewhere** | Push | Turn it away at 45° to the wall |
 
-The two guided rules give different gains: 3.8 and 5.6 times faster than the best single rule in the [standard box](#checks-on-the-guided-rule). Turning swimmers away at 45° is better for those that swim almost straight, and bounce is a little better for those that
+The two guided rules give different gains: 3.8 and 5.6 times faster than the best single rule in the [standard box](#checks-on-the-guided-rule), or 3.5 and 5.4 times [without the step size error](#without-the-step-size-error). Turning swimmers away at 45° is better for those that swim almost straight, and bounce is a little better for those that
 [circle strongly](#circling-swimmers). The first studies only use bounce elsewhere, and call it "push on dividing wall only" or just "guided".
 
 ## Self-propelled particles
@@ -483,7 +483,7 @@ line through the results is continued to 0.
 
 A formula with an extra logarithm, which one might expect from the edges of the exit, misses theory by 5.1 and 2.6 standard errors at the two narrowest exits.
 
-**Swimmers.** `v` times the mean escape time, for each rule at the run length that was fastest in the [checks above](#checks-on-the-guided-rule):
+**Swimmers.** `v` times the mean escape time, for each rule at the run length that was fastest in the [checks above](#checks-on-the-guided-rule). The one exception is lining up with an exit in the corner, where small steps favour longer runs:
 
 | Rule, run length | Step 0.05 | Continued to 0 | Too long at 0.05 by |
 | --- | --- | --- | --- |
@@ -494,7 +494,7 @@ A formula with an extra logarithm, which one might expect from the edges of the 
 | Guided, bounce elsewhere, 160 | 12.0 ± 0.1 | 11.0 ± 0.2 | 9% |
 | Guided, 45° elsewhere, 160 | 7.72 ± 0.04 | 7.17 ± 0.06 | 8% |
 | *Exit in the corner* | | | |
-| Lines up, 160 | 21.1 ± 0.2 | 20.8 ± 0.3 | 1% |
+| Lines up, 1000 | 19.8 ± 0.2 | 19.7 ± 0.3 | 1% |
 | Guided, bounce elsewhere, 64 | 15.9 ± 0.1 | 15.8 ± 0.2 | 1% |
 | Guided, 45° elsewhere, 400 | 10.42 ± 0.05 | 10.12 ± 0.08 | 3% |
 
@@ -504,14 +504,14 @@ A formula with an extra logarithm, which one might expect from the edges of the 
 | --- | --- | --- |
 | Middle, bounce | 3.86 ± 0.05 | 3.52 ± 0.07 |
 | Middle, 45° | 6.01 ± 0.06 | 5.39 ± 0.09 |
-| Corner, bounce | 1.33 ± 0.02 | 1.32 ± 0.02 |
-| Corner, 45° | 2.03 ± 0.02 | 2.06 ± 0.03 |
+| Corner, bounce | 1.25 ± 0.01 | 1.25 ± 0.02 |
+| Corner, 45° | 1.90 ± 0.02 | 1.95 ± 0.03 |
 
 - **The single rules gain most from smaller steps,** most of all lining up. That is why the lead shrinks by about 10% for an exit in the middle.
-- **An exit in the corner hardly suffers.**
+- **An exit in the corner suffers less,** by 3% at most here, and by 6% in a larger repeat of lining up.
 
-**How sure this is.** New runs at a step of 0.0125, which the lines had not seen, agree with all eight within 1.6 standard errors. The errors cover chance only, not a possible bend of the line below the smallest step. The run lengths were chosen at a step of 0.05 and
-might differ a little for smaller ones. Crowds, sorting and resetting were not continued to 0.
+**How sure this is.** New runs at a step of 0.0125, which the lines had not seen, agree with seven of the eight within 1.6 standard errors. Lining up with an exit in the corner came out 2.7 lower, at 19.2 ± 0.1. A larger repeat of that case gave 19.1 ± 0.2 at step 0, so its gains may be nearer to 1.21 and 1.88. The errors cover chance only, not a possible bend of the line below the smallest step. An earlier version used a run length of 160 for lining up with an exit in the corner. Longer runs do better there
+at small steps, so the corner gains were too high, 1.32 and 2.06. For the exit in the middle, a scan at the smallest step found no better run length for lining up, push or the guided rules. Crowds, sorting and resetting were not continued to 0.
 
 ## From box to circle
 
@@ -519,7 +519,7 @@ might differ a little for smaller ones. Crowds, sorting and resetting were not c
 uv run python -m cases.box_to_circle     # uses most CPU cores for up to four minutes
 ```
 
-The guided rule wins by about 4 times or more in a box and loses in a circle. What about the shape decides this?
+The guided rule wins by about 3.5 times or more in a box and loses in a circle. What about the shape decides this?
 The two earlier studies also differed in exit size, diffusion and starting points. Here all of
 these are the same, and only the shape changes. Every chamber has the area of a circle of radius
 1 and an exit 0.2 wide, and swimmers have speed 1 and start spread evenly. Four families are tried:
