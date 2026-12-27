@@ -65,7 +65,7 @@ those tried.
 | [Exit wall turns away 40% of its visitors](active-motion.md#imperfect-walls) | not run | 3.9 |
 | Other walls trap 5% of their visitors | not run | 3.4 |
 | [Swimmers go round in circles](active-motion.md#circling-swimmers) about as large as the box | 1.3 | 1.2 |
-| [A crowd](active-motion.md#crowded-swimmers) of disks that covers half of the floor | 2.6 | 3.3 |
+| [A crowd](crowds.md#crowded-swimmers) of disks that covers half of the floor | 2.6 | 3.3 |
 
 - **The exit wall has to hold swimmers, and the others must not.** If swimmers leave the exit wall at 30° or more, the gain is
   [gone](active-motion.md#walls-between-push-and-bounce).

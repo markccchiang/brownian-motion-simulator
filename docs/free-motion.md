@@ -1,4 +1,4 @@
-[Home](../README.md) | Previous: [Studies](studies.md) | Next: [Walls and gates](walls-and-gates.md)
+[Home](../README.md) | Previous: [Summary](summary.md) | Next: [Walls and gates](walls-and-gates.md)
 
 # Free motion
 
@@ -16,6 +16,8 @@ fits `D` from the simulated paths.
 
 ![Free diffusion](../results/free_diffusion.png)
 
+**Result.** With 5,000 particles the fit gives `D` = 0.00498 ± 0.00004, for an input of 0.005.
+
 Reading: Reif, *Fundamentals of Statistical and Thermal Physics*; Berg, *Random
 Walks in Biology*.
 
@@ -32,6 +34,13 @@ displacement is `4 D [t - (1 - exp(-b t)) / b]`, with `D = kT / (m b)`. For
 `4 D t`. The velocity correlation decays as `exp(-b t)`.
 
 ![Langevin motion](../results/langevin.png)
+
+**Result.** With `b = 1` and 5,000 particles, the mean squared displacement agrees with theory at both ends:
+
+| Time | Simulation | Theory |
+| --- | --- | --- |
+| 0.02 | (3.97 ± 0.06) x 10^-6 | 3.97 x 10^-6 |
+| 100 | 1.93 ± 0.03 | 1.98 |
 
 Reading: Reif.
 
@@ -74,4 +83,4 @@ Reading: Harris (1965); Krapivsky, Mallick and Sadhu (2014); Wei, Bechinger and 
 
 ---
 
-[Home](../README.md) | Previous: [Studies](studies.md) | Next: [Walls and gates](walls-and-gates.md)
+[Home](../README.md) | Previous: [Summary](summary.md) | Next: [Walls and gates](walls-and-gates.md)

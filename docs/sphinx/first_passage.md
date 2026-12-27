@@ -51,6 +51,7 @@ The program removes a particle with this probability at each step. For this prob
 ![First passage](../../results/first_passage.png)
 
 Without the correction too many particles survive. With it, the simulation follows {eq}`eq-survival`.
+At $t=1000$ theory gives 0.248. The simulation gives $0.270\pm0.003$ without the correction and $0.255\pm0.003$ with it, 2 standard errors high.
 
 ## Run it
 

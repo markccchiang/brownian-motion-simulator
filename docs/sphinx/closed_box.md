@@ -44,6 +44,7 @@ This is a sharper test than the density, because it uses every particle and need
 ![Closed box](../../results/closed_box.png)
 
 The density follows {eq}`eq-box` until it is uniform, and the slowest wave decays exponentially.
+After one time constant its average is $0.181\pm0.005$, against 0.184 in theory.
 
 ## Run it
 

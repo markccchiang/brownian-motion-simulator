@@ -4,8 +4,8 @@ The mathematics behind each study: the model, the derivation of its formulas, ho
 solves it, and what came out. Every page has the same layout, so you can read them in any order.
 If the subject is new to you, start with [](model.md) and then [](free_diffusion.md). [](applications.md) shows what Brownian motion is good for.
 
-The full tables, checks and commands are in the
-{src}`study notes <docs/studies.md>` on GitHub.
+The main finding of each study is in the {src}`summary <docs/summary.md>` on GitHub, and the full tables, checks and commands in the
+{src}`study notes <docs/studies.md>`.
 
 :::{toctree}
 :caption: Basics
@@ -36,7 +36,7 @@ entropy
 :::
 
 :::{toctree}
-:caption: Self-propelled particles
+:caption: Swimmers leaving a chamber
 :maxdepth: 1
 
 self_propelled
@@ -51,16 +51,34 @@ guided_checks
 box_to_circle
 imperfect_walls
 circling_swimmers
-sorting_swimmers
-sorting_chain
+:::
+
+:::{toctree}
+:caption: Crowds
+:maxdepth: 1
+
 crowded_swimmers
 crowd_causes
 guide_length
 crowd_delays
+:::
+
+:::{toctree}
+:caption: Sorting
+:maxdepth: 1
+
+sorting_swimmers
+sorting_chain
 sorting_crowd
 sorting_sizes
 sorting_leaks
 sorting_cost
+:::
+
+:::{toctree}
+:caption: Resetting
+:maxdepth: 1
+
 resetting
 resetting_returns
 :::

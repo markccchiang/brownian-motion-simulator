@@ -1,4 +1,4 @@
-[Home](../README.md) | Previous: [Active motion](active-motion.md) | Next: [Development](development.md)
+[Home](../README.md) | Previous: [Resetting](resetting.md) | Next: [Development](development.md)
 
 # References
 
@@ -33,7 +33,7 @@ opened, so chapter and equation numbers are left out.
 - **T. Agranov and B. Meerson**, "Narrow Escape of Interacting Diffusing Particles",
   [*Physical Review Letters* 120, 120601 (2018)](https://doi.org/10.1103/PhysRevLett.120.120601),
   [arXiv:1711.02465](https://arxiv.org/abs/1711.02465). Read in part:
-  [why crowds help](active-motion.md#why-crowds-help)
+  [why crowds help](crowds.md#why-crowds-help)
 - **J. Bertoin**, "Reflecting a Langevin process at an absorbing boundary",
   [*Annals of Probability* 35, 2021 (2007)](https://doi.org/10.1214/009117906000001213),
   [arXiv:math/0601657](https://arxiv.org/abs/math/0601657):
@@ -45,7 +45,7 @@ opened, so chapter and equation numbers are left out.
 - **M. R. Evans and S. N. Majumdar**, "Diffusion with Stochastic Resetting",
   [*Physical Review Letters* 106, 160601 (2011)](https://doi.org/10.1103/PhysRevLett.106.160601),
   [arXiv:1102.2704](https://arxiv.org/abs/1102.2704). Read in part:
-  [stochastic resetting](active-motion.md#stochastic-resetting)
+  [stochastic resetting](resetting.md#stochastic-resetting)
 - **P. S. Hagan, C. R. Doering and C. D. Levermore**, "Mean Exit Times for Particles Driven by
   Weakly Colored Noise",
   [*SIAM Journal on Applied Mathematics* 49, 1480 (1989)](https://doi.org/10.1137/0149090). Only
@@ -55,7 +55,7 @@ opened, so chapter and equation numbers are left out.
   [single-file diffusion](free-motion.md#single-file-diffusion)
 - **D. Henderson**, "A simple equation of state for hard discs",
   [*Molecular Physics* 30, 971 (1975)](https://doi.org/10.1080/00268977500102511). Gives the pressure; the paper itself was not read:
-  [why crowds help](active-motion.md#why-crowds-help)
+  [why crowds help](crowds.md#why-crowds-help)
 - **P. Hänggi, P. Talkner and M. Borkovec**, "Reaction-rate theory: fifty years after
   Kramers", [*Reviews of Modern Physics* 62, 251 (1990)](https://doi.org/10.1103/RevModPhys.62.251):
   [double well](forces.md#double-well)
@@ -81,18 +81,18 @@ opened, so chapter and equation numbers are left out.
   [barrier crossing with inertia](forces.md#barrier-crossing-with-inertia)
 - **A. S. Bodrova and I. M. Sokolov**, "Resetting processes with noninstantaneous return",
   [*Physical Review E* 101, 052130 (2020)](https://doi.org/10.1103/PhysRevE.101.052130). Only a summary was read:
-  [resetting with a real trip back](active-motion.md#resetting-with-a-real-trip-back)
+  [resetting with a real trip back](resetting.md#resetting-with-a-real-trip-back)
 - **A. Pal, Ł. Kuśmierz and S. Reuveni**, "Time-dependent density of diffusion with stochastic resetting is invariant to return speed",
   [*Physical Review E* 100, 040101 (2019)](https://doi.org/10.1103/PhysRevE.100.040101). Only a summary was read:
-  [resetting with a real trip back](active-motion.md#resetting-with-a-real-trip-back)
+  [resetting with a real trip back](resetting.md#resetting-with-a-real-trip-back)
 - **A. Pal, Ł. Kuśmierz and S. Reuveni**, "Search with home returns provides advantage under high uncertainty",
   [*Physical Review Research* 2, 043174 (2020)](https://doi.org/10.1103/PhysRevResearch.2.043174),
   [arXiv:1906.06987](https://arxiv.org/abs/1906.06987). Read in part. Gives the formula with a way back:
-  [resetting with a real trip back](active-motion.md#resetting-with-a-real-trip-back)
+  [resetting with a real trip back](resetting.md#resetting-with-a-real-trip-back)
 - **A. Pal and S. Reuveni**, "First Passage under Restart",
   [*Physical Review Letters* 118, 030603 (2017)](https://doi.org/10.1103/PhysRevLett.118.030603),
   [arXiv:1607.06048](https://arxiv.org/abs/1607.06048). Read in part:
-  [stochastic resetting](active-motion.md#stochastic-resetting)
+  [stochastic resetting](resetting.md#stochastic-resetting)
 - **P. Reimann, C. Van den Broeck, H. Linke, P. Hänggi, J. M. Rubi and A. Pérez-Madrid**, "Giant Acceleration of Free Diffusion by
   Use of Tilted Periodic Potentials", [*Physical Review Letters* 87, 010602 (2001)](https://doi.org/10.1103/PhysRevLett.87.010602), and "Diffusion in tilted periodic potentials:
   Enhancement, universality, and scaling", [*Physical Review E* 65, 031104 (2002)](https://doi.org/10.1103/PhysRevE.65.031104). Only the abstracts were read. The formula
@@ -101,7 +101,7 @@ opened, so chapter and equation numbers are left out.
 - **S. Reuveni**, "Optimal Stochastic Restart Renders Fluctuations in First Passage Times Universal",
   [*Physical Review Letters* 116, 170601 (2016)](https://doi.org/10.1103/PhysRevLett.116.170601),
   [arXiv:1512.01600](https://arxiv.org/abs/1512.01600). Only a summary was read:
-  [stochastic resetting](active-motion.md#stochastic-resetting)
+  [stochastic resetting](resetting.md#stochastic-resetting)
 - **L. Rondin and others**, "Direct measurement of Kramers turnover with a levitated nanoparticle",
   [*Nature Nanotechnology* 12, 1130 (2017)](https://doi.org/10.1038/nnano.2017.198),
   [arXiv:1703.07699](https://arxiv.org/abs/1703.07699). Only a summary was read:
@@ -128,7 +128,7 @@ opened, so chapter and equation numbers are left out.
 - **O. Tal-Friedman, A. Pal, A. Sekhon, S. Reuveni and Y. Roichman**, "Experimental Realization of Diffusion with
   Stochastic Resetting", [*Journal of Physical Chemistry Letters* 11, 7350 (2020)](https://doi.org/10.1021/acs.jpclett.0c02122),
   [arXiv:2003.03096](https://arxiv.org/abs/2003.03096). Only a summary was read:
-  [stochastic resetting](active-motion.md#stochastic-resetting)
+  [stochastic resetting](resetting.md#stochastic-resetting)
 - **Q.-H. Wei, C. Bechinger and P. Leiderer**, "Single-File Diffusion of Colloids in One-Dimensional Channels",
   [*Science* 287, 625 (2000)](https://doi.org/10.1126/science.287.5453.625). Only the abstract was read:
   [single-file diffusion](free-motion.md#single-file-diffusion)
@@ -179,7 +179,7 @@ All for [entropy and information](forces.md#entropy-and-information):
   [*Nature Physics* 6, 988 (2010)](https://doi.org/10.1038/nphys1821),
   [arXiv:1009.5287](https://arxiv.org/abs/1009.5287). Only a summary was read
 
-All for [what sorting costs](active-motion.md#what-sorting-costs):
+All for [what sorting costs](sorting.md#what-sorting-costs):
 
 - **S. Chattopadhyay, R. Moldovan, C. Yeung and X. L. Wu**, "Swimming efficiency of bacterium *Escherichia coli*",
   [*PNAS* 103, 13712 (2006)](https://doi.org/10.1073/pnas.0602043103). Only the abstract was read
@@ -207,18 +207,18 @@ says how these relate to the studies here:
 - **B. Ai, Y. He and W. Zhong**, "Chirality separation of mixed chiral microswimmers in a periodic channel",
   [*Soft Matter* 11, 3852 (2015)](https://doi.org/10.1039/C5SM00651A),
   [arXiv:1505.02338](https://arxiv.org/abs/1505.02338). Read in part:
-  [sorting](active-motion.md#sorting-by-turning-direction)
+  [sorting](sorting.md#sorting-by-turning-direction)
 - **L. Angelani**, "Optimal escapes in active matter",
   [*European Physical Journal E* 47, 9 (2024)](https://doi.org/10.1140/epje/s10189-023-00402-7),
   [arXiv:2311.11873](https://arxiv.org/abs/2311.11873)
 - **M. Brun-Cosme-Bruny and others**, "Extreme congestion of microswimmers at a bottleneck constriction",
   arXiv preprint (2019),
   [arXiv:1911.10681](https://arxiv.org/abs/1911.10681). Read in part:
-  [crowded swimmers](active-motion.md#crowded-swimmers)
+  [crowded swimmers](crowds.md#crowded-swimmers)
 - **L. Caprini, F. Cecconi, C. Maggi and U. Marini Bettolo Marconi**, "Activity-controlled clogging and unclogging
   of microchannels", [*Physical Review Research* 2, 043359 (2020)](https://doi.org/10.1103/PhysRevResearch.2.043359),
   [arXiv:2007.11531](https://arxiv.org/abs/2007.11531). Read in part:
-  [crowded swimmers](active-motion.md#crowded-swimmers)
+  [crowded swimmers](crowds.md#crowded-swimmers)
 - **L. Caprini, F. Cecconi and U. Marini Bettolo Marconi**, "Transport of active particles
   in an open-wedge channel",
   [*Journal of Chemical Physics* 150, 144903 (2019)](https://doi.org/10.1063/1.5090104),
@@ -231,27 +231,27 @@ says how these relate to the studies here:
   [arXiv:1402.5583](https://arxiv.org/abs/1402.5583)
 - **P. Galajda, J. Keymer, P. Chaikin and R. Austin**, "A Wall of Funnels Concentrates Swimming Bacteria",
   [*Journal of Bacteriology* 189, 8704 (2007)](https://doi.org/10.1128/JB.01033-07). Only a summary was read:
-  [length of the guiding wall](active-motion.md#how-long-the-guiding-wall-must-be), [leaky doors](active-motion.md#sorting-with-leaky-doors)
+  [length of the guiding wall](crowds.md#how-long-the-guiding-wall-must-be), [leaky doors](sorting.md#sorting-with-leaky-doors)
 - **S. E. Hulme and others**, "Using ratchets and sorters to fractionate motile cells of *Escherichia coli* by length",
   [*Lab on a Chip* 8, 1888 (2008)](https://doi.org/10.1039/B809892A). Only a summary was read:
-  [better sorting](active-motion.md#better-sorting)
+  [better sorting](sorting.md#better-sorting)
 - **S. A. Iyaniwura, M. Qiu and Z. Peng**, "Mean first passage time of chiral active Brownian particles",
   [*Soft Matter* 22, 4489 (2026)](https://doi.org/10.1039/D6SM00448B),
   [arXiv:2605.23095](https://arxiv.org/abs/2605.23095). Read in part:
   [circling swimmers](active-motion.md#circling-swimmers)
 - **R. Kant, A. Maitra, A. K. Sood and S. Ramaswamy**, "Edge states, pairing, and sorting of motile chiral particles",
   [arXiv:2509.00729 (2025)](https://arxiv.org/abs/2509.00729). Only the abstract was read:
-  [sorting in a crowd](active-motion.md#sorting-in-a-crowd)
+  [sorting in a crowd](sorting.md#sorting-in-a-crowd)
 - **M. Khatami and others**, "Active Brownian particles and run-and-tumble particles
   separate inside a maze", [*Scientific Reports* 6, 37670 (2016)](https://doi.org/10.1038/srep37670)
 - **E. Lauga and others**, "Swimming in Circles: Motion of Bacteria near Solid Boundaries",
   [*Biophysical Journal* 90, 400 (2006)](https://doi.org/10.1529/biophysj.105.069401),
   [arXiv:cond-mat/0506675](https://arxiv.org/abs/cond-mat/0506675). Read in part:
-  [circling swimmers](active-motion.md#circling-swimmers), [circles of mixed sizes](active-motion.md#sorting-circles-of-mixed-sizes)
+  [circling swimmers](active-motion.md#circling-swimmers), [circles of mixed sizes](sorting.md#sorting-circles-of-mixed-sizes)
 - **M. Mijalkov and G. Volpe**, "Sorting of chiral microswimmers",
   [*Soft Matter* 9, 6376 (2013)](https://doi.org/10.1039/C3SM27923E),
   [arXiv:1212.6504](https://arxiv.org/abs/1212.6504). Read in part:
-  [sorting](active-motion.md#sorting-by-turning-direction)
+  [sorting](sorting.md#sorting-by-turning-direction)
 - **E. Q. Z. Moen and others**, "Trapping of active Brownian and run-and-tumble particles:
   A first-passage time approach",
   [*Physical Review Research* 4, 043012 (2022)](https://doi.org/10.1103/PhysRevResearch.4.043012),
@@ -263,7 +263,7 @@ says how these relate to the studies here:
 - **C. Reichhardt and C. J. Olson Reichhardt**, "Dynamics and separation of circularly moving particles in
   asymmetrically patterned arrays", [*Physical Review E* 88, 042306 (2013)](https://doi.org/10.1103/PhysRevE.88.042306),
   [arXiv:1307.0755](https://arxiv.org/abs/1307.0755). Read in part:
-  [sorting](active-motion.md#sorting-by-turning-direction)
+  [sorting](sorting.md#sorting-by-turning-direction)
 - **B. Simma and others**, "Geometry-induced orientational trapping dictates escape of active
   rods in corrugated channels", [*APS Open Science* 1, 000252 (2026)](https://doi.org/10.1103/myz6-pmy4),
   [arXiv:2611.25563](https://arxiv.org/abs/2611.25563)
@@ -272,7 +272,7 @@ says how these relate to the studies here:
   [arXiv:2110.00081](https://arxiv.org/abs/2110.00081)
 - **E. F. Teixeira and others**, "Collective self-sorting on a chip",
   [arXiv:2608.22673 (2026)](https://arxiv.org/abs/2608.22673). Only the abstract was read:
-  [sorting in a crowd](active-motion.md#sorting-in-a-crowd)
+  [sorting in a crowd](sorting.md#sorting-in-a-crowd)
 - **A. Upadhyaya and V. S. Akella**, "The narrow escape problem of a chiral active particle (CAP): an optimal
   scheme", [*Soft Matter* 20, 2280 (2024)](https://doi.org/10.1039/D4SM00045E),
   [arXiv:2311.17648](https://arxiv.org/abs/2311.17648):
@@ -284,10 +284,10 @@ says how these relate to the studies here:
 - **X. Yang, M. L. Manning and M. C. Marchetti**, "Aggregation and segregation of confined active particles",
   [*Soft Matter* 10, 6477 (2014)](https://doi.org/10.1039/C4SM00927D),
   [arXiv:1403.0697](https://arxiv.org/abs/1403.0697). Read in part:
-  [crowded swimmers](active-motion.md#crowded-swimmers)
+  [crowded swimmers](crowds.md#crowded-swimmers)
 - **Zhang, Li, Marchesoni, Misko and Ghosh**, "Narrow Pore Crossing of Active Particles under Stochastic Resetting",
   [*Entropy* 25, 271 (2023)](https://doi.org/10.3390/e25020271). Only the abstract was read:
-  [stochastic resetting](active-motion.md#stochastic-resetting)
+  [stochastic resetting](resetting.md#stochastic-resetting)
 
 ## Applications
 
@@ -322,4 +322,4 @@ Cited on the website page [Where this is used](https://markccchiang.github.io/br
 
 ---
 
-[Home](../README.md) | Previous: [Active motion](active-motion.md) | Next: [Development](development.md)
+[Home](../README.md) | Previous: [Resetting](resetting.md) | Next: [Development](development.md)

@@ -20,6 +20,8 @@ Finite steps raise the settled mean height by `v dt / 2`, or 0.25% by default.
 
 ![Constant drift](../results/constant_drift.png)
 
+**Result.** The mean settled height is 0.994 ± 0.007 with 20,000 particles. Theory gives `D / v` = 1.
+
 Reading: Reif; Risken.
 
 ## Harmonic trap
@@ -36,6 +38,8 @@ Finite steps raise the settled variance by a factor `1 / (1 - k dt / (2 gamma))`
 0.5% by default.
 
 ![Harmonic trap](../results/harmonic_trap.png)
+
+**Result.** The settled variance is 0.494 ± 0.007 with 10,000 particles. Theory gives `kT / k` = 0.5.
 
 Reading: Risken; Gardiner, *Stochastic Methods*.
 
@@ -226,8 +230,8 @@ removing the tilt. The particle then sits on the right, wherever it started. Dur
 - **Fast cycles still give `ln 2` exactly**, from the average of `exp(-W)` over the paths that end on the right.
 - **Very slow cycles forget again.** Some particles hop back over the barrier of 10 kT while the tilt is removed. With 14 kT, 99.9% or more end on the right at a duration of 100.
 
-**Link to sorting.** An even mixture of two kinds holds one bit per particle: which kind is it? At 99% purity only 0.08 bits are left. So the [sorting studies](active-motion.md) also lower an entropy.
-[What sorting costs](active-motion.md#what-sorting-costs) compares this with the work of the swimmers.
+**Link to sorting.** An even mixture of two kinds holds one bit per particle: which kind is it? At 99% purity only 0.08 bits are left. So the [sorting studies](sorting.md) also lower an entropy.
+[What sorting costs](sorting.md#what-sorting-costs) compares this with the work of the swimmers.
 
 **How exact this is.** Half the step size and a new seed change the work by at most 0.013 kT. For the washboard, 4 million paths at a time of 0.2 give `<exp(-s)>` = 0.999 ± 0.002. The trap and the free paths have no error from finite steps.
 

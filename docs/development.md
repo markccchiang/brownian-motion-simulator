@@ -53,7 +53,7 @@ GitHub rebuilds and publishes the [website](https://markccchiang.github.io/brown
 2. Add a script to `cases/`, using `make_parser` and `save_figure` from
    [`cases/common.py`](../cases/common.py).
 3. Add a test that compares the simulation with the formula.
-4. Describe the study in these docs and link it from [Studies](studies.md).
+4. Describe the study in these docs, link it from [Studies](studies.md), and add its finding to the [summary](summary.md).
 5. Add a page with its equations to `docs/sphinx/`, and list it in `index.md` there.
 
 ---

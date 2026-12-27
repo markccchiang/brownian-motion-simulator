@@ -20,7 +20,16 @@ the error.
 
 ![First passage](../results/first_passage.png)
 
-The mean time to reach `x = 0` is infinite. [Stochastic resetting](active-motion.md#stochastic-resetting) makes it finite.
+**Result.** The share left at `t = 1000`, with 20,000 particles and `dt = 1`. Theory gives 0.248:
+
+| Method | Share left |
+| --- | --- |
+| Checking only the end of each step | 0.270 ± 0.003 |
+| With the correction | 0.255 ± 0.003 |
+
+The corrected value is 2 standard errors high, which can be chance.
+
+The mean time to reach `x = 0` is infinite. [Stochastic resetting](resetting.md#stochastic-resetting) makes it finite.
 
 Reading: Redner, *A Guide to First-Passage Processes*; Risken, *The Fokker-Planck
 Equation*.
@@ -37,6 +46,8 @@ uniform. The slowest wave decays with time constant `L^2 / (pi^2 D)`, about 182 
 the chamber length `L = 3`.
 
 ![Closed box](../results/closed_box.png)
+
+**Result.** After one time constant, the average of the slowest wave is 0.181 ± 0.005 with 20,000 particles. Theory gives 0.184.
 
 Reading: Berg; Gardiner.
 
@@ -64,6 +75,16 @@ If particles can return, the left chamber fills as `(1 - exp(-t/T)) / 2` when th
 gate is small, with the same `T`.
 
 ![Gate width](../results/gate_width.png)
+
+**Result.** Mean escape times with steps of 0.025, the smallest used:
+
+| Gate width | Simulation | Theory | Too long by |
+| --- | --- | --- | --- |
+| 0.2 | 2845 ± 45 | 2544 | 12% |
+| 0.4 | 2138 ± 35 | 2017 | 6% |
+| 0.8 | 1586 ± 26 | 1497 | 6% |
+| 1.6 | 1063 ± 18 | 1006 | 6% |
+| 4, fully open | 606 ± 11 | 600 | 1% |
 
 **Step size matters.** The video's step of 0.1 is coarse next to its 0.4 gate:
 it makes the escape time about 28% too long. The error shrinks roughly in
