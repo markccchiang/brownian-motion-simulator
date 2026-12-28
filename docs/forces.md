@@ -344,6 +344,55 @@ changed the values by up to 3.5 standard errors. That largest change, for a free
 
 Reading: Barato and Seifert (2015); Gingrich and others (2016), a proof; Hyeon and Hwang (2017) on the washboard. See the [references](references.md#entropy-and-information).
 
+## Seeing irreversibility
+
+```sh
+uv run python -m cases.gyrator     # uses most CPU cores for about a minute
+```
+
+A film of a particle in a trap looks the same forwards and backwards. That changes if the particle feels two temperatures, say a hotter one along `y` than along `x`. If the trap is also longer in one direction and lies at an angle to these axes, the particle circles for ever, on average in one direction. This is the
+*Brownian gyrator* of Filliger and Reimann (2007). It has been built with a small bead (Argun and others, 2017) and with an electric circuit (Chiang and others, 2017). But the circling hides behind random motion. How long does one have to watch to see it?
+
+The trap has a stiffness of 4 along its soft axis and 16 along its stiff one, in units of `kT` per length squared with the temperature along `x`. We measure the area that the line from the centre to the particle sweeps out, positive if counterclockwise.
+
+![Seeing irreversibility](../results/gyrator.png)
+
+For the trap at 45 degrees, area and heat per time of 1000:
+
+| Temperature along y / along x | Area, simulation | Theory | Heat from hot to cold, simulation | Theory | Entropy produced |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0.004 ± 0.004 | 0 | -0.02 ± 0.03 | 0 | 0 |
+| 2 | -1.492 ± 0.006 | -1.5 | 8.94 ± 0.04 | 9 | 4.5 k |
+| 4 | -4.494 ± 0.010 | -4.5 | 26.97 ± 0.06 | 27 | 20 k |
+| 16 | -22.46 ± 0.03 | -22.5 | 134.8 ± 0.2 | 135 | 127 k |
+
+- **The particle circles, and carries heat from hot to cold.** On average, the heat is the area times a constant of the trap. With equal temperatures, or if the axes of the trap are along `x` and `y`, there is no circling.
+- **One coordinate alone shows nothing.** Films of only `x` or only `y` look the same forwards and backwards. One has to see both.
+- **Going backwards is possible, but rarer.** A particle can also lose entropy for a while. An entropy of `s` is produced `exp(s)` times more often than lost, in units of `k`. After a time of 50 this holds for all values tried.
+
+**How long to watch.** The swept area is clear once its mean is several standard deviations from 0. For `n` of them, theory gives the time
+
+```
+2 n^2 (1 / s + 1 / R)
+```
+
+with the entropy `s` produced per unit of time and the sum `R` of the two rates at which the trap pulls the particle back along its axes. For two standard deviations:
+
+| Temperature along y / along x | Time to see it | Entropy produced by then |
+| --- | --- | --- |
+| 1.5 | 5400 | 8.1 k |
+| 2 | 1860 | 8.4 k |
+| 4 | 475 | 9.6 k |
+| 16 | 143 | 18 k |
+
+- **Seeing the arrow of time costs entropy,** at least `2 n^2 k`, which is 8 k for two standard deviations. This is the limit of [the price of precision](#the-price-of-precision). A gyrator that is almost in equilibrium just reaches it, but takes very long.
+- **More heat does not help without end.** However hot one side is, it takes at least a time of `2 n^2 / R`, here 80. The trap has to forget where the particle was before a new round counts.
+- **A slow camera misses the circling.** With a frame every 0.8, the film shows 96% of the area, but with one every 12.5 only 55%, and with one every 25 only 31%.
+
+**How exact this is.** Most values agree with theory within 3 standard errors. The largest, 3.7 for the heat at an angle of 22.5 degrees, was chance: 24 more runs gave 0.9999 ± 0.0012 times the area of the theory, and the heat goes with the area. With the time steps used, the area is 0.2% too small. The variance agrees within 3 standard errors, and in larger repeats within 1%, once coarser steps are allowed for.
+
+**What is new.** The mean circling is a published formula. Du Buisson and others (2023) showed how to get the spread of the area for all such linear systems, and suggested it as a test of irreversibility. The simple form of the waiting time above was derived here. We did not find it in a short search, but it follows from known methods.
+
 ---
 
 [Home](../README.md) | Previous: [Walls and gates](walls-and-gates.md) | Next: [Active motion](active-motion.md)

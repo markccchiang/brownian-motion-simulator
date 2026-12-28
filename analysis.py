@@ -390,6 +390,41 @@ def coasting_cost(t, friction):
     return 1 + np.expm1(-friction * t) / (friction * t)
 
 
+def trap_matrix(soft, stiff, angle):
+    """Stiffness matrix of a 2-D harmonic trap whose soft axis makes this angle with the x axis."""
+    c, s = np.cos(angle), np.sin(angle)
+    turn = np.array([[c, -s], [s, c]])
+    return turn @ np.diag([soft, stiff]) @ turn.T
+
+
+def gyrator_covariance(stiffness, temperatures):
+    """Steady covariance of the position in a 2-D harmonic trap in which x and y have their own temperatures."""
+    (a, c), (_, b) = stiffness
+    first, second = temperatures
+    both = -c * (b * first + a * second) / ((a + b) * (a * b - c**2))
+    return np.array([[(first - c * both) / a, both], [both, (second - c * both) / b]])
+
+
+def gyrator_motion(stiffness, temperatures, diffusion):
+    """Return the area that a particle sweeps out per unit of time on average, counterclockwise, how fast the variance
+    of that area grows after a long time, and the entropy produced per unit of time in units of k.
+
+    The mean is that of Filliger and Reimann (2007).
+    """
+    (a, c), (_, b) = stiffness
+    first, second = temperatures
+    mean = diffusion * c * (second - first) / (a + b)
+    entropy = mean * c * (1 / first - 1 / second)
+    return mean, 2 * diffusion * first * second / (a + b) + 2 * mean**2 / (diffusion * (a + b)), entropy
+
+
+def filmed_area(stiffness, temperatures, diffusion, interval):
+    """Mean area per unit of time between straight lines that join the positions seen at this interval."""
+    rates, axes = np.linalg.eigh(diffusion * np.asarray(stiffness))
+    later = axes @ np.diag(np.exp(-rates * interval)) @ axes.T @ gyrator_covariance(stiffness, temperatures)
+    return (later[1, 0] - later[0, 1]) / (2 * interval)
+
+
 def spread_entropy(variance):
     """Entropy, in natural units, of a normal distribution along one axis."""
     return np.log(2 * np.pi * np.e * variance) / 2

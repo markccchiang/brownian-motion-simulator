@@ -35,6 +35,7 @@ washboard
 entropy
 information_engine
 precision
+gyrator
 :::
 
 :::{toctree}

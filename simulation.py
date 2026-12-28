@@ -149,6 +149,17 @@ def exact_trap_step(x, centre, rate, duration, diffusion, rng):
     return centre + (x - centre) * decay + rng.normal(scale=spread, size=x.shape)
 
 
+def coupled_trap_step(positions, stiffness, temperatures, diffusion, dt, rng):
+    """Return positions after one step in a 2-D harmonic trap in which x and y have their own temperatures.
+
+    The potential is r.K.r / 2 with this 2 x 2 matrix K, in units of the kT at which particles diffuse with this constant.
+    The force is taken at the middle of the step, so that finite steps leave the steady spread of the particles exact.
+    """
+    pull = diffusion * dt / 2 * np.asarray(stiffness)
+    noise = rng.normal(size=positions.shape) * np.sqrt(2 * diffusion * dt * np.asarray(temperatures))
+    return (positions @ (np.eye(2) - pull).T + noise) @ np.linalg.inv(np.eye(2) + pull).T
+
+
 def double_well_step(x, barrier, a, diffusion, dt, rng):
     """Return positions after one step in a double well with minima at -a and a.
 

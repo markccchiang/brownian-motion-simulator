@@ -292,6 +292,26 @@ Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152)
 **P. Pietzonka**, "Classical Pendulum Clocks Break the Thermodynamic Uncertainty Relation",
 [*Physical Review Letters* 128, 130606 (2022)](https://doi.org/10.1103/PhysRevLett.128.130606): a device with inertia that beats the limit.
 
+(ref-filliger)=
+**R. Filliger and P. Reimann**, "Brownian Gyrator: A Minimal Heat Engine on the Nanoscale",
+[*Physical Review Letters* 99, 230602 (2007)](https://doi.org/10.1103/PhysRevLett.99.230602),
+[arXiv:0710.3735](https://arxiv.org/abs/0710.3735): the model and its mean torque. Read in part.
+
+(ref-argun)=
+**A. Argun and others**, "Experimental realization of a minimal microscopic heat engine",
+[*Physical Review E* 96, 052106 (2017)](https://doi.org/10.1103/PhysRevE.96.052106),
+[arXiv:1708.07197](https://arxiv.org/abs/1708.07197): the experiment with a bead. Read in part.
+
+(ref-chiang)=
+**K.-H. Chiang, C.-L. Lee, P.-Y. Lai and Y.-F. Chen**, "Electrical autonomous Brownian gyrator",
+[*Physical Review E* 96, 032123 (2017)](https://doi.org/10.1103/PhysRevE.96.032123),
+[arXiv:1703.10762](https://arxiv.org/abs/1703.10762): the circuit. Read in part.
+
+(ref-dubuisson)=
+**J. du Buisson, T. D. P. Mnyulwa and H. Touchette**, "Large deviations of the stochastic area for linear diffusions",
+[*Physical Review E* 108, 044136 (2023)](https://doi.org/10.1103/PhysRevE.108.044136),
+[arXiv:2307.06245](https://arxiv.org/abs/2307.06245): the spread of the swept area. Read in part.
+
 ## Self-propelled particles
 
 (ref-ai)=

@@ -2,7 +2,7 @@
 
 # What the studies found
 
-One finding for each of the 43 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
+One finding for each of the 44 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
 smaller steps and other random numbers, and on tests against special cases. None of this has been reviewed by others.
 
 ## In short
@@ -31,6 +31,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 | [Entropy and information](forces.md#entropy-and-information) | A single path can lose entropy, but rarely. Erasing a bit needs `kT ln 2` of work, and more if done fast | Formula |
 | [Information engine](forces.md#information-engine) | Knowing where a particle is can pay for work, up to `kT` times the information, but only if it is used slowly | Formula, within 2.5 standard errors |
 | [The price of precision](forces.md#the-price-of-precision) | A relative error `e` costs at least `2 kT / e^2` of energy, and bumps make it dearer. With inertia, short trips are cheaper | Formula, within 2.9 standard errors; no exception found to a published conjecture |
+| [Seeing irreversibility](forces.md#seeing-irreversibility) | A particle that is hotter along one axis circles for ever. Being sure of it costs entropy, at least `8 k` for two standard deviations, and a least time | Formula, within 3.7 standard errors |
 
 ## Swimmers leaving a chamber
 

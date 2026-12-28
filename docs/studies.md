@@ -22,6 +22,7 @@ studies explore questions for which we have none. Their tests compare them with 
 | [Entropy and information](forces.md#entropy-and-information) | How entropy grows, and the work needed to erase one bit | `cases.entropy` | Yes |
 | [Information engine](forces.md#information-engine) | How much work a measurement can pay for | `cases.information_engine` | Yes |
 | [The price of precision](forces.md#the-price-of-precision) | How much energy a regular motion needs, without and with inertia | `cases.precision` | Yes |
+| [Seeing irreversibility](forces.md#seeing-irreversibility) | A particle with two temperatures that circles, and how long it takes to see it | `cases.gyrator` | Yes |
 | [Self-propelled particles](active-motion.md#self-propelled-particles) | How swimming changes spreading and escape | `cases.self_propelled` | Yes |
 | [Best turning rate](active-motion.md#best-turning-rate) | Which turning rate gives the fastest escape, for two wall rules | `cases.turning_rate` | No |
 | [Wall sliding](active-motion.md#wall-sliding) | How walls trap swimmers and guide them to the gate | `cases.wall_sliding` | No |
@@ -61,7 +62,7 @@ uv run python -m cases.free_diffusion
 
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
-`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers`, `cases.sorting_chain`, `cases.guide_length`, `cases.resetting`, `cases.resetting_returns`, `cases.single_file`, `cases.washboard`, `cases.precision` and `cases.kramers_turnover` use several CPU cores and take up to about
+`cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers`, `cases.sorting_chain`, `cases.guide_length`, `cases.resetting`, `cases.resetting_returns`, `cases.single_file`, `cases.washboard`, `cases.precision`, `cases.gyrator` and `cases.kramers_turnover` use several CPU cores and take up to about
 90 seconds. `cases.guided_checks`, `cases.sorting_sizes` and `cases.sorting_leaks` take up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` and `cases.sorting_crowd` up to five. `cases.sorting_holes` takes longest, about 17 minutes, and `cases.sorting_why` about six. `cases.crowd_delays` and `cases.sorting_cost` take about two minutes, `cases.zero_step` about two and a half, and `cases.jarzynski` and `cases.entropy` about 40 seconds. `cases.information_engine` and `cases.resetting_cost` take about 25 seconds. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
