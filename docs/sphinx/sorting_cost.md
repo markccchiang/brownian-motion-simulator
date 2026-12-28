@@ -79,12 +79,12 @@ One-way doors and $L=25$, with work in units of $k_BT$ per swimmer:
 | Guided, bounce elsewhere | 1.8 | 1 | 3 | 0.87 | 623 | 1056 | 1940 ± 20 | 2800 |
 | Guided, bounce elsewhere | 1 | 1 | 2 | 0.69 | 330 | 595 | 1340 ± 20 | 1900 |
 | Push | 1 | 2.5 | 1 | 0.34 | 103 | 47 | 440 ± 20 | 630 |
-| Push | 1 | 2.5 | 2 | 0.60 | 264 | 116 | 640 ± 10 | 920 |
+| Push | 1 | 2.5 | 2 | 0.60 | 264 | 116 | 630 ± 10 | 920 |
 | Push | 1 | 2.5 | 3 | 0.62 | 393 | 171 | 920 ± 10 | 1300 |
 
 - **Far above the least.** All 73 settings cost at least 470 times $W_\text{least}$. The swimmers wander about until they happen to find an exit, and pay $v/D+L/a^2$ for each unit of length on the way.
 - **Push is cheapest here,** because its swimmers spend much of their time pressed against walls, and their circles are wider. Their swimming costs 0.57 of what free swimmers would spend, against 0.93 for the guided rule with exits in the corners.
-- **There is a best run length.** Sorting is poor for small $L$, and {eq}`eq-turn-work` grows with $L$. The cheapest of five values with two boxes is 5 to 10 for guided swimmers (990 and 1000 per bit), and 25 for push (640).
+- **There is a best run length.** Sorting is poor for small $L$, and {eq}`eq-turn-work` grows with $L$. The cheapest of five values with two boxes is 5 to 10 for guided swimmers (990 and 1000 per bit), and 25 for push (630).
 - **There is a best speed.** Swimming costs less if it is slow, but diffusion then blurs the sorting. Of six speeds, a quarter of the usual one is best, with 1040 per bit for the guided rule and 400 for push.
 - **Good sorting costs more per bit.** If $L$ and the speed can be chosen and at least 0.8 bits are wanted, the guided rule needs 1000 per bit and push 1660, with one-way doors. With plain holes and the usual speed, push reaches 0.73 bits for 710 per bit.
 - **A closed device goes on paying.** With push and plain holes it holds 0.8 bits after about 1000 $k_BT$, and then spends 13 per unit of length only to stay as it is. A state that is not in equilibrium has to be kept up.

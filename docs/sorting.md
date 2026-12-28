@@ -2,7 +2,7 @@
 
 # Sorting
 
-Boxes that separate swimmers that circle clockwise from those that circle counterclockwise. The wall rules are explained [here](active-motion.md#the-wall-rules).
+Boxes that separate swimmers that circle clockwise from those that circle counterclockwise. The wall rules are explained [here](active-motion.md#the-wall-rules). To choose between the designs, see [which sorter when](which-sorter.md).
 
 ## Sorting by turning direction
 
@@ -351,7 +351,7 @@ One-way doors, a run length of 25, and all work in `kT` per swimmer, also for th
 | | 3 | 0.87 | 623 | 1056 | 1940 ± 20 | 2800 |
 | Guided, 1, 1 | 2 | 0.69 | 330 | 595 | 1340 ± 20 | 1900 |
 | Push, 1, 2.5 | 1 | 0.34 | 103 | 47 | 440 ± 20 | 630 |
-| | 2 | 0.60 | 264 | 116 | 640 ± 10 | 920 |
+| | 2 | 0.60 | 264 | 116 | 630 ± 10 | 920 |
 | | 3 | 0.62 | 393 | 171 | 920 ± 10 | 1300 |
 
 - **Sorting costs hundreds to thousands of times the least possible.** Of 73 settings, the cheapest takes 470 times as much. Nearly all the work goes into swimming about, not into sorting.
@@ -365,7 +365,7 @@ One-way doors, a run length of 25, and all work in `kT` per swimmer, also for th
 
 | At least | Guided, exits in the corners | Push |
 | --- | --- | --- |
-| 0.5 bits | 450 | 640 |
+| 0.5 bits | 450 | 630 |
 | 0.7 bits | 670 | 1130 |
 | 0.8 bits | 1000 | 1660 |
 

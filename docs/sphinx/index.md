@@ -5,7 +5,7 @@ solves it, and what came out. Every page has the same layout, so you can read th
 If the subject is new to you, start with [](model.md) and then [](free_diffusion.md). [](applications.md) shows what Brownian motion is good for.
 
 The main finding of each study is in the {src}`summary <docs/summary.md>` on GitHub, and the full tables, checks and commands in the
-{src}`study notes <docs/studies.md>`.
+{src}`study notes <docs/studies.md>`. The sorting designs are compared in {src}`which sorter when <docs/which-sorter.md>`.
 
 :::{toctree}
 :caption: Basics

@@ -45,6 +45,7 @@ uv run python -m cases.double_well      # run one study and save it in results/
 | [Active motion](docs/active-motion.md) | Swimmers leaving a chamber: wall rules, best turning rate, guided escape, chamber size and shape, imperfect walls, circling swimmers, comparison with published work |
 | [Crowds](docs/crowds.md) | Swimmers that block each other, why crowds help, length of the guiding wall, delays |
 | [Sorting](docs/sorting.md) | Sorting swimmers by turning direction: several boxes, crowds, mixed sizes, leaky doors with and without a crowd, and the cost |
+| [Which sorter when](docs/which-sorter.md) | The sorting designs side by side: which one suits which case |
 | [Resetting](docs/resetting.md) | Searches that start over, with and without a trip back, and what they cost |
 | [Guided escape: summary](docs/guided-escape-summary.md) | Two-page research summary of the main result |
 | [References](docs/references.md) | Books and papers |

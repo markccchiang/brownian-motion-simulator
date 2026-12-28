@@ -62,6 +62,8 @@ smaller steps and other random numbers, and on tests against special cases. None
 
 ## Sorting
 
+[Which sorter when](which-sorter.md) compares the designs and says which one suits which case.
+
 | Study | Finding | Rests on |
 | --- | --- | --- |
 | [Sorting by turning direction](sorting.md#sorting-by-turning-direction) | An exit off centre lets one kind out sooner, and the wall rule decides which | Simulation |
