@@ -88,7 +88,7 @@ bits of sorting, with the entropy $H$ of [](sorting_cost.md). $N$ grows with $\p
 
 **How exact this is.** With half the step and other seeds, push gave 74.8% and 76.2% at $\phi=0.5$, 91.7% at 0.3 and 97.7% at 0.1. The guided rule at $\phi=0.5$ gave 70.5% from mixed and 98.6% from sorted after a distance of 600, instead of 69.2% and 98.7%. Five pairs of runs with other seeds scattered by 1.4 points at $\phi=0.5$, as the errors say. With run lengths of 10 and 100, push gave 89.7% and 95.3% at $\phi=0.3$.
 
-**What is left open.** Why a crowd keeps guided swimmers in the right box is not explained, and their final purity is only known as a range. A crowded run has one to three devices, so small effects would not be seen. Swimmers do not stick, turn each other or stir the fluid.
+**What is left open.** Why a crowd keeps guided swimmers in the right box is only partly explained, in [](sorting_why.md), and their final purity is only known as a range. A crowded run has one to three devices, so small effects would not be seen. Swimmers do not stick, turn each other or stir the fluid.
 
 We have not found this elsewhere, but the search was short. [Wan and others](#ref-wan) saw that denser bacteria clog barriers that concentrate them. [Ai and others](#ref-ai-demixing) found that the two kinds can separate by themselves when swimmers gather in clusters. The runs with walls that bounce show no sign of that here.
 

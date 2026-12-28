@@ -429,6 +429,16 @@ def turning_work(distance, run_length, circle):
     return distance * run_length / circle**2
 
 
+def wall_slide(circle, run_length=np.inf, landing=0.0):
+    """Mean distance that a swimmer slides along a flat wall it pushes on, until its heading is parallel to the wall.
+
+    It swims in circles of this radius. landing is the angle between its heading and the straight way into the wall,
+    in radians, negative if it first slides backwards. The heading also turns at random, with this run length.
+    """
+    lag = circle / run_length
+    return circle * (np.cos(landing) - lag * (1 - np.sin(landing))) / (1 + lag**2)
+
+
 def sorted_bits(kept, other):
     """Bits per swimmer learned about its kind, for an even mixture, from where it ends up.
 

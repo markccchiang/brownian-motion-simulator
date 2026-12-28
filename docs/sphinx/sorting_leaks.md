@@ -71,7 +71,7 @@ With diffusion this is not exact, because walls do not turn swimmers that are kn
 **How exact this is.** With half the step and another seed, $P_2$ changed by up to 0.3 points, and times were up to 8% shorter. In the closed device the purity changed by up to 0.3 points with push, and by up to 3 with the guided rule.
 The rates are found by looking at the swimmers after every distance of 25, which misses some quick switches. Looking twice as often, in the run with half the step, gave $1000\,k_b/v=35$ instead of 25 for push with plain holes, but the same $P_\infty$. With run lengths of 10 and 100, $P_2$ for plain holes was 96.6 to 99.7%, and the closed device with push gave 97.9% and 99.5%.
 
-**What is left open.** The rates $k_a$ and $k_b$ are measured, not derived, so why push corrects mistakes and the guided rule does not is not explained. Swimmers do not meet here. [](sorting_holes.md) lets them block each other.
+**What is left open.** The rates $k_a$ and $k_b$ are measured, not derived. [](sorting_why.md) explains why push corrects mistakes and the guided rule does not. Swimmers do not meet here. [](sorting_holes.md) lets them block each other.
 
 We have not found this elsewhere, but the search was short.
 

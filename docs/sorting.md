@@ -209,7 +209,7 @@ Two boxes with two exits each. Swimmers are taken away once they are through, as
 - **It needs walls that swimmers slide along.** If all walls just bounce and there is no diffusion, swimmers stay spread evenly, and plain holes cannot sort them. The tests check this.
 
 **How exact this is.** With half the step and another seed, the purities with two boxes changed by up to 0.3 points, and times were up to 8% shorter. In the closed device the purity changed by up to 0.3 points with push, and by up to 3 with the guided rule. With run lengths of 10 and 100, two boxes with plain holes gave 96.6 to 99.7%, and the closed device with push 97.9% and 99.5%.
-Why push corrects mistakes is not worked out here, only measured. Swimmers that block each other are treated in [leaky doors in a crowd](#leaky-doors-in-a-crowd).
+Why push corrects mistakes is worked out in [why a closed device sorts](#why-a-closed-device-sorts). Swimmers that block each other are treated in [leaky doors in a crowd](#leaky-doors-in-a-crowd).
 
 ## Leaky doors in a crowd
 
@@ -251,11 +251,77 @@ Push, holes at 1, circles of radius 2.5, after each has swum 600. The rates coun
 | 50% | 69% | 84% | 99% | 98% |
 
 These runs have not settled, so only a range is known. At 50% covered the range lies above the 77% of push, so **in a dense crowd guided walls end up cleaner than push, if there is enough time.** At 30% the range includes the 92.5% of push, and it is open which is better.
-Swimmers in the right box hardly leave it in a crowd: at 50% covered they switch to the wrong one 0.01 times per distance of 1000, against 0.06 without collisions. Why is not worked out here.
+Swimmers in the right box hardly leave it in a crowd: at 50% covered they switch to the wrong one 0.01 times per distance of 1000, against 0.06 without collisions. [Why a closed device sorts](#why-a-closed-device-sorts) looks at the steps behind these numbers, and finds better devices.
 
 **How exact this is.** The size of the steps matters in a crowd. To need fewer steps, swimmers that overlap are moved as far apart as they overlapped, as if they had bounced off each other. With half the step and other seeds, push gave 74.8% and 76.2% at 50% covered, 91.7% at 30% and 97.7% at 10%. Guided walls at 50% covered gave 70.5% from mixed and 98.6% from sorted after a distance
 of 600, instead of 69.2% and 98.7%. Five pairs of runs with other seeds scattered by 1.4 points at 50% covered, as the errors say. With run lengths of 10 and 100, push gave 89.7% and 95.3% at 30% covered.
 A crowded run has only one to three devices, so small effects would not be seen. Swimmers only push each other: they don't stick, turn each other or stir the fluid.
+
+## Why a closed device sorts
+
+```sh
+uv run python -m cases.sorting_why     # uses most CPU cores for about six minutes
+```
+
+With push walls, three boxes joined by plain holes [keep themselves sorted](#sorting-with-leaky-doors). With the guided rule they do not. Why? And can the answer give a better device?
+
+A swimmer that ends up in the wrong box is corrected in two steps: it has to leave, and the middle box then has to send it to the other side. The purity follows from how often each step happens, for the right box and for the wrong one. Here a swimmer counts as having changed boxes once it is
+0.5 away from the hole, so that wandering back and forth in a hole does not count.
+
+![Why a closed device sorts](../results/sorting_why.png)
+
+Swimmers that don't meet, and a run length of 25. "Leaves" is per distance of 1000 swum in that box:
+
+| Rule, height of the holes, radius of the circle | Leaves the right box | Leaves the wrong box | From the right box to the wrong one | From the wrong box to the right one | Purity in the end |
+| --- | --- | --- | --- | --- | --- |
+| Push, 1, 2.5 | 15.6 | 88 | 4.8% | 94% | 99.1% |
+| Push, in the corners, 2.5 | 5.0 | 190 ± 30 | 0.4% | 93% | above 99.9% |
+| Push, in the corners, 1 | 0.8 | 10 | 0.9% | 90% | 99.9% |
+| Guided, in the corners, 1 | 3.3 | 0.7 | 9.0% | 92% | 68% ± 2% |
+
+The two "from" columns are for those that have left: the others go back to the box they came from.
+
+- **Push walls work like a conveyor belt.** All swimmers of one kind slide around a box in the same direction. This takes them out of the wrong box sooner, and in the middle box to their own hole first. Both steps help.
+- **With the guided rule, the two steps work against each other.** The middle box sorts just as well, but it sends each kind to the other side. There, swimmers leave the *right* box about five times sooner than the wrong one, because the wall opposite the hole still guides them.
+
+**How far the belt reaches.** A swimmer pushes on a wall until it has turned so far that it heads along it. From a corner it slides a distance `a` in that time, the radius of its circle, and a little less with random turning. (The first [sorting study](#sorting-by-turning-direction) used this for swimmers without noise.) So it reaches a hole only if that is closer to the corner than about `a`.
+With holes at 1 the distance is 0.8 in the wrong box and 2.8 in the right one:
+
+| Radius of the circle | Leaves the right box | Leaves the wrong box | Purity, holes at 1 | Purity, holes in the corners |
+| --- | --- | --- | --- | --- |
+| 0.25 | 5.4 | 6.4 | 59% | 94.9% |
+| 0.5 | 6.4 | 9.9 | 75% | 99.6% |
+| 1 | 7.5 | 28 | 95.7% | 99.9% |
+| 1.5 | 10 | 68 | 98.9% | above 99.9% |
+| 2.5 | 16 | 88 | 99.1% | above 99.9% |
+| 4 | 20 | 70 | 98.4% | 99.9% |
+| 8 | 17 | 41 | 97.9% | 99.7% |
+
+The first two columns are for holes at 1. Circles much smaller than 0.8 leave both boxes about equally often, as expected, and the change is gradual. In the corners, the hole of the wrong box is right where swimmers start to slide, so it works for all circles.
+
+**A test: swap the rules.** With holes in the corners and circles of 1, the middle box and the collecting boxes get different rules:
+
+| Middle box | Collecting boxes push | Collecting boxes guided | Collecting boxes bounce |
+| --- | --- | --- | --- |
+| Push | 99.9% | 97.2% | 88.1% |
+| Guided | 55% | 68% | 92.6% |
+
+If the collecting boxes just bounce, swimmers leave both about equally often, and only the middle box sorts. That repairs the guided device. Push in the collecting boxes helps a push middle box and ruins a guided one, as the picture says.
+
+**In a crowd,** holes in the corners, after a distance of 800. The range is from mixed to sorted swimmers at the start:
+
+| Middle box, collecting boxes, radius of the circle | 30% covered | 50% covered |
+| --- | --- | --- |
+| Push, push, 2.5 | 96 to 98% | 82 to 89% |
+| Push, push, 1 | 93 to 99% | 78 to 89% |
+| Guided, bounce, 1 | 91 to 99% | **85 to 98%** |
+
+- **At 50% covered, all three beat the old design,** push with holes at 1, which gives 76.6% [in the same crowd](#leaky-doors-in-a-crowd). At 30%, where the old one gives 92.5%, only push with circles of 2.5 is clearly better. The others had not settled.
+- **The crowd blocks the belt.** At 50% covered, pushing swimmers leave the wrong box about 3 times per 1000 instead of about 190.
+- **For a dense crowd, a guided middle box with bouncing collecting boxes is the best so far.** The runs had not settled, but only 1% of those that leave the right box end up in the wrong one, and the rates point to about 98%.
+
+**How exact this is.** With half the step and other seeds, the purities without collisions agreed within about 1 point, or 2 points where they are below 70%. In the crowd, half the step gave the same purities within 3 points at the same distance. With run lengths of 10 and 100, push with holes in the corners and circles of 2.5 gave 99.8% and above 99.9%, and guided with bouncing collecting boxes 89.5% and 94.1%.
+The formula for the slide is exact and tested. That the slide decides which hole is reached is an estimate: swimmers also start to slide away from the corners, and diffusion moves them. Why guided swimmers that leave the right box in a crowd nearly always go back is not explained.
 
 ## What sorting costs
 

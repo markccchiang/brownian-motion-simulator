@@ -2,7 +2,7 @@
 
 # What the studies found
 
-One finding for each of the 42 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
+One finding for each of the 43 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
 smaller steps and other random numbers, and on tests against special cases. None of this has been reviewed by others.
 
 ## In short
@@ -67,8 +67,9 @@ smaller steps and other random numbers, and on tests against special cases. None
 | [Better sorting](sorting.md#better-sorting) | Two boxes with two exits each sort at 99.4% purity without any timing | Simulation |
 | [Sorting in a crowd](sorting.md#sorting-in-a-crowd) | Two boxes still give about 99.5% up to 40% covered, and 98.8% at 50% | Simulation |
 | [Sorting circles of mixed sizes](sorting.md#sorting-circles-of-mixed-sizes) | Moderate differences do little harm. Circles wider than half the box spoil it most | Simulation; predicted from single sizes |
-| [Sorting with leaky doors](sorting.md#sorting-with-leaky-doors) | Plain holes sort as well as one-way doors. With push walls, a closed device sorts itself | Simulation; not explained why |
+| [Sorting with leaky doors](sorting.md#sorting-with-leaky-doors) | Plain holes sort as well as one-way doors. With push walls, a closed device sorts itself | Simulation; explained in a [later study](sorting.md#why-a-closed-device-sorts) |
 | [Leaky doors in a crowd](sorting.md#leaky-doors-in-a-crowd) | Plain holes still sort, but with push walls the purity falls from 98% at 10% covered to 77% at 50%. In a dense crowd, guided walls are slower but cleaner | Simulation; guided runs had not settled |
+| [Why a closed device sorts](sorting.md#why-a-closed-device-sorts) | Push walls carry swimmers along to their own hole, like a belt that reaches about one circle radius. With holes in the corners, that gives above 99.9% without collisions | Formula for the reach; simulation for the rest |
 | [What sorting costs](sorting.md#what-sorting-costs) | Swimmers spend hundreds to thousands of times the least work | Simulation; depends on how entropy is defined |
 
 ## Resetting
@@ -87,8 +88,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 
 ## Still open
 
-- Why do push walls correct sorting mistakes, while guided walls do not?
-- Why does a crowd keep guided swimmers in the right box, and how clean do they get in the end?
+- In a crowd, why do guided swimmers that leave the right box nearly always go back to it?
 - What explains the rest of the faster escape of pushing swimmers in a crowd?
 - What would escape times in crowds be for infinitely small steps?
 

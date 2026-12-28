@@ -63,18 +63,22 @@ def meeting_pairs(positions, box, unit, radius, centre, width):
     return np.concatenate((pairs[0], i[across])), np.concatenate((pairs[1], j[across]))
 
 
-def device(rule, centre, circle, coverage, meet, width, start, run_length, distance, sigma, swimmers, diffusion, seed, radius=RADIUS):
+def device(rule, centre, circle, coverage, meet, width, start, run_length, distance, sigma, swimmers, diffusion, seed, radius=RADIUS, collecting=None, watch=None):
     """Run closed devices in which each of two holes, at the heights centre and -centre, joins the middle box to a collecting box.
 
     Swimmers of both kinds in equal numbers cover this share of the floor of all three boxes. With start 0 they begin mixed and spread evenly.
     With 1 or -1, counterclockwise swimmers begin in the box behind the upper or the lower hole and the others opposite, apart from a third in the middle.
     Several devices, with at least this many swimmers in all, run for the time in which each swims this distance.
 
+    The collecting boxes can have their own rules, one for the wall opposite the hole and one for the other walls.
+    After each step, watch is called with the positions, the boxes and the ways the swimmers turn.
+
     Returns the box of each swimmer at each look, the way it turns, and its last position.
     """
     rng = np.random.default_rng(seed)
     dt = step_dt(diffusion, sigma)
-    exit_rule, other_rule = RULES[rule]
+    middle = RULES[rule]
+    collecting = collecting or middle
     number = 2 * max(1, round(3 * coverage * AREA / (np.pi * RADIUS**2) / 2))
     devices = -(-swimmers // number)
     unit = np.repeat(np.arange(devices), number)
@@ -109,14 +113,17 @@ def device(rule, centre, circle, coverage, meet, width, start, run_length, dista
         flip = np.column_stack((np.where(box, -1, 1), np.where(box, box, np.where(positions[:, 1] < 0, -1, 1))))
         moved = disk_step(positions * flip + (WALL_X, 0), (wanted - positions) * flip, radius, (centre - width / 2, centre + width / 2))
         positions, holes, others = (moved[0] - (WALL_X, 0)) * flip, moved[1] * flip, moved[2] * flip
-        # The rule of the exit wall holds for the wall with the holes in the middle box, and for the wall opposite the hole in the others.
+        # The first rule holds for the wall with the holes in the middle box, and for the wall opposite the hole in the others.
         far, ends = others * (1, 0), others * (0, 1)
         outer = (box != 0)[:, None]
-        heading = turn_from(heading, np.where(outer, far, holes), exit_rule)
-        for normal in (np.where(outer, holes, far), ends):
-            heading = turn_from(heading, normal, other_rule)
+        for inside, (first_rule, other_rule) in ((~outer, middle), (outer, collecting)):
+            heading = turn_from(heading, inside * np.where(outer, far, holes), first_rule)
+            for normal in (np.where(outer, holes, far), ends):
+                heading = turn_from(heading, inside * normal, other_rule)
         through = positions[:, 0] * flip[:, 0] < 0
         box = np.where(through, np.where(box, 0, flip[:, 1]), box)
+        if watch:
+            watch(positions, box, turn)
         if (k + 1) * looks // steps > k * looks // steps:
             boxes.append(box)
     return np.array(boxes), turn, positions

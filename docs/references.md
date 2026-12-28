@@ -298,7 +298,7 @@ says how these relate to the studies here:
   [circling swimmers](active-motion.md#circling-swimmers)
 - **R. Kant, A. Maitra, A. K. Sood and S. Ramaswamy**, "Edge states, pairing, and sorting of motile chiral particles",
   [arXiv:2509.00729 (2025)](https://arxiv.org/abs/2509.00729). Only the abstract was read:
-  [sorting in a crowd](sorting.md#sorting-in-a-crowd)
+  [sorting in a crowd](sorting.md#sorting-in-a-crowd), [why a closed device sorts](sorting.md#why-a-closed-device-sorts)
 - **M. Khatami and others**, "Active Brownian particles and run-and-tumble particles
   separate inside a maze", [*Scientific Reports* 6, 37670 (2016)](https://doi.org/10.1038/srep37670)
 - **E. Lauga and others**, "Swimming in Circles: Motion of Bacteria near Solid Boundaries",
