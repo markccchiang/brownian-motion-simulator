@@ -298,6 +298,10 @@ Equality", [*Science* 296, 1832 (2002)](https://doi.org/10.1126/science.1071152)
 **B. Ai, Y. He and W. Zhong**, "Chirality separation of mixed chiral microswimmers in a periodic channel",
 [*Soft Matter* 11, 3852 (2015)](https://doi.org/10.1039/C5SM00651A).
 
+(ref-ai-demixing)=
+**B.-Q. Ai, S. Quan and F.-g. Li**, "Spontaneous demixing of chiral active mixtures in motility-induced phase separation",
+[*New J. Phys.* 25, 063025 (2023)](https://doi.org/10.1088/1367-2630/acdf79). Only the abstract was read.
+
 (ref-angelani)=
 **L. Angelani**, "Optimal escapes in active matter",
 [*Eur. Phys. J. E* 47, 9 (2024)](https://doi.org/10.1140/epje/s10189-023-00402-7).
@@ -399,6 +403,10 @@ patterned arrays", [*Phys. Rev. E* 88, 042306 (2013)](https://doi.org/10.1103/Ph
 (ref-teeffelen)=
 **S. van Teeffelen and H. Löwen**, "Dynamics of a Brownian circle swimmer",
 [*Phys. Rev. E* 78, 020101 (2008)](https://doi.org/10.1103/PhysRevE.78.020101).
+
+(ref-wan)=
+**M. B. Wan, C. J. Olson Reichhardt, Z. Nussinov and C. Reichhardt**, "Rectification of Swimming Bacteria and Self Driven Particle Systems by Arrays of Asymmetric Barriers",
+[*Phys. Rev. Lett.* 101, 018102 (2008)](https://doi.org/10.1103/PhysRevLett.101.018102). Only the abstract was read.
 
 (ref-yang)=
 **X. Yang, M. L. Manning and M. C. Marchetti**, "Aggregation and segregation of confined active particles",

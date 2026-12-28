@@ -209,7 +209,53 @@ Two boxes with two exits each. Swimmers are taken away once they are through, as
 - **It needs walls that swimmers slide along.** If all walls just bounce and there is no diffusion, swimmers stay spread evenly, and plain holes cannot sort them. The tests check this.
 
 **How exact this is.** With half the step and another seed, the purities with two boxes changed by up to 0.3 points, and times were up to 8% shorter. In the closed device the purity changed by up to 0.3 points with push, and by up to 3 with the guided rule. With run lengths of 10 and 100, two boxes with plain holes gave 96.6 to 99.7%, and the closed device with push 97.9% and 99.5%.
-Why push corrects mistakes is not worked out here, only measured. Whether plain holes also work in a [crowd](#sorting-in-a-crowd), which presses swimmers through them, was not tested.
+Why push corrects mistakes is not worked out here, only measured. Swimmers that block each other are treated in [leaky doors in a crowd](#leaky-doors-in-a-crowd).
+
+## Leaky doors in a crowd
+
+```sh
+uv run python -m cases.sorting_holes     # uses most CPU cores for about 17 minutes
+```
+
+In the closed device of [leaky doors](#sorting-with-leaky-doors), three boxes joined by plain holes, push walls keep swimmers sorted at 99%. But those swimmers pass through each other. Does it still work when they block and push each other, also through the holes?
+
+The device is the same: a middle box with two holes, each leading to a box that collects one kind. Swimmers are disks of radius 0.1, and the holes are 0.4 wide. Half of the swimmers circle each way. "Covered" is the share of the floor of all three boxes. One run starts with mixed swimmers and one with sorted ones.
+Where both end up at the same purity, the device has settled.
+
+![Leaky doors in a crowd](../results/sorting_holes.png)
+
+Push, holes at 1, circles of radius 2.5, after each has swum 600. The rates count how often a swimmer switches from one collecting box to the other while it swims 1000. The bits say [how much is sorted](#what-sorting-costs) in one device:
+
+| Floor covered | Purity | In the collecting boxes | Mistakes made | Mistakes corrected | Bits per device |
+| --- | --- | --- | --- | --- | --- |
+| Swimmers that don't meet | 99.2% ± 0.2% | 88% | 0.2 | 21 | |
+| 10% | 98.0% ± 0.6% | 83% | 0.4 | 14 | 81 |
+| 20% | 95.8% ± 0.8% | 78% | 0.4 | 8.4 | 133 |
+| 30% | 92.5% ± 1.2% | 73% | 0.4 | 4.8 | 155 |
+| 40% | 86.1% ± 1.4% | 69% | 0.4 | 2.5 | 132 |
+| 50% | 76.6% ± 1.5% | 67% | 0.4 | 1.3 | 82 |
+
+- **Plain holes still sort in a crowd, but less cleanly.** The purity settles by itself, from mixed and from sorted swimmers alike.
+- **A crowd slows the corrections.** From 10% to 50% covered, swimmers get into the wrong box about equally often. But those in the wrong box find their way back ten times less often.
+- **About 30% covered sorts the most.** A fuller device holds more swimmers, but they are so much less pure that less is sorted in all.
+- **Collisions with the own kind do more harm.** At 50% covered, the purity is 89.3% if swimmers collide only with their own kind, and 97.4% if only with the other. The likely reason is that the right box is full of their own kind, which presses them out.
+- **It is not the holes that are blocked.** If swimmers on two sides of a hole don't collide, the purity is the same, 76.4%. Holes of 0.25 and 0.6 give 92.6% and 93.1% at 30% covered, the same as 0.4 within the errors.
+- **Collisions alone don't sort.** With walls that bounce, 50 to 51% is all that is left.
+
+**Guided walls are slow, but a crowd helps them.** With holes in the corners and circles of radius 1, the purity after a distance of 600 and 2400:
+
+| Floor covered | From mixed, 600 | From mixed, 2400 | From sorted, 600 | From sorted, 2400 |
+| --- | --- | --- | --- | --- |
+| Swimmers that don't meet | 67% | 69% | 94% | 87% |
+| 30% | 74% | 86% | 98% | 95% |
+| 50% | 69% | 84% | 99% | 98% |
+
+These runs have not settled, so only a range is known. At 50% covered the range lies above the 77% of push, so **in a dense crowd guided walls end up cleaner than push, if there is enough time.** At 30% the range includes the 92.5% of push, and it is open which is better.
+Swimmers in the right box hardly leave it in a crowd: at 50% covered they switch to the wrong one 0.01 times per distance of 1000, against 0.06 without collisions. Why is not worked out here.
+
+**How exact this is.** The size of the steps matters in a crowd. To need fewer steps, swimmers that overlap are moved as far apart as they overlapped, as if they had bounced off each other. With half the step and other seeds, push gave 74.8% and 76.2% at 50% covered, 91.7% at 30% and 97.7% at 10%. Guided walls at 50% covered gave 70.5% from mixed and 98.6% from sorted after a distance
+of 600, instead of 69.2% and 98.7%. Five pairs of runs with other seeds scattered by 1.4 points at 50% covered, as the errors say. With run lengths of 10 and 100, push gave 89.7% and 95.3% at 30% covered.
+A crowded run has only one to three devices, so small effects would not be seen. Swimmers only push each other: they don't stick, turn each other or stir the fluid.
 
 ## What sorting costs
 

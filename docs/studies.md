@@ -44,6 +44,7 @@ studies explore questions for which we have none. Their tests compare them with 
 | [Sorting in a crowd](sorting.md#sorting-in-a-crowd) | Whether boxes in a row still sort swimmers that block each other | `cases.sorting_crowd` | No |
 | [Sorting circles of mixed sizes](sorting.md#sorting-circles-of-mixed-sizes) | How well boxes in a row sort swimmers whose circles differ in size | `cases.sorting_sizes` | No |
 | [Sorting with leaky doors](sorting.md#sorting-with-leaky-doors) | Why boxes in a row sort without one-way doors, and a closed device that keeps itself sorted | `cases.sorting_leaks` | No |
+| [Leaky doors in a crowd](sorting.md#leaky-doors-in-a-crowd) | Whether a closed device with plain holes still sorts swimmers that block each other | `cases.sorting_holes` | No |
 | [What sorting costs](sorting.md#what-sorting-costs) | The entropy removed by sorting, against the work that swimmers spend | `cases.sorting_cost` | No |
 | [Stochastic resetting](resetting.md#stochastic-resetting) | How starting over at random times shortens a search, on a line and for swimmers in the box | `cases.resetting` | Yes |
 | [Resetting with a real trip back](resetting.md#resetting-with-a-real-trip-back) | How much of the gain is left if going back takes time | `cases.resetting_returns` | Yes |
@@ -60,7 +61,7 @@ uv run python -m cases.free_diffusion
 `cases.gate_width`, `cases.double_well`, `cases.self_propelled`, `cases.turning_rate`,
 `cases.wall_sliding`, `cases.guided_escape`, `cases.chamber_size`, `cases.run_length`,
 `cases.circular_chamber`, `cases.wall_angles`, `cases.imperfect_walls`, `cases.circling_swimmers`, `cases.sorting_swimmers`, `cases.sorting_chain`, `cases.guide_length`, `cases.resetting`, `cases.resetting_returns`, `cases.single_file`, `cases.washboard`, `cases.precision` and `cases.kramers_turnover` use several CPU cores and take up to about
-90 seconds. `cases.guided_checks`, `cases.sorting_sizes` and `cases.sorting_leaks` take up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` and `cases.sorting_crowd` up to five. `cases.crowd_delays` and `cases.sorting_cost` take about two minutes, `cases.zero_step` about two and a half, and `cases.jarzynski` and `cases.entropy` about 40 seconds. `cases.information_engine` and `cases.resetting_cost` take about 25 seconds. The others take a few seconds.
+90 seconds. `cases.guided_checks`, `cases.sorting_sizes` and `cases.sorting_leaks` take up to three minutes, `cases.box_to_circle` and `cases.crowd_causes` up to four and `cases.crowded_swimmers` and `cases.sorting_crowd` up to five. `cases.sorting_holes` takes longest, about 17 minutes. `cases.crowd_delays` and `cases.sorting_cost` take about two minutes, `cases.zero_step` about two and a half, and `cases.jarzynski` and `cases.entropy` about 40 seconds. `cases.information_engine` and `cases.resetting_cost` take about 25 seconds. The others take a few seconds.
 
 All studies accept `--particles`, `--diffusion`, `--seed` and `--output-dir`. Add
 `--help` to see the rest.

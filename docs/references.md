@@ -262,6 +262,9 @@ says how these relate to the studies here:
   [*Soft Matter* 11, 3852 (2015)](https://doi.org/10.1039/C5SM00651A),
   [arXiv:1505.02338](https://arxiv.org/abs/1505.02338). Read in part:
   [sorting](sorting.md#sorting-by-turning-direction)
+- **B.-Q. Ai, S. Quan and F.-g. Li**, "Spontaneous demixing of chiral active mixtures in motility-induced phase separation",
+  [*New Journal of Physics* 25, 063025 (2023)](https://doi.org/10.1088/1367-2630/acdf79). Only the abstract was read:
+  [leaky doors in a crowd](sorting.md#leaky-doors-in-a-crowd)
 - **L. Angelani**, "Optimal escapes in active matter",
   [*European Physical Journal E* 47, 9 (2024)](https://doi.org/10.1140/epje/s10189-023-00402-7),
   [arXiv:2311.11873](https://arxiv.org/abs/2311.11873)
@@ -335,6 +338,10 @@ says how these relate to the studies here:
   [*Physical Review E* 78, 020101 (2008)](https://doi.org/10.1103/PhysRevE.78.020101),
   [arXiv:0803.2008](https://arxiv.org/abs/0803.2008). Gives the mean squared displacement:
   [circling swimmers](active-motion.md#circling-swimmers)
+- **M. B. Wan, C. J. Olson Reichhardt, Z. Nussinov and C. Reichhardt**, "Rectification of Swimming Bacteria and Self Driven Particle Systems by Arrays of Asymmetric Barriers",
+  [*Physical Review Letters* 101, 018102 (2008)](https://doi.org/10.1103/PhysRevLett.101.018102),
+  [arXiv:0708.3096](https://arxiv.org/abs/0708.3096). Only the abstract was read:
+  [leaky doors in a crowd](sorting.md#leaky-doors-in-a-crowd)
 - **X. Yang, M. L. Manning and M. C. Marchetti**, "Aggregation and segregation of confined active particles",
   [*Soft Matter* 10, 6477 (2014)](https://doi.org/10.1039/C4SM00927D),
   [arXiv:1403.0697](https://arxiv.org/abs/1403.0697). Read in part:

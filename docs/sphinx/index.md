@@ -75,6 +75,7 @@ sorting_chain
 sorting_crowd
 sorting_sizes
 sorting_leaks
+sorting_holes
 sorting_cost
 :::
 

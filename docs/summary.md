@@ -2,7 +2,7 @@
 
 # What the studies found
 
-One finding for each of the 41 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
+One finding for each of the 42 studies, and what it rests on. "Formula" means that the simulation was compared with a theoretical result. The others explore questions for which we have none, and rest on repeats with
 smaller steps and other random numbers, and on tests against special cases. None of this has been reviewed by others.
 
 ## In short
@@ -68,6 +68,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 | [Sorting in a crowd](sorting.md#sorting-in-a-crowd) | Two boxes still give about 99.5% up to 40% covered, and 98.8% at 50% | Simulation |
 | [Sorting circles of mixed sizes](sorting.md#sorting-circles-of-mixed-sizes) | Moderate differences do little harm. Circles wider than half the box spoil it most | Simulation; predicted from single sizes |
 | [Sorting with leaky doors](sorting.md#sorting-with-leaky-doors) | Plain holes sort as well as one-way doors. With push walls, a closed device sorts itself | Simulation; not explained why |
+| [Leaky doors in a crowd](sorting.md#leaky-doors-in-a-crowd) | Plain holes still sort, but with push walls the purity falls from 98% at 10% covered to 77% at 50%. In a dense crowd, guided walls are slower but cleaner | Simulation; guided runs had not settled |
 | [What sorting costs](sorting.md#what-sorting-costs) | Swimmers spend hundreds to thousands of times the least work | Simulation; depends on how entropy is defined |
 
 ## Resetting
@@ -87,7 +88,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 ## Still open
 
 - Why do push walls correct sorting mistakes, while guided walls do not?
-- Do leaky doors still work in a crowd?
+- Why does a crowd keep guided swimmers in the right box, and how clean do they get in the end?
 - What explains the rest of the faster escape of pushing swimmers in a crowd?
 - What would escape times in crowds be for infinitely small steps?
 

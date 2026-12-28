@@ -7,7 +7,7 @@ questions that have none. It has two parts:
 
 - A **video** of particles spreading through a box split into two chambers by a wall
   with a small gate.
-- Forty-one **studies**, from free diffusion to self-propelled particles. Twenty-three
+- Forty-two **studies**, from free diffusion to self-propelled particles. Twenty-three
   of them are compared with theory. The [summary](docs/summary.md) gives the main finding of each.
 
 ![Double well](results/double_well.png)
@@ -44,7 +44,7 @@ uv run python -m cases.double_well      # run one study and save it in results/
 | [Forces and potentials](docs/forces.md) | Constant drift, harmonic trap, double well, barrier crossing with inertia, Jarzynski equality, tilted washboard, entropy and information, information engine, the price of precision |
 | [Active motion](docs/active-motion.md) | Swimmers leaving a chamber: wall rules, best turning rate, guided escape, chamber size and shape, imperfect walls, circling swimmers, comparison with published work |
 | [Crowds](docs/crowds.md) | Swimmers that block each other, why crowds help, length of the guiding wall, delays |
-| [Sorting](docs/sorting.md) | Sorting swimmers by turning direction: several boxes, crowds, mixed sizes, leaky doors, and the cost |
+| [Sorting](docs/sorting.md) | Sorting swimmers by turning direction: several boxes, crowds, mixed sizes, leaky doors with and without a crowd, and the cost |
 | [Resetting](docs/resetting.md) | Searches that start over, with and without a trip back, and what they cost |
 | [Guided escape: summary](docs/guided-escape-summary.md) | Two-page research summary of the main result |
 | [References](docs/references.md) | Books and papers |
