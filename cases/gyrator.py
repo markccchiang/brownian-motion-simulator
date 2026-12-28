@@ -153,10 +153,10 @@ def main():
     write_csv(args.output_dir / "gyrator_balance.csv", parameters | {"time": SHORT}, {"entropy": odds[0], "log_odds": odds[1], "log_odds_error": odds[2]})
     write_csv(args.output_dir / "gyrator_films.csv", parameters, {"interval": intervals, "area_rate": film[:, 0], "area_rate_error": film[:, 1], "area_rate_theory": film_theory})
     write_csv(args.output_dir / "gyrator_wrong_way.csv", parameters, {"time": times, "wrong_way": wrong, "wrong_way_theory": wrong_theory})
-    draw(table, runs[MAIN][0][4], areas[:, :6], times, odds, (intervals, film, film_theory), (wrong, wrong_theory), args.diffusion, args.output_dir / "gyrator.png")
+    draw(table, runs[MAIN][0][4], areas[:, :6], times, odds, (intervals, film, film_theory), args.diffusion, args.output_dir / "gyrator.png")
 
 
-def draw(table, path, samples, times, odds, films, wrong, diffusion, target):
+def draw(table, path, samples, times, odds, films, diffusion, target):
     """Draw the figure."""
     fig, ((a, b, c), (d, e, f)) = plt.subplots(2, 3, figsize=(17, 9.5), layout="constrained")
     stiffness, temperatures = trap_matrix(SOFT, STIFF, np.radians(ANGLE)), np.array((1.0, HOT))

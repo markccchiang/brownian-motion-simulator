@@ -67,7 +67,7 @@ smaller steps and other random numbers, and on tests against special cases. None
 | Study | Finding | Rests on |
 | --- | --- | --- |
 | [Sorting by turning direction](sorting.md#sorting-by-turning-direction) | An exit off centre lets one kind out sooner, and the wall rule decides which | Simulation |
-| [Better sorting](sorting.md#better-sorting) | Two boxes with two exits each sort at 99.4% purity without any timing | Simulation |
+| [Better sorting](sorting.md#better-sorting) | Two boxes with two exits each sort at 99.6% purity without any timing | Simulation |
 | [Sorting in a crowd](sorting.md#sorting-in-a-crowd) | Two boxes still give about 99.5% up to 40% covered, and 98.8% at 50% | Simulation |
 | [Sorting circles of mixed sizes](sorting.md#sorting-circles-of-mixed-sizes) | Moderate differences do little harm. Circles wider than half the box spoil it most | Simulation; predicted from single sizes |
 | [Sorting with leaky doors](sorting.md#sorting-with-leaky-doors) | Plain holes sort as well as one-way doors. With push walls, a closed device sorts itself | Simulation; explained in a [later study](sorting.md#why-a-closed-device-sorts) |

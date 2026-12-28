@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from analysis import mean_and_error, swimming_work, write_csv
-from cases.common import AQUA, BLUE, INK, ORANGE, make_parser, plt, positive, save_figure
+from cases.common import AQUA, BLUE, ORANGE, make_parser, plt, positive, save_figure
 from cases.guided_checks import RULES, WIDTH, disk_step, turn_from
 from cases.self_propelled import random_headings
 from cases.sorting_chain import CORNER, DEPTH

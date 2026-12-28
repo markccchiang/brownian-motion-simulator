@@ -91,7 +91,7 @@ own exit:
 - **It works for many circles.** With the guided rule and exits in the corners, two boxes give above 98% for radii from 0.25 to 1.5. It gets worse for larger circles: 94% at 2 and 79% at 4, the height of the box.
 - **Most wrong turns happen in the first box,** where 10% take the wrong exit. In the second box, 2% of those that went right do so.
 
-**How exact this is.** With half the step and another seed, the purities with the guided rule changed by less than 2 points and the others by up to 3, and times were up to 9% shorter. A run length of 10 or 100 gives the same pattern: two boxes
+**How exact this is.** Chance moves the purities a little. For the guided rule with exits in the corners and two boxes, 16 more runs gave 99.58% ± 0.01%, so the 99.4% above is a little low, and later studies give 99.6 or 99.7%. With half the step and another seed, the purities with the guided rule changed by less than 2 points and the others by up to 3, and times were up to 9% shorter. A run length of 10 or 100 gives the same pattern: two boxes
 with two exits in the corners then give 99.1% and 99.7% for a radius of 1.
 Doors that let swimmers through only one way are assumed. Rows of funnels do something like it for bacteria (Galajda and others, 2007), and [leaky doors](#sorting-with-leaky-doors) turn out to work as well. All circles have the same size; [mixed sizes](#sorting-circles-of-mixed-sizes) are treated later. Swimmers don't affect each other here; [sorting in a crowd](#sorting-in-a-crowd) lets them collide.
 

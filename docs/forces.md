@@ -368,7 +368,7 @@ For the trap at 45 degrees, area and heat per time of 1000:
 
 - **The particle circles, and carries heat from hot to cold.** On average, the heat is the area times a constant of the trap. With equal temperatures, or if the axes of the trap are along `x` and `y`, there is no circling.
 - **One coordinate alone shows nothing.** Films of only `x` or only `y` look the same forwards and backwards. One has to see both.
-- **Going backwards is possible, but rarer.** A particle can also lose entropy for a while. An entropy of `s` is produced `exp(s)` times more often than lost, in units of `k`. After a time of 50 this holds for all values tried.
+- **Going backwards is possible, but rarer.** A particle can also lose entropy for a while. An entropy of `s` is produced `exp(s)` times more often than lost, in units of `k`. After a time of 50 this holds for all values tried. The area swept out also has the wrong sign less and less often: for 26% of the particles after a time of 50, 9% after 200 and 0.1% after 1000.
 
 **How long to watch.** The swept area is clear once its mean is several standard deviations from 0. For `n` of them, theory gives the time
 

@@ -78,7 +78,7 @@ Two exits:
 - **The boxes after the first act alike.** For the first row of the table, $g'=0.979$ and $b'=0.054$ in the second box. {eq}`eq-two-exits` then gives $G_3=86.5\%$ and $B_3=0.028\%$, and the simulation 86.6% and 0.031%, with an error of 0.014%.
 - **Small circles sort best.** With exits in the corners, $P_2$ is above 98% for $a$ from 0.25 to 1.5, but 94% at $a=2$ and 79% at $a=4$.
 
-With half the step and another seed, the purities with the guided rule changed by less than 2 points and the others by up to 3. Run lengths of 10 and 100 gave the same pattern, with $P_2=99.1\%$ and $99.7\%$ for the first row of the second table.
+With half the step and another seed, the purities with the guided rule changed by less than 2 points and the others by up to 3. Run lengths of 10 and 100 gave the same pattern, with $P_2=99.1\%$ and $99.7\%$ for the first row of the second table. In that row, $P_2$ is a little low by chance: 16 more runs gave 99.58% ± 0.01%.
 
 Swimmers do not meet here. [](sorting_crowd.md) lets them collide.
 

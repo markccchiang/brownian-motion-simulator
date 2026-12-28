@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from cases.crowd_delays import AIMED, PARTS, RUN_LENGTH, Watch, split_time
-from cases.crowded_swimmers import GUIDED, RADIUS, SPEED, crowded_escapes
+from cases.crowded_swimmers import GUIDED, RADIUS, crowded_escapes
 from simulation import step_dt
 
 D = 0.005
